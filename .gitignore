@@ -1,0 +1,42 @@
+# Main Path Generics
+
+.metadata
+bin/
+tmp/
+*.tmp
+local.properties
+.settings/
+.loadpath
+
+# Eclipse pmd settings
+traffic-sim/.eclipse-pmd
+
+# Compiled class file
+*.class
+
+# Log file
+*.log
+
+# Package Files
+*.jar
+*.zip
+*.tar.gz
+*.rar
+
+# virtual machine crash logs, see http://www.java.com/en/download/help/error_hotspot.xml
+hs_err_pid*
+
+# Locally stored "Eclipse launch configurations"
+*.launch
+
+# Java annotation processor (APT)
+.factorypath
+
+# TeXlipse plugin
+.texlipse
+
+# Code Recommenders
+.recommenders/
+
+
+/.gradle/
