@@ -9,15 +9,13 @@ import javafx.stage.Stage;
 /** 
  * This class represent the Main class of the JavaFX-based application.
  */ 
-public final class Main extends Application {  
+public final class Main extends Application {
 
-    private static final int SCENE_WIDTH = 500;
-    private static final int SCENE_HEIGHT = 300;
 
     @Override
     public void start(final Stage stage) throws Exception {
-        final Parent root = FXMLLoader.load(ClassLoader.getSystemResource("layouts/main.fxml"));
-        final Scene scene = new Scene(root, SCENE_WIDTH, SCENE_HEIGHT);
+        final Parent root = FXMLLoader.load(ClassLoader.getSystemResource("layouts/layout.fxml"));
+        final Scene scene = new Scene(root);
         // Stage configuration
         stage.setTitle("JavaFX - Complete Example");
         stage.setScene(scene);
