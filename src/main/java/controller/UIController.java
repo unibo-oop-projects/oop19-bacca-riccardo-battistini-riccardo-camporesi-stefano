@@ -1,7 +1,5 @@
 package controller;
 
- 
-
 import javafx.fxml.FXML;
 import javafx.scene.control.CheckBox;
 import javafx.scene.control.Slider;
