@@ -1,9 +1,19 @@
 package controller;
 
+import java.io.File;
+import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.Paths;
+import java.nio.file.StandardOpenOption;
+
+import javafx.application.Platform;
 import javafx.fxml.FXML;
 import javafx.scene.control.CheckBox;
+import javafx.scene.control.Menu;
+import javafx.scene.control.MenuItem;
 import javafx.scene.control.Slider;
-
+import javafx.stage.FileChooser;
+import javafx.stage.Stage;
 
  
 
@@ -24,7 +34,6 @@ public final class UIController {
     private Slider east;
     @FXML
     private Slider west;
-
     @FXML
     private Slider maxAcc;
     @FXML
@@ -33,13 +42,10 @@ public final class UIController {
     private Slider greenLight;
     @FXML
     private Slider yellowLight;
-
     @FXML
     private CheckBox stats;
-
     @FXML
     private CheckBox dynamicTraffic;
-
     @FXML
     private CheckBox rain;
     @FXML
@@ -47,8 +53,15 @@ public final class UIController {
     @FXML
     private CheckBox sun;
 
- 
     @FXML
+    private Stage primaryStage;
+
+    private File rec = new File("rec.txt");
+    @FXML
+    private Menu recent;
+
+
+
     public void start() {
         conditions();
         if (simulation == 1) {
@@ -108,9 +121,12 @@ public final class UIController {
     }
 
     public void resetAll() {
+        resetParameters();
+    }
+
+    public void resetParameters() {
         armed = 0;
         stats.setSelected((armed == 0) ? false : true);
-        simulation = 0;
 
         north.setValue(0);
         south.setValue(0);
@@ -122,11 +138,80 @@ public final class UIController {
         yellowLight.setValue(0);
     }
 
+    public void resetTime() {
+       simulation = 0;
+       /*Battistini will add something to this method because this controls the "clock" of the simulation*/
+    }
+
     public void conditions() {
         rain.setDisable(true);
         sun.setDisable(true);
         cloudy.setDisable(true);
         dynamicTraffic.setDisable(true);
     }
+
+    public void openFile() {
+        FileChooser fileChooser = new FileChooser();
+
+        FileChooser.ExtensionFilter extFilter = new FileChooser.ExtensionFilter("TXT files (*.txt)", "*.txt");
+        fileChooser.getExtensionFilters().add(extFilter);
+
+        File file = fileChooser.showOpenDialog(primaryStage);
+
+        if (file != null) {
+            System.out.println(file);
+            try {
+               addRecents(file);
+            } catch (IOException e) {
+               e.printStackTrace();
+            }
+        }
+
+    }
+
+    private void addRecents(final File file) throws IOException {
+
+        Files.write(Paths.get(rec.getAbsolutePath()), ("" + file.getAbsolutePath() + "\n").getBytes(), StandardOpenOption.APPEND);
+        MenuItem item = new MenuItem();
+        item.setText(file.getName());
+        item.setOnAction(event -> {
+            System.out.println("apro il file " + item.getText());
+            openRecent(file.getAbsolutePath());
+        });
+        recent.getItems().add(0, item);
+    }
+
+    public void openRecent(final String string) {
+        System.out.println("string: " + string);
+    }
+
+    public void clear() {
+        recent.getItems().clear();
+        if (rec.delete()) {
+            try {
+                rec.createNewFile();
+            } catch (IOException e) {
+                e.printStackTrace();
+            }
+        }
+    }
+
+    public void quit() {
+        Platform.exit();
+        System.exit(0);
+    }
+
+    public void goOnce() {
+        /*Battistini will implement this method will act on the complete time of the simulation*/
+    }
+
 }
- 
+
+
+
+
+
+
+
+
+
