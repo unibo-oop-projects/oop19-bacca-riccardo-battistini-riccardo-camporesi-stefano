@@ -32,10 +32,10 @@
             <MenuItem mnemonicParsing="false" text="Undo" />
             <MenuItem mnemonicParsing="false" text="Redo" />
                   <SeparatorMenuItem mnemonicParsing="false" />
-                  <MenuItem mnemonicParsing="false" text="Reset Parameters" onAction="#resetParameters"/>
+                  <MenuItem mnemonicParsing="false" onAction="#resetParameters" text="Reset Parameters" />
                   <MenuItem mnemonicParsing="false" text="Reset Time" />
                   <SeparatorMenuItem mnemonicParsing="false" />
-                  <MenuItem mnemonicParsing="false" text="Go-Once" onAction="#goOnce"/>
+                  <MenuItem mnemonicParsing="false" onAction="#goOnce" text="Go-Once" />
           </items>
         </Menu>
         <Menu mnemonicParsing="false" text="Help">
@@ -48,7 +48,7 @@
     </MenuBar>
     <SplitPane dividerPositions="0.25577557755775576, 0.6567656765676567" focusTraversable="false" VBox.vgrow="ALWAYS">
       <items>
-        <AnchorPane minWidth="-Infinity" prefHeight="729.0" prefWidth="306.0">
+        <AnchorPane maxWidth="312.0" minHeight="800.0" minWidth="306.0" prefHeight="808.0" prefWidth="312.0" SplitPane.resizableWithParent="false">
           <children>
             <Label alignment="CENTER" layoutX="14.0" layoutY="3.0" minWidth="60.0" prefWidth="-1.0" style="&#10;" text="CONTROL PANEL" textAlignment="CENTER" wrapText="false">
               <font>
@@ -58,7 +58,7 @@
                 <Color blue="0.624" green="0.624" red="0.624" fx:id="x2" />
               </textFill>
             </Label>
-                  <VBox layoutX="2.0" layoutY="33.0" prefHeight="727.0" prefWidth="303.0">
+                  <VBox fx:id="controls" disable="true" layoutY="29.0" prefHeight="750.0" prefWidth="303.0">
                      <children>
                         <Button alignment="CENTER" contentDisplay="CENTER" mnemonicParsing="false" onMouseClicked="#start" prefHeight="29.0" prefWidth="304.0" text="START/STOP" textFill="#ed0707" underline="true">
                            <font>

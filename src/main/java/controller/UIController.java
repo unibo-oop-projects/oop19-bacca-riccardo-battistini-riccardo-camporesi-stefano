@@ -1,5 +1,6 @@
 package controller;
 
+import controller.IO.ConcreteReaderRoutine;
 import java.io.File;
 import java.io.IOException;
 import java.nio.file.Files;
@@ -12,6 +13,7 @@ import javafx.scene.control.CheckBox;
 import javafx.scene.control.Menu;
 import javafx.scene.control.MenuItem;
 import javafx.scene.control.Slider;
+import javafx.scene.layout.VBox;
 import javafx.stage.FileChooser;
 import javafx.stage.Stage;
 
@@ -25,6 +27,9 @@ public final class UIController {
 
     private int armed = 0;
     private int simulation = 0;
+    /*to do, this value will be taken by the file selected by the user*/
+    private int initialValue = 5;
+    private ConcreteReaderRoutine reader = new ConcreteReaderRoutine();
 
     @FXML
     private Slider north;
@@ -60,6 +65,10 @@ public final class UIController {
     @FXML
     private Menu recent;
 
+    @FXML
+    private VBox controls;
+
+    private File file;
 
 
     public void start() {
@@ -122,6 +131,7 @@ public final class UIController {
 
     public void resetAll() {
         resetParameters();
+        /*also reset time will be added in the future*/
     }
 
     public void resetParameters() {
@@ -156,23 +166,32 @@ public final class UIController {
         FileChooser.ExtensionFilter extFilter = new FileChooser.ExtensionFilter("TXT files (*.txt)", "*.txt");
         fileChooser.getExtensionFilters().add(extFilter);
 
-        File file = fileChooser.showOpenDialog(primaryStage);
+        file = fileChooser.showOpenDialog(primaryStage);
 
         if (file != null) {
-            System.out.println(file);
             try {
-               addRecents(file);
-            } catch (IOException e) {
-               e.printStackTrace();
-            }
+                reader.read(file);
+                correctedFile();
+                addRecents(file);
+       	} 	catch (IOException e1) {
+				e1.printStackTrace();
+			}
         }
+    }
 
+    private void correctedFile() {
+        resetAll();
+        north.setValue(this.initialValue);
+        south.setValue(this.initialValue);
+        east.setValue(this.initialValue);
+        west.setValue(this.initialValue);
+        controls.setDisable(false);
     }
 
     private void addRecents(final File file) throws IOException {
 
-        Files.write(Paths.get(rec.getAbsolutePath()), ("" + file.getAbsolutePath() + "\n").getBytes(), StandardOpenOption.APPEND);
-        MenuItem item = new MenuItem();
+        Files.write(Paths.get(rec.getAbsolutePath()), (file.getAbsolutePath() + "\n").getBytes(), StandardOpenOption.APPEND);
+        final MenuItem item = new MenuItem();
         item.setText(file.getName());
         item.setOnAction(event -> {
             System.out.println("apro il file " + item.getText());
@@ -203,6 +222,10 @@ public final class UIController {
 
     public void goOnce() {
         /*Battistini will implement this method will act on the complete time of the simulation*/
+    }
+
+    public File getCurrentFile() {
+        return this.file;
     }
 
 }
