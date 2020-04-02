@@ -1,5 +1,7 @@
 package model.entities;
 
+import org.apache.commons.lang3.tuple.Pair;
+
 public class VehicleImpl implements Vehicle {
 
 private static final int MAXVEL = 10; /*???*/

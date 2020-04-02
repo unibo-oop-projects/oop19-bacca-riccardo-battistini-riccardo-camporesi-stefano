@@ -20,8 +20,8 @@ val supportedPlatforms = listOf("linux", "mac", "win")
 dependencies {
 
     implementation("com.google.guava:guava:28.1-jre")
+    implementation("org.apache.commons:commons-lang3:3.6")
     compile("commons-io:commons-io:2.6")
-    compile("org.apache.commons:commons-lang3:3.1")
     compile("org.slf4j:slf4j-api:1.7.30")
     compile("com.fasterxml.jackson.core:jackson-databind:2.0.1")
 	

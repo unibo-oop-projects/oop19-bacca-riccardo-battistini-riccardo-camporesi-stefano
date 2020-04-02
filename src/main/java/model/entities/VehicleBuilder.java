@@ -1,8 +1,11 @@
 package model.entities;
 
+import org.apache.commons.lang3.tuple.Pair;
+
 public class VehicleBuilder {
-private int MAXVEL; /*????*/
-private int MAXACC; /*????*/
+
+private int MAXVEL;
+private int MAXACC;
 
 
 private int velocity;
@@ -17,7 +20,7 @@ private int areaOfControl;
  * @return the position of the vehicle
  */
 public VehicleBuilder setPosition(final int x, final int y) {
-  this.pos = new Pair<>(x, y);
+  this.pos = Pair.of(x, y);
   return this;
 }
 
