@@ -1,4 +1,4 @@
-package controller.IO;
+package controller.io;
 
 import java.io.File;
 import java.io.IOException;
@@ -15,7 +15,7 @@ import java.io.IOException;
  * 
  * The values read then should be taken through getters by the scenario
  */
-public interface ReaderRoutine {
+public interface ScenarioLoader {
 
         /**
          * Following its conventions the reader assign each value read in the
@@ -24,6 +24,6 @@ public interface ReaderRoutine {
          * 
          * @param configurations
          */
-        void read(File configurations) throws IOException;
+        void load(File configurations) throws IOException;
 
 }

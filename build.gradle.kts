@@ -25,7 +25,7 @@ dependencies {
     compile("org.slf4j:slf4j-api:1.7.30")
     compile("com.fasterxml.jackson.core:jackson-databind:2.0.1")
 	compile("com.fasterxml.jackson.dataformat:jackson-dataformat-yaml:2.11.0.rc1")
-	
+
     for (platform in supportedPlatforms) {
         for (module in javaFXModules) {
             implementation("org.openjfx:javafx-$module:13:$platform")

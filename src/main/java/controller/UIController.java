@@ -1,12 +1,12 @@
 package controller;
 
-import controller.IO.ConcreteReaderRoutine;
 import java.io.File;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Paths;
 import java.nio.file.StandardOpenOption;
 
+import controller.io.ScenarioLoaderImpl;
 import javafx.application.Platform;
 import javafx.fxml.FXML;
 import javafx.scene.control.CheckBox;
@@ -27,9 +27,8 @@ public final class UIController {
 
     private int armed = 0;
     private int simulation = 0;
-    /*to do, this value will be taken by the file selected by the user*/
-    private int initialValue = 5;
-    private ConcreteReaderRoutine reader = new ConcreteReaderRoutine();
+
+    private ScenarioLoaderImpl reader = new ScenarioLoaderImpl();
 
     @FXML
     private Slider north;
@@ -46,17 +45,11 @@ public final class UIController {
     @FXML
     private Slider greenLight;
     @FXML
-    private Slider yellowLight;
+    private Slider redLight;
     @FXML
     private CheckBox stats;
     @FXML
     private CheckBox dynamicTraffic;
-    @FXML
-    private CheckBox rain;
-    @FXML
-    private CheckBox cloudy;
-    @FXML
-    private CheckBox sun;
 
     @FXML
     private Stage primaryStage;
@@ -72,7 +65,6 @@ public final class UIController {
 
 
     public void start() {
-        conditions();
         if (simulation == 1) {
             System.out.println("hai disattivato la simulazione\n");
             simulation--;
@@ -126,7 +118,7 @@ public final class UIController {
     }
 
     public void setYellowLight() {
-        System.out.println("durata giallo: " + yellowLight.getValue());
+        System.out.println("durata giallo: " + redLight.getValue());
     }
 
     public void resetAll() {
@@ -145,19 +137,12 @@ public final class UIController {
         maxAcc.setValue(0);
         maxDec.setValue(0);
         greenLight.setValue(0);
-        yellowLight.setValue(0);
+        redLight.setValue(0);
     }
 
     public void resetTime() {
        simulation = 0;
        /*Battistini will add something to this method because this controls the "clock" of the simulation*/
-    }
-
-    public void conditions() {
-        rain.setDisable(true);
-        sun.setDisable(true);
-        cloudy.setDisable(true);
-        dynamicTraffic.setDisable(true);
     }
 
     public void openFile() {
@@ -170,21 +155,17 @@ public final class UIController {
 
         if (file != null) {
             try {
-                reader.read(file);
+                reader.load(file);
                 correctedFile();
                 addRecents(file);
-       	} 	catch (IOException e1) {
-				e1.printStackTrace();
-			}
+            } catch (IOException e1) {
+                e1.printStackTrace();
+            }
         }
     }
 
     private void correctedFile() {
         resetAll();
-        north.setValue(this.initialValue);
-        south.setValue(this.initialValue);
-        east.setValue(this.initialValue);
-        west.setValue(this.initialValue);
         controls.setDisable(false);
     }
 
