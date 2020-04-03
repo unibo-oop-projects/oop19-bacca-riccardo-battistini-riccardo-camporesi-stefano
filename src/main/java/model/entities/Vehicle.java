@@ -27,6 +27,18 @@ int getAreaOfControl();
 Pair<Integer, Integer> getPosition();
 
 /**
+ * 
+ * @return the start position of the vehicle
+ */
+Pair<Integer, Integer> getDeparture();
+
+/**
+ * 
+ * @return the ending position of the vehicle
+ */
+Pair<Integer, Integer> getDestination();
+
+/**
  * increase the vehicle velocity.
  */
 void incVelocity();

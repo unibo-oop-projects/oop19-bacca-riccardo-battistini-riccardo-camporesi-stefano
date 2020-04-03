@@ -4,13 +4,15 @@ import org.apache.commons.lang3.tuple.Pair;
 
 public class VehicleImpl implements Vehicle {
 
-private static final int MAXVEL = 10; /*???*/
-private static final int MAXACC = 10; /*?????*/
+private static final int MAXVEL; /*???*/
+private static final int MAXACC; /*?????*/
 
 private int velocity;
 private int acceleration;
 private int areaOfControl;
 private Pair<Integer, Integer> position;
+private final Pair<Integer, Integer> departure;
+private final Pair<Integer, Integer> destination;
 
 /**
  * Constructor to create a {@link Vehicle}.
@@ -20,11 +22,13 @@ private Pair<Integer, Integer> position;
  */
 //visibilità al solo package
 
-VehicleImpl(final int vel, final int acc, final int areaOfC, final Pair<Integer, Integer> pos) {
+VehicleImpl(final int vel, final int acc, final int areaOfC, final Pair<Integer, Integer> start, final Pair<Integer, Integer> end) {
  this.velocity = vel;
  this.acceleration = acc;
  this.areaOfControl = areaOfC;
- this.position = pos;
+ this.departure = start;
+ this.position = start;
+ this.destination = end;
 }
 
 /**
@@ -62,6 +66,26 @@ return this.areaOfControl;
 public Pair<Integer, Integer> getPosition() {
 
  return this.position;
+}
+
+/**
+ * 
+ * {@inheritDoc}
+ */
+@Override
+public Pair<Integer, Integer> getDeparture() {
+
+ return this.departure;
+}
+
+/**
+ * 
+ * {@inheritDoc}
+ */
+@Override
+public Pair<Integer, Integer> getDestination() {
+
+ return this.destination;
 }
 
 /**

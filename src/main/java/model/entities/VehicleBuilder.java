@@ -10,17 +10,29 @@ private int MAXACC;
 
 private int velocity;
 private int acceleration;
-private Pair<Integer, Integer> pos;
+private Pair<Integer, Integer> departure;
+private Pair<Integer, Integer> destination;
 private int areaOfControl;
 
 /**
  * 
  * @param x coordinate x of the vehicle
  * @param y coordinate y of the vehicle
- * @return the position of the vehicle
+ * @return the starting position of the vehicle
  */
-public VehicleBuilder setPosition(final int x, final int y) {
-  this.pos = Pair.of(x, y);
+public VehicleBuilder setDeparture(final int x, final int y) {
+  this.departure = Pair.of(x, y);
+  return this;
+}
+
+/**
+ * 
+ * @param x coordinate x of the vehicle
+ * @param y coordinate y of the vehicle
+ * @return the ending position of the vehicle
+ */
+public VehicleBuilder setDestination(final int x, final int y) {
+  this.destination = Pair.of(x, y);
   return this;
 }
 
@@ -59,7 +71,7 @@ public VehicleBuilder setAreaOfControl(final int areaOfC) {
  * @return a Vehicle
  */
 public Vehicle build() {
-    return new VehicleImpl(velocity, acceleration, areaOfControl, pos);
+    return new VehicleImpl(velocity, acceleration, areaOfControl, departure, destination);
 }
 
 }
