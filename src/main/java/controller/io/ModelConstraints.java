@@ -4,9 +4,9 @@ import com.google.common.collect.ImmutableRangeMap;
 import com.google.common.collect.Range;
 import com.google.common.collect.RangeMap;
 
-public final class ModelLimits {
+public final class ModelConstraints {
 
-    private ModelLimits() {
+    private ModelConstraints() {
     }
 
     private static final int MINROADS = 1;

@@ -31,8 +31,7 @@ public Type getType() {
  return this.typecell;
 }
 
-@Override
-public int hashCode() {
+public final int hashCode() {
     final int prime = 31;
     int result = 1;
     result = prime * result + ((position == null) ? 0 : position.hashCode());
@@ -41,7 +40,8 @@ public int hashCode() {
 }
 
 @Override
-public boolean equals(final Object obj) {
+public final boolean equals(final Object obj) {
+
     if (this == obj) {
         return true;
     }
