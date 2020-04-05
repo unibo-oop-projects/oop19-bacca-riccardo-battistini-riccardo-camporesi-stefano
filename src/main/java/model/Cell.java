@@ -21,4 +21,10 @@ public interface Cell {
   */
  Type getType();
  
+ /**
+  * 
+  * @param type set the type of the cell
+  */
+ void setType(Type type);
+ 
 }

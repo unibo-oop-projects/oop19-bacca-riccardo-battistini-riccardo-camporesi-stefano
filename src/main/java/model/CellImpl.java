@@ -31,6 +31,15 @@ public Type getType() {
  return this.typecell;
 }
 
+/**
+ *  {@inheritDoc}
+ */
+@Override
+public void setType(final Type type) {
+ 
+    this.typecell = type;
+}
+
 public final int hashCode() {
     final int prime = 31;
     int result = 1;
@@ -64,7 +73,9 @@ public final boolean equals(final Object obj) {
     }
     return true;
 }
-
+/**
+ * 
+ */
 @Override
 public String toString() {
     return "CellImpl [position=" + position + ", typecell=" + typecell + "]";
