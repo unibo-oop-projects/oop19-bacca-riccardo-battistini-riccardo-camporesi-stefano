@@ -31,12 +31,6 @@ public Type getType() {
  return this.typecell;
 }
 
-
-public final String toString() {
-    return "CellImpl [position=" + position + ", typecell=" + typecell + "]";
-}
-
-
 public final int hashCode() {
     final int prime = 31;
     int result = 1;
@@ -45,8 +39,9 @@ public final int hashCode() {
     return result;
 }
 
-
+@Override
 public final boolean equals(final Object obj) {
+
     if (this == obj) {
         return true;
     }
@@ -70,6 +65,14 @@ public final boolean equals(final Object obj) {
     return true;
 }
 
+
+public final String toString() {
+    return "CellImpl [position=" + position + ", typecell=" + typecell + "]";
+}
+
+public final void setTypecell(final Type typecell) {
+    this.typecell = typecell;
+}
 
 
 
