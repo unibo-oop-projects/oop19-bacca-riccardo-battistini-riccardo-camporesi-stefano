@@ -1,0 +1,28 @@
+--- # Scenario Info
+name: two-way-intersection
+gridHeight: 20
+gridWidth: 30
+weather: sunny
+roads:
+  - name: NorthRoad
+    lanesNumber: 2
+    sense: North-South
+    obstacles: none
+  - name: WestRoad
+    lanesNumber: 2
+    sense: West-East
+    obstacles: none
+    
+vehicles:
+  - sense: fromNorth
+    number: 20
+    generatorType: bulk
+  - sense: fromSouth
+    number: 25
+    generatorType: sparse
+  - sense: fromEast
+    number: 15
+    generatorType: sparse
+  - sense: fromWest
+    number: 10
+    generatorType: bulk
