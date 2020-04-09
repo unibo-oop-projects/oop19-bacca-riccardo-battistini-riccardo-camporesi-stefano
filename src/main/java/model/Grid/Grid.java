@@ -4,8 +4,10 @@ import java.util.Iterator;
 
 import model.CellImpl;
 
+import model.Cell.Type;
 
-public interface Grid<E> {
+
+public interface Grid<Cell> {
 
         /**
          * @return the number of rows
@@ -22,21 +24,21 @@ public interface Grid<E> {
          * @param column
          * @return gets the value of the corresponding cell, or null if none is defined
          */
-        E getValue(int row, int column);
+        CellImpl getCell(int row, int column);
 
         /**
          * @param column
-         * @param value
+         * @param type
          * @sets all values of the column with index 'column' to 'value'
          */
-        void setColumn(int column, E value);
+        void setColumn(int column, Type type);
 
         /**
          * @param row
-         * @param value
+         * @param type
          * @sets all values of the row with index 'row' to 'value'
          */
-        void setRow(int row, E value);
+        void setRow(int row, Type type);
 
         /**
          * @param onlyNonNull

@@ -1,5 +1,7 @@
 package model.Grid;
 
+import model.CellImpl;
+
 public class GridFactoryImpl implements GridFactory {
 
         /*
@@ -7,7 +9,7 @@ public class GridFactoryImpl implements GridFactory {
          * @param columns
          * @return new grid
          */
-        public final <X> Grid<X> create(final int rows, final int columns) {
+        public final Grid<CellImpl> create(final int rows, final int columns) {
                 return new GridImpl<>(rows, columns);
         }
 

@@ -2,18 +2,23 @@ package model.Grid;
 
 
 import java.util.HashMap;
+import java.util.HashSet;
 import java.util.Iterator;
 import java.util.Map;
+import java.util.Set;
+import java.util.stream.Collectors;
 import java.util.stream.IntStream;
 import org.apache.commons.lang3.tuple.Pair;
+
+import com.google.common.collect.ImmutableMap;
 
 import model.Cell.Type;
 import model.CellImpl;
 
 
-public class GridImpl<X> implements Grid<X> {
+public class GridImpl<Cell> implements Grid<Cell> {
 
-        private Map<Pair<Integer, Integer>, X> map = new HashMap<>();
+        private Map<Pair<Integer, Integer>, CellImpl> cellMap = new HashMap<>();
         private int rows;
         private int columns;
  
@@ -21,6 +26,19 @@ public class GridImpl<X> implements Grid<X> {
                 super();
                 this.rows = rows;
                 this.columns = columns;
+                cellMapInit();
+        }
+
+        private void cellMapInit() {
+            Set<Pair<Integer, Integer>> cells = new HashSet<>();
+            cells = IntStream.range(0, this.rows)
+                            .boxed()
+                            .flatMap(r -> IntStream.range(0, this.columns).boxed().map(c -> Pair.of(r, c)))
+                            .collect(Collectors.toSet());
+
+            for (Pair<Integer, Integer> c : cells) {
+                cellMap.put(c, new CellImpl(Type.SIMPLE, c));
+            }
         }
 
         public final int getRows() {
@@ -31,20 +49,20 @@ public class GridImpl<X> implements Grid<X> {
                 return this.columns;
         }
 
-        public final void setColumn(final int column, final X value) {
+        public final void setColumn(final int column, final Type type) {
                 for (int row = 0; row < this.rows; row++) {
-                        this.map.put(Pair.of(row, column), value);
+                        getCell(row, column).setType(type);
                 }
         }
 
-        public final void setRow(final int row, final X value) {
+        public final void setRow(final int row, final Type type) {
                 for (int column = 0; column < this.columns; column++) {
-                        this.map.put(Pair.of(row, column), value);
+                        getCell(row, column).setType(type);
                 }
         }
 
-        public final X getValue(final int row, final int column) {
-                return this.map.get(Pair.of(row, column));
+        public final CellImpl getCell(final int row, final int column) {
+                return this.cellMap.get(Pair.of(row, column));
         }
 
         public final Iterator<CellImpl> iterator(final boolean onlyNonNull) {
@@ -55,5 +73,10 @@ public class GridImpl<X> implements Grid<X> {
                     .filter(p -> !onlyNonNull || p.getType() != null)
                     .iterator();
         }
+
+        public final ImmutableMap<Pair<Integer, Integer>, CellImpl> getCellMap() {
+            return ImmutableMap.copyOf(cellMap); 
+        }
+
 
 }
