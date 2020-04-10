@@ -1,10 +1,11 @@
 package model.Grid;
 
 import java.util.Iterator;
+import java.util.stream.Stream;
+
+import org.apache.commons.lang3.tuple.Pair;
 
 import model.CellImpl;
-
-import model.Cell.Type;
 
 
 public interface Grid<Cell> {
@@ -12,12 +13,12 @@ public interface Grid<Cell> {
         /**
          * @return the number of rows
          */
-        int getRows();
+        int getnRows();
 
         /**
          * @return the number of columns
          */
-        int getColumns();
+        int getnColumns();
 
         /**
          * @param row
@@ -27,18 +28,9 @@ public interface Grid<Cell> {
         CellImpl getCell(int row, int column);
 
         /**
-         * @param column
-         * @param type
-         * @sets all values of the column with index 'column' to 'value'
+         * @return a new set<Pair> composed by cells inside the grid
          */
-        void setColumn(int column, Type type);
-
-        /**
-         * @param row
-         * @param type
-         * @sets all values of the row with index 'row' to 'value'
-         */
-        void setRow(int row, Type type);
+        Stream<Pair<Integer, Integer>> getSet();
 
         /**
          * @param onlyNonNull
@@ -47,3 +39,5 @@ public interface Grid<Cell> {
          */
         Iterator<CellImpl> iterator(boolean onlyNonNull);
 }
+
+

@@ -1,6 +1,5 @@
 package model.Grid;
 
-
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.Iterator;
@@ -8,6 +7,8 @@ import java.util.Map;
 import java.util.Set;
 import java.util.stream.Collectors;
 import java.util.stream.IntStream;
+import java.util.stream.Stream;
+
 import org.apache.commons.lang3.tuple.Pair;
 
 import com.google.common.collect.ImmutableMap;
@@ -41,24 +42,12 @@ public class GridImpl<Cell> implements Grid<Cell> {
             }
         }
 
-        public final int getRows() {
+        public final int getnRows() {
                 return this.rows;
         }
 
-        public final int getColumns() {
+        public final int getnColumns() {
                 return this.columns;
-        }
-
-        public final void setColumn(final int column, final Type type) {
-                for (int row = 0; row < this.rows; row++) {
-                        getCell(row, column).setType(type);
-                }
-        }
-
-        public final void setRow(final int row, final Type type) {
-                for (int column = 0; column < this.columns; column++) {
-                        getCell(row, column).setType(type);
-                }
         }
 
         public final CellImpl getCell(final int row, final int column) {
@@ -78,5 +67,8 @@ public class GridImpl<Cell> implements Grid<Cell> {
             return ImmutableMap.copyOf(cellMap); 
         }
 
-
+        public final Stream<Pair<Integer, Integer>> getSet() {
+            Set<Pair<Integer, Integer>> set = this.cellMap.keySet();
+            return set.stream();
+        }
 }
