@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.canvas.*?>
+<?import java.lang.*?>
+<?import java.util.*?>
+<?import javafx.geometry.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.paint.*?>
+<?import javafx.scene.text.*?>
+
+<Tab closable="false" text="Simulazione 2D" xmlns="http://javafx.com/javafx/8" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controller.SimTabController">
+  <content>
+    <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="180.0" prefWidth="200.0">
+           <children>
+              <HBox prefHeight="739.0" prefWidth="954.0">
+                 <children>
+                    <StackPane prefHeight="739.0" prefWidth="739.0">
+                       <children>
+                        <Canvas height="624.0" width="624.0" />
+                       </children>
+                    </StackPane>
+                    <AnchorPane prefHeight="739.0" prefWidth="220.0">
+                       <children>
+                          <Label alignment="CENTER" contentDisplay="CENTER" layoutX="65.0" layoutY="31.0" text="Elapsed Ticks" />
+                          <TextField editable="false" layoutX="24.0" layoutY="62.0" promptText="0" />
+                       </children>
+                    </AnchorPane>
+                 </children>
+              </HBox>
+           </children></AnchorPane>
+  </content>
+</Tab>
