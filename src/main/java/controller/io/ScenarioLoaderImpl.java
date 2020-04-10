@@ -10,22 +10,24 @@ import org.slf4j.LoggerFactory;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.dataformat.yaml.YAMLFactory;
 
+import controller.DialogManager;
+
 public class ScenarioLoaderImpl implements ScenarioLoader {
 
     private static final Logger LOGGER = LoggerFactory.getLogger(ScenarioLoader.class);
     private final ObjectMapper mapper = new ObjectMapper(new YAMLFactory());
     private Optional<ScenarioData> scenario;
+    private static final DialogManager MANAGER = new DialogManager();
 
     @Override
-    public final Optional<ScenarioData> load(final File configurations) throws IOException {
-
+    public final boolean load(final File configurations) throws IOException {
          try {
              scenario = Optional.of(mapper.readValue(configurations, ScenarioData.class));
 
        } catch (Exception e) {
-             e.printStackTrace();
+             MANAGER.getDialogfactory().fileContentNotRecognized(e).show();
              LOGGER.error("Unable to read file from input");
        }
-        return scenario;
+        return scenario == null;
    } 
 }

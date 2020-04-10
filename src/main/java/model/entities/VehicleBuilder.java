@@ -4,8 +4,8 @@ import org.apache.commons.lang3.tuple.Pair;
 
 public class VehicleBuilder {
 
-private int MAXVEL;
-private int MAXACC;
+private int MAXVEL = 20;
+private int MAXACC = 10;
 
 
 private int velocity;

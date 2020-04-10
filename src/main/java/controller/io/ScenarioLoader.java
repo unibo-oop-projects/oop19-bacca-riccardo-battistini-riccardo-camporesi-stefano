@@ -2,7 +2,7 @@ package controller.io;
 
 import java.io.File;
 import java.io.IOException;
-import java.util.Optional;
+
 
 public interface ScenarioLoader {
 
@@ -12,6 +12,7 @@ public interface ScenarioLoader {
      * @return - optional of {@link ScenarioData}
      * @throws IOException
      */
-    Optional<ScenarioData> load(File configurations) throws IOException;
+    boolean load(File configurations) throws IOException;
+
 
 }
