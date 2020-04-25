@@ -1,20 +1,17 @@
 package model.entities;
 
-import com.google.common.graph.ImmutableValueGraph;
-import com.google.common.graph.MutableValueGraph;
-import com.google.common.graph.ValueGraphBuilder;
-
-import controller.io.ModelConstraints.DirOfMovement;
 
 import java.util.stream.Stream;
 
 import org.apache.commons.lang3.tuple.Pair;
+import org.jgrapht.graph.AbstractBaseGraph;
+import org.jgrapht.graph.DefaultWeightedEdge;
+import org.jgrapht.graph.SimpleDirectedWeightedGraph;
 
+import controller.io.ModelConstraints.DirOfMovement;
 import model.Cell;
-import model.CellImpl;
-import model.Grid.Grid;
-import model.Grid.GridImpl;
 import model.Cell.Type;
+import model.Grid.Grid;
 
 
 /**
@@ -25,38 +22,60 @@ import model.Cell.Type;
  */
 public class LaneImpl implements Lane {
 
-    private Cell start;
-    private Cell end;
+    private Pair<Integer, Integer> start;
+    private Pair<Integer, Integer> end;
     private DirOfMovement sense;
     private Grid<Cell> grid;
-    private  static final int STWEIGHT = 1;
+    private SimpleDirectedWeightedGraph<Cell, DefaultWeightedEdge> lane;
+    private static final int STWEIGHT = 1;
 
-public LaneImpl(final CellImpl start, final CellImpl end, final DirOfMovement sense, final GridImpl<Cell> grid) {
+
+public LaneImpl(final Pair<Integer, Integer> start, final Pair<Integer, Integer> end, final Grid<Cell> grid) {
   this.start = start;
   this.end = end;
-  this.sense = sense;
   this.grid = grid;
+  this.lane = new SimpleDirectedWeightedGraph<Cell, DefaultWeightedEdge>(DefaultWeightedEdge.class);
+  this.findSense();
+  this.createLane();
 }
 
 /**
  * 
- * @return a lane where cell start type and end type are set
+ * @return the sense of the lane.
+ */
+private void findSense() {
+
+  if (this.start.getLeft().equals(this.end.getLeft())) {
+      this.sense = this.start.getRight() < this.end.getRight() ? DirOfMovement.SOUTH_NORTH : DirOfMovement.NORTH_SOUTH;
+
+  }
+  if (this.start.getRight().equals(this.end.getRight())) {
+       this.sense = this.start.getLeft() < this.end.getLeft() ? DirOfMovement.WEST_EAST : DirOfMovement.EAST_WEST;
+
+
+  }
+
+}
+
+/**
+ * 
+ * @return a lane where cell start type and end type are set.
  */
 private Lane setStartEnd() {
 
-  this.start.setType(Type.START);
-  this.end.setType(Type.END);
+  this.grid.getCell(start.getLeft(), start.getRight()).setType(Type.START);
+  this.grid.getCell(end.getLeft(), end.getRight()).setType(Type.END);
   return this;
 }
 
 /**
  * 
- * @return lane where the type cell of the grahp are set
+ * @return lane where the type cell of the grahp are set.
  */
 private Lane setConnectCrossroad() {
 
-this.refinedSet().filter(p -> p != start.getPosition())
-                 .filter(p -> p != end.getPosition())
+this.refinedSet().filter(p -> p != start)
+                 .filter(p -> p != end)
                  .map(p -> grid.getCell(p.getLeft(), p.getRight()))
                  .forEach(p -> p.setType(p.getType() == Type.CONNECTION ? Type.CROSSROAD : Type.CONNECTION));
  return this;
@@ -64,83 +83,127 @@ this.refinedSet().filter(p -> p != start.getPosition())
 
 /**
  * 
- * @return the cell that need to be set
+ * @return the cell that need to be set.
  */
 private Stream<Pair<Integer, Integer>> refinedSet() {
 
   if (this.sense.equals(DirOfMovement.EAST_WEST) || this.sense.equals(DirOfMovement.WEST_EAST)) {
 
-    return this.grid.getSet().filter(p -> p.getLeft().equals(start.getPosition().getLeft()));
+    return this.grid.getSet().filter(p -> p.getRight().equals(start.getRight()));
   }
 
   else {
 
-    return this.grid.getSet().filter(p -> p.getRight().equals(start.getPosition().getRight()));
+    return this.grid.getSet().filter(p -> p.getLeft().equals(start.getLeft()));
   }
 }
 
 /**
  * 
- * @return the parameters needed to create graph
+ * @return the parameters needed to create graph.
  */
 private Pair<Integer, Integer> setParameters() {
 
   int x;
   int y;
 
-    switch (sense) {
+   if (sense.equals(DirOfMovement.EAST_WEST) || sense.equals(DirOfMovement.WEST_EAST)) {
+      x = this.start.getLeft();
+      y = this.end.getLeft();
+   }
+   else {
+       x = this.start.getRight();
+       y = this.end.getRight(); 
+   }
+   return Pair.of(x, y);
+}
 
-    case WEST_EAST : x = 0;
-                     y = this.end.getPosition().getRight();
-     break;
-    case EAST_WEST : x = this.start.getPosition().getRight();
-                     y = 0;
-    break;
-    case NORTH_SOUTH: x = 0; 
-                      y = this.end.getPosition().getLeft();
-    break;
-    case SOUTH_NORTH: x = this.start.getPosition().getLeft();
-                      y = 0;
-    break;
-    default:
-        x = 0;
-        y = 0;
+/**
+ *  create vertetice of the graph.
+ */
+private void createVertices() {
+  Pair<Integer, Integer> p = this.setParameters();
+ 
+  for (int i = p.getLeft(); i <= p.getRight(); i++) {
+     if (this.sense.equals(DirOfMovement.WEST_EAST)) { 
+         this.lane.addVertex(grid.getCell(i, end.getRight()));
+     }
+     if (this.sense.equals(DirOfMovement.SOUTH_NORTH)) {
+         this.lane.addVertex(grid.getCell(end.getLeft(), i));
+     }
+  }
 
-    break;
+  for (int i = p.getLeft(); i >= p.getRight(); i--) {
+      if (this.sense.equals(DirOfMovement.EAST_WEST)) {
+          this.lane.addVertex(grid.getCell(i, end.getRight()));
+      }
+      if (this.sense.equals(DirOfMovement.NORTH_SOUTH)) {
+          this.lane.addVertex(grid.getCell(end.getLeft(), i));
+      }
+  }
+}
 
-    }
-  return Pair.of(x, y);
+/**
+ * create adges of the graph.
+ */
+private void createEdges() {
+   Pair<Integer, Integer> p = this.setParameters();
+
+   for (int i = p.getLeft(); i < p.getRight(); i++) {
+       if (this.sense.equals(DirOfMovement.WEST_EAST)) { 
+
+          DefaultWeightedEdge d = new DefaultWeightedEdge(); 
+          this.lane.addEdge(grid.getCell(i, end.getRight()), grid.getCell(i + 1, end.getRight()), d);
+          this.lane.setEdgeWeight(d, STWEIGHT);
+       }
+       if (this.sense.equals(DirOfMovement.SOUTH_NORTH)) {
+
+           DefaultWeightedEdge d = new DefaultWeightedEdge(); 
+           this.lane.addEdge(grid.getCell(end.getLeft(), i), grid.getCell(end.getLeft(), i + 1), d);
+           this.lane.setEdgeWeight(d, STWEIGHT);
+       }
+   }
+
+   for (int i = p.getLeft(); i > p.getRight(); i--) {
+       if (this.sense.equals(DirOfMovement.EAST_WEST)) {
+
+           DefaultWeightedEdge d = new DefaultWeightedEdge(); 
+             this.lane.addEdge(grid.getCell(i, end.getRight()), grid.getCell(i - 1, end.getRight()), d); 
+             this.lane.setEdgeWeight(d, STWEIGHT);
+       }
+       if (this.sense.equals(DirOfMovement.NORTH_SOUTH)) {
+
+           DefaultWeightedEdge d = new DefaultWeightedEdge();
+           this.lane.addEdge(grid.getCell(end.getLeft(), i), grid.getCell(end.getLeft(), i - 1), d);
+           this.lane.setEdgeWeight(d, STWEIGHT);
+       }
+   }
+}
+
+/**
+ * create the lane.
+ */
+public void createLane() {
+    this.setConnectCrossroad();
+    this.setStartEnd();
+    this.createVertices();
+    this.createEdges();
 }
 
 /**
  *  {@inheritDoc}
  */
-public ImmutableValueGraph<Cell, Integer> createGraph() {
-  MutableValueGraph<Cell, Integer> lane = ValueGraphBuilder.directed().build();
-  Pair<Integer, Integer> p = this.setParameters();
-  this.setConnectCrossroad();
-  this.setStartEnd();
-
-  for (int i = p.getLeft(); i < p.getRight(); i++) {
-     if (this.sense.equals(DirOfMovement.WEST_EAST)) { 
-         lane.putEdgeValue(grid.getCell(end.getPosition().getLeft(), i), grid.getCell(end.getPosition().getLeft(), i + 1), STWEIGHT);
-     }
-     if (this.sense.equals(DirOfMovement.NORTH_SOUTH)) {
-         lane.putEdgeValue(grid.getCell(i, end.getPosition().getRight()), grid.getCell(i + 1, end.getPosition().getRight()), STWEIGHT);
-     }
-  }
-
-  for (int i = p.getLeft(); i > p.getRight(); i--) {
-      if (this.sense.equals(DirOfMovement.EAST_WEST)) {
-          lane.putEdgeValue(grid.getCell(end.getPosition().getLeft(), i), grid.getCell(end.getPosition().getLeft(), i - 1), STWEIGHT);
-      }
-      if (this.sense.equals(DirOfMovement.SOUTH_NORTH)) {
-          lane.putEdgeValue(grid.getCell(i, end.getPosition().getRight()), grid.getCell(i - 1, end.getPosition().getRight()), STWEIGHT);
-      }
-  }
-
-  return ImmutableValueGraph.copyOf(lane);
+public DirOfMovement getSense() {
+    return sense;
 }
+
+/**
+ *  {@inheritDoc}
+ */
+public SimpleDirectedWeightedGraph<Cell, DefaultWeightedEdge> getLane() {
+    return lane;
+}
+
 }
 
 
