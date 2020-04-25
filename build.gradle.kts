@@ -42,7 +42,10 @@ dependencies {
     // provides the implementation for parsing these expressions
     compile("javax.el:javax.el-api:3.0.1-b06")
     compile("org.glassfish:javax.el:3.0.1-b06")
-
+	 
+	// JGraphT library for using graphs in Java
+    compile("org.jgrapht:jgrapht-jdk1.5:0.7.3")
+     
     for (platform in supportedPlatforms) {
         for (module in javaFXModules) {
             implementation("org.openjfx:javafx-$module:13:$platform")
