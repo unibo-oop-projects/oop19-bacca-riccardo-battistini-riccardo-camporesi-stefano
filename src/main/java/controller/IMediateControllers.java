@@ -1,5 +1,7 @@
 package controller;
 
+import model.ScenarioParameters;
+
 public interface IMediateControllers {
 
     /**
@@ -15,9 +17,9 @@ public interface IMediateControllers {
     void registerControlPanelController(ControlPanelController controller);
 
     /**
-     * 
+     * @param parameters
      */
-    void menuBarControllerDoSomething();
+    void menuBarControllerDoSomething(ScenarioParameters parameters);
 
     /**
      * 
