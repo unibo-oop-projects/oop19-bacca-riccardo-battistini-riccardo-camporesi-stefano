@@ -17,7 +17,7 @@ public final class Main extends Application {
         final Parent root = FXMLLoader.load(ClassLoader.getSystemResource("layouts/base.fxml"));
         final Scene scene = new Scene(root);
         // Stage configuration
-        stage.setTitle("JavaFX - Complete Example");
+        stage.setTitle("Traffic Simulation");
         stage.setScene(scene);
         stage.show();
     }
