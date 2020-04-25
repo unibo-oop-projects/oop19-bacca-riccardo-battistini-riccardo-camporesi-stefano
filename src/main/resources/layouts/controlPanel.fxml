@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-    
+
 <?import java.lang.*?>
 <?import java.util.*?>
 <?import javafx.geometry.*?>
@@ -8,9 +8,9 @@
 <?import javafx.scene.paint.*?>
 <?import javafx.scene.text.*?>
 
-<VBox fx:id="controls" disable="true" layoutY="25.0" prefHeight="782.0" prefWidth="304.0" xmlns="http://javafx.com/javafx/8" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controller.ControlPanelController">
+<VBox fx:id="controls" disable="true" alignment="TOP_CENTER" layoutY="25.0" prefHeight="741.0" prefWidth="332.0" xmlns="http://javafx.com/javafx/8" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controller.ControlPanelController">
      <children>
-        <Button alignment="CENTER" contentDisplay="CENTER" mnemonicParsing="false" onMouseClicked="#start" prefHeight="29.0" prefWidth="304.0" text="START/STOP" textFill="#ed0707" underline="true">
+        <Button alignment="CENTER" contentDisplay="CENTER" mnemonicParsing="false" onMouseClicked="#start" prefHeight="31.0" prefWidth="284.0" text="START/STOP" textFill="#ed0707" underline="true">
            <font>
               <Font name="System Bold" size="15.0" />
            </font>
@@ -76,7 +76,7 @@
               <Insets top="10.0" />
            </VBox.margin>
         </Separator>
-        <CheckBox fx:id="stats" contentDisplay="CENTER" mnemonicParsing="false" onMouseReleased="#enableStats" prefHeight="25.0" prefWidth="322.0" text="ENABLE STATISTICS">
+        <CheckBox fx:id="stats" contentDisplay="CENTER" mnemonicParsing="false" onMouseReleased="#enableStats" prefHeight="25.0" prefWidth="344.0" text="ENABLE STATISTICS">
            <font>
               <Font size="15.0" />
            </font>
@@ -84,7 +84,7 @@
               <Insets left="10.0" />
            </VBox.margin>
         </CheckBox>
-        <CheckBox fx:id="dynamicTrafficLight" contentDisplay="CENTER" mnemonicParsing="false" prefHeight="25.0" prefWidth="308.0" text="ENABLE DYNAMIC TRAFFIC LIGHT"  onMouseReleased="#enableDynamicTrafficLight">
+        <CheckBox fx:id="dynamicTrafficLight" contentDisplay="CENTER" mnemonicParsing="false" onMouseReleased="#enableDynamicTrafficLight" prefHeight="25.0" prefWidth="343.0" text="ENABLE DYNAMIC TRAFFIC LIGHT">
            <font>
               <Font size="15.0" />
            </font>
@@ -144,26 +144,15 @@
               <Insets />
            </VBox.margin>
         </Label>
-        <Label alignment="CENTER" contentDisplay="CENTER" prefHeight="28.0" prefWidth="304.0" text="MAX ACCELERATION" textAlignment="CENTER" textOverrun="CLIP">
+        <Label alignment="CENTER" contentDisplay="CENTER"  prefHeight="28.0" prefWidth="304.0" text="MAX VELOCITY" textAlignment="CENTER" textOverrun="CLIP">
            <font>
               <Font size="14.0" />
            </font>
         </Label>
-        <Slider fx:id="maxAcc" blockIncrement="1.0" majorTickUnit="1.0" max="10.0" minorTickCount="0" onMouseReleased="#setMaxAcc" prefHeight="35.0" prefWidth="306.0" showTickLabels="true" showTickMarks="true" snapToTicks="true">
-           <VBox.margin>
-              <Insets left="10.0" right="10.0" />
-           </VBox.margin>
-        </Slider>
-        <Label alignment="CENTER" contentDisplay="CENTER" prefHeight="28.0" prefWidth="304.0" text="MAX DECELERATION" textAlignment="CENTER" textOverrun="CLIP">
-           <font>
-              <Font size="14.0" />
-           </font>
-        </Label>
-        <Slider fx:id="maxDec" blockIncrement="1.0" majorTickUnit="1.0" max="10.0" minorTickCount="0" onMouseReleased="#setMaxDec" prefHeight="33.0" prefWidth="275.0" showTickLabels="true" showTickMarks="true" snapToTicks="true">
-           <VBox.margin>
-              <Insets left="10.0" right="10.0" />
-           </VBox.margin>
-        </Slider>
+      <Slider fx:id="maxVel" onMouseReleased="#setMaxVel" blockIncrement="1.0" majorTickUnit="1.0" max="7.0" minorTickCount="0" prefHeight="35.0" prefWidth="306.0" showTickLabels="true" showTickMarks="true" snapToTicks="true">
+         <VBox.margin>
+            <Insets left="10.0" right="10.0" />
+         </VBox.margin></Slider>
         <Button alignment="CENTER" contentDisplay="CENTER" mnemonicParsing="false" onMouseReleased="#resetAll" prefHeight="27.0" prefWidth="305.0" text="RESET ALL" textFill="RED">
            <VBox.margin>
               <Insets left="10.0" right="10.0" top="10.0" />
@@ -176,7 +165,7 @@
      <opaqueInsets>
         <Insets />
      </opaqueInsets>
-     <padding>
-        <Insets bottom="5.0" />
-     </padding>
+   <padding>
+      <Insets bottom="5.0" />
+   </padding>
 </VBox>
