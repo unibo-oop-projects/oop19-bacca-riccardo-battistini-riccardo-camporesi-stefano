@@ -1,5 +1,7 @@
 package controller;
 
+import model.ScenarioParameters;
+
 public class ControllerMediator implements IMediateControllers {
 
     private MenuBarController menuBarController;
@@ -22,10 +24,10 @@ public class ControllerMediator implements IMediateControllers {
     }
 
     /**
-     * 
+     * @param parameters
      */
-    public void menuBarControllerDoSomething() {
-        menuBarController.doSomething();
+    public void menuBarControllerDoSomething(final ScenarioParameters parameters) {
+        menuBarController.doSomething(parameters);
 
     }
 

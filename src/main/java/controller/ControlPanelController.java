@@ -4,6 +4,7 @@ import javafx.fxml.FXML;
 import javafx.scene.control.CheckBox;
 import javafx.scene.control.Slider;
 import javafx.scene.layout.VBox;
+import model.ScenarioParameters;
 
 public class ControlPanelController {
 
@@ -19,6 +20,7 @@ public class ControlPanelController {
      * */
     private int simulationStat = 0;
 
+    private ScenarioParameters parameters = new ScenarioParameters();
 
     /*this VBox contains all the controls below*/
     @FXML 
@@ -32,9 +34,7 @@ public class ControlPanelController {
     @FXML
     private Slider west;
     @FXML
-    private Slider maxAcc;
-    @FXML
-    private Slider maxDec;
+    private Slider maxVel;
     @FXML
     private Slider greenLight;
     @FXML
@@ -61,41 +61,43 @@ public class ControlPanelController {
     @FXML
     public void setFromNorth() {
         System.out.println("macchine da nord: " + north.getValue());
+        parameters.setCarFromNorth((int) north.getValue());
     }
 
     @FXML
     public final void setFromSouth() {
         System.out.println("macchine da sud: " + south.getValue());
+        parameters.setCarFromSouth((int) south.getValue());
     }
 
     @FXML
     public final void setFromEast() {
         System.out.println("macchine da est: " + east.getValue());
+        parameters.setCarFromEast((int) east.getValue());
     }
 
     @FXML
     public final void setFromWest() {
         System.out.println("macchine da ovest: " + west.getValue());
+        parameters.setCarFromWest((int) west.getValue());
     }
 
     @FXML
-    public final void setMaxAcc() {
-        System.out.println("max acc: " + maxAcc.getValue());
-    }
-
-    @FXML
-    public final void setMaxDec() {
-        System.out.println("max dec: " + maxDec.getValue());
+    public final void setMaxVel() {
+        System.out.println("max acc: " + maxVel.getValue());
+        parameters.setMaxVel((int) maxVel.getValue());
     }
 
     @FXML
     public final void setGreenLight() {
         System.out.println("durata verde: " + greenLight.getValue());
+        parameters.setGreenLightTime((int) greenLight.getValue());
     }
 
     @FXML
     public final void setRedLight() {
         System.out.println("durata rosso: " + redLight.getValue());
+        parameters.setRedLightTime((int) redLight.getValue());
     }
 
     /**
@@ -118,9 +120,11 @@ public class ControlPanelController {
         if (setDynamicLight == 1) {
             System.out.println("hai disattivato il semaforo dinamico\n");
             setDynamicLight--;
+            parameters.setEnableDynamicTrafficLight(setDynamicLight);
         } else {
             System.out.println("hai attivato il semaforo dinamico\n");
             setDynamicLight++;
+            parameters.setEnableDynamicTrafficLight(setDynamicLight);
         }
     }
 
@@ -132,8 +136,7 @@ public class ControlPanelController {
         south.setValue(0);
         east.setValue(0);
         west.setValue(0);
-        maxAcc.setValue(0);
-        maxDec.setValue(0);
+        maxVel.setValue(3);
         greenLight.setValue(0);
         redLight.setValue(0);
 
@@ -154,6 +157,7 @@ public class ControlPanelController {
     public void resetAll() {
         resetParameters();
         resetTime();
+        controls.setDisable(true);
     }
 
     public final void correctedFile() {
@@ -163,8 +167,16 @@ public class ControlPanelController {
 
     public final void operateOn() {
        correctedFile();
+       getParametersInstance();
     }
 
+    public final void getParametersInstance() {
+        ControllerMediator.getInstance().menuBarControllerDoSomething(getParameters());
+    }
+
+    public final ScenarioParameters getParameters() {
+        return this.parameters;
+    }
 
 
 }

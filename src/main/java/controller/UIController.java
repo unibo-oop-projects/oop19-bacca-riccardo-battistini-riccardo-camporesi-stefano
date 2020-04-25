@@ -17,15 +17,10 @@ public class UIController {
     @FXML
     private SimTabController simTabController = new SimTabController();
 
-    @FXML
-    private StatsController statsController = new StatsController();
-
     public final void initialize() {
         ControllerMediator.getInstance().registerMenuBarController(menuController);
         ControllerMediator.getInstance().registerControlPanelController(controlController);
-     }
-
-
+    }
 }
 
 
