@@ -8,9 +8,12 @@ import java.util.Map.Entry;
 
 import org.apache.commons.lang3.tuple.Pair;
 
+
 import model.entities.Vehicle;
 import model.rules.DriverSight;
 import model.rules.StandardDriverBehaviour;
+import model.entities.vehicle.Vehicle;
+
 
 public class BasicScenario {
 

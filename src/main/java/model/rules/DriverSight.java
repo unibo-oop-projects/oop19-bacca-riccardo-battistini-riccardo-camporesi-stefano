@@ -7,8 +7,8 @@ import org.apache.commons.lang3.tuple.Pair;
 
 import java.util.Optional;
 
-import model.entities.Vehicle;
-import controller.io.ModelConstraints.DirOfMovement;
+import model.ModelConstraints.DirOfMovement;
+import model.entities.vehicle.Vehicle;
 
 public class DriverSight {
  

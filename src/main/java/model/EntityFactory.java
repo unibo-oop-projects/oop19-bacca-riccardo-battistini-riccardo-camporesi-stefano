@@ -1,6 +1,15 @@
 package model;
 
+
 import java.util.HashMap;
+
+import static model.ModelConstraints.AREAOFCONTROL;
+import static model.ModelConstraints.GRIDHEIGTH;
+import static model.ModelConstraints.GRIDWIDTH;
+import static model.ModelConstraints.MINACCELERATION;
+import static model.ModelConstraints.MINVELOCITY;
+
+
 import java.util.HashSet;
 import java.util.LinkedList;
 import java.util.List;
@@ -13,18 +22,7 @@ import org.jgrapht.Graphs;
 import org.jgrapht.graph.DefaultWeightedEdge;
 import org.jgrapht.graph.SimpleDirectedWeightedGraph;
 
-import static controller.io.ModelConstraints.MINVELOCITY;
-import static controller.io.ModelConstraints.AREAOFCONTROL;
-import static controller.io.ModelConstraints.GRIDHEIGTH;
-import static controller.io.ModelConstraints.GRIDWIDTH;
-import static controller.io.ModelConstraints.DirOfMovement;
-import model.entities.Vehicle;
-import model.entities.VehicleBuilder;
-import model.Grid.Grid;
-import model.Grid.GridImpl;
-import model.entities.OneWayRoad;
-import model.entities.Road;
-import model.entities.TwoWayRoad;
+
 
 /**
  * This class's purpose is to create the entities necessary for the creation of a BasicScenario.

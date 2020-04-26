@@ -4,7 +4,7 @@ import java.util.List;
 import java.util.function.Consumer;
 
 import model.Database;
-import model.entities.Vehicle;
+import model.entities.vehicle.Vehicle;
 
 /*
  * this class is used to update the vehicle list on the observable class "database" every time needed

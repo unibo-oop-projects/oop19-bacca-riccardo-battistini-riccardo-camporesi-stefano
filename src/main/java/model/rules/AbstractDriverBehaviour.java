@@ -1,6 +1,6 @@
 package model.rules;
 
-import model.entities.Vehicle;
+import model.entities.vehicle.Vehicle;
 
 public abstract class AbstractDriverBehaviour implements DriverBehaviour {
 

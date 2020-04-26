@@ -2,7 +2,7 @@ package model.rules;
 
 
 import model.Database;
-import model.entities.Vehicle;
+import model.entities.vehicle.Vehicle;
 
 public interface DriverBehaviour {
 

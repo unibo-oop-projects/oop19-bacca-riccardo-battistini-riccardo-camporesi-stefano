@@ -5,13 +5,10 @@ import java.util.Optional;
 
 import org.apache.commons.lang3.tuple.Pair;
 
-import controller.io.ModelConstraints;
-import controller.io.ModelConstraints.DirOfMovement;
-import model.entities.Vehicle;
 import model.Database;
-
-import observer.Observer;
-import observer.Subject;
+import model.ModelConstraints;
+import model.ModelConstraints.DirOfMovement;
+import model.entities.vehicle.Vehicle;
 
 public class StandardDriverBehaviour  extends AbstractDriverBehaviour implements DriverBehaviour, Observer {
 
