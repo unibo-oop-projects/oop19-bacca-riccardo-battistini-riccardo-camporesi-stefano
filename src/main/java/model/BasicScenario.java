@@ -8,7 +8,7 @@ import java.util.Map.Entry;
 
 import org.apache.commons.lang3.tuple.Pair;
 
-import model.entities.Vehicle;
+import model.entities.vehicle.Vehicle;
 
 public class BasicScenario {
 

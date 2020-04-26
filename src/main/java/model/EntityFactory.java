@@ -1,5 +1,11 @@
 package model;
 
+import static model.ModelConstraints.AREAOFCONTROL;
+import static model.ModelConstraints.GRIDHEIGTH;
+import static model.ModelConstraints.GRIDWIDTH;
+import static model.ModelConstraints.MINACCELERATION;
+import static model.ModelConstraints.MINVELOCITY;
+
 import java.util.HashSet;
 import java.util.Map.Entry;
 import java.util.Set;
@@ -8,22 +14,19 @@ import org.jgrapht.Graphs;
 import org.jgrapht.graph.DefaultWeightedEdge;
 import org.jgrapht.graph.SimpleDirectedWeightedGraph;
 
-import controller.io.ModelConstraints.DirOfMovement;
-import controller.io.ScenarioData;
-
-import static controller.io.ModelConstraints.MINVELOCITY;
-import static controller.io.ModelConstraints.MINACCELERATION;
-import static controller.io.ModelConstraints.AREAOFCONTROL;
-import static controller.io.ModelConstraints.GRIDHEIGTH;
-import static controller.io.ModelConstraints.GRIDWIDTH;
-import model.entities.Vehicle;
-import model.entities.VehicleBuilder;
-import model.Grid.Grid;
-import model.Grid.GridImpl;
-import model.entities.Lane;
-import model.entities.OneWayRoad;
-import model.entities.Road;
-import model.entities.TwoWayRoad;
+import controller.io.data.RoadInfo;
+import controller.io.data.ScenarioData;
+import controller.io.data.VehicleInfo;
+import model.environment.cell.Cell;
+import model.environment.grid.Grid;
+import model.environment.grid.GridImpl;
+import model.ModelConstraints.DirOfMovement;
+import model.entities.road.Lane;
+import model.entities.road.OneWayRoad;
+import model.entities.road.Road;
+import model.entities.road.TwoWayRoad;
+import model.entities.vehicle.Vehicle;
+import model.entities.vehicle.VehicleBuilder;
 
 /**
  * This class's purpose is to create the entities necessary for the creation of a BasicScenario.

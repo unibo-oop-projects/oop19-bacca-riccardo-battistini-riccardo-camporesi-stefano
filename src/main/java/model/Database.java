@@ -2,9 +2,9 @@ package model;
 
 import java.util.List;
 
-import model.entities.Vehicle;
-import observer.Observer;
-import observer.Subject;
+import model.entities.vehicle.Vehicle;
+import model.rules.Observer;
+import model.rules.Subject;
 
 public class Database implements Subject {
 
