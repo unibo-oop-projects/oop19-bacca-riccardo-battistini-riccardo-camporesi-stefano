@@ -2,17 +2,16 @@ package model.entities;
 
 import org.apache.commons.lang3.tuple.Pair;
 
+import controller.io.ModelConstraints.DirOfMovement;
+
 public class VehicleImpl implements Vehicle {
 
-private static final int MAXVEL = 0;
-private static final int MAXACC = 0;
-
 private int velocity;
-private int acceleration;
 private int areaOfControl;
 private Pair<Integer, Integer> position;
 private final Pair<Integer, Integer> departure;
 private final Pair<Integer, Integer> destination;
+private DirOfMovement sense;
 
 /**
  * Constructor to create a {@link Vehicle}.
@@ -22,13 +21,13 @@ private final Pair<Integer, Integer> destination;
  */
 //visibilità al solo package
 
-VehicleImpl(final int vel, final int acc, final int areaOfC, final Pair<Integer, Integer> start, final Pair<Integer, Integer> end) {
+VehicleImpl(final int vel, final int areaOfC, final Pair<Integer, Integer> start, final Pair<Integer, Integer> end, final DirOfMovement sense) {
  this.velocity = vel;
- this.acceleration = acc;
  this.areaOfControl = areaOfC;
  this.departure = start;
  this.position = start;
  this.destination = end;
+ this.sense = sense;
 }
 
 /**
@@ -40,14 +39,6 @@ public int getVelocity() {
  return this.velocity;
 }
 
-/**
- *  {@inheritDoc}
- */
-@Override
-public int getAcceleration() {
-
- return this.acceleration;
-}
 
 /**
  * {@inheritDoc}
@@ -66,6 +57,11 @@ return this.areaOfControl;
 public Pair<Integer, Integer> getPosition() {
 
  return this.position;
+}
+
+public void setPosition(Pair<Integer, Integer> pos) {
+ this.position = pos;
+ 
 }
 
 /**
@@ -92,56 +88,14 @@ public Pair<Integer, Integer> getDestination() {
  *  {@inheritDoc}
  */
 @Override
-public void incVelocity() {
+public void setVelocity(int velocity) {
 
- this.velocity++;
- this.controllVel();
+ this.velocity = velocity;
 }
 
-/**
- *  {@inheritDoc}
- */
-@Override
-public void dimVelocity() {
-
- this.velocity--;
- this.controllVel();
+public DirOfMovement getSense() {
+    return sense;
 }
 
-/**
- *  {@inheritDoc}
- */
-@Override
-public void incAcceleration() {
-
- this.acceleration++;
- this.controllAcc();
-}
-/**
- *  {@inheritDoc}
- */
-@Override
-public void dimAcceleration() {
-
- this.acceleration--;
- this.controllAcc();
-}
-
-/**
- * a private method that checks that velocity is within limits.
- */
-private void controllVel() {
-
- this.velocity = this.velocity < 0 ? 0 : this.velocity; 
- this.velocity = this.velocity > MAXVEL ? 10 : this.velocity;
-}
-/**
- * a private method that checks that acceleration is within limits.
- */
-private void controllAcc() {
-
- this.acceleration = this.acceleration < 0 ? 0 : this.acceleration;
- this.acceleration = this.acceleration > MAXACC ? 10 : this.acceleration;
-}
 
 }

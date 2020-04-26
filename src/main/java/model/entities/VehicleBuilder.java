@@ -2,17 +2,20 @@ package model.entities;
 
 import org.apache.commons.lang3.tuple.Pair;
 
+import controller.io.ModelConstraints.DirOfMovement;
+
 public class VehicleBuilder {
 
-private int MAXVEL = 20;
-private int MAXACC = 10;
-
-
 private int velocity;
-private int acceleration;
 private Pair<Integer, Integer> departure;
 private Pair<Integer, Integer> destination;
 private int areaOfControl;
+private DirOfMovement sense;
+
+public VehicleBuilder setSense(DirOfMovement sense) {
+    this.sense = sense;
+    return this;
+}
 
 /**
  * 
@@ -34,16 +37,6 @@ public VehicleBuilder setDeparture(final int x, final int y) {
 public VehicleBuilder setDestination(final int x, final int y) {
   this.destination = Pair.of(x, y);
   return this;
-}
-
-/**
- * 
- * @param acc the vehicle acceleration
- * @return this acceleration
- */
-public VehicleBuilder setAcceleration(final int acc) {
- this.acceleration = acc;
- return this;
 }
 
 /**
@@ -71,7 +64,7 @@ public VehicleBuilder setAreaOfControl(final int areaOfC) {
  * @return a Vehicle
  */
 public Vehicle build() {
-    return new VehicleImpl(velocity, acceleration, areaOfControl, departure, destination);
+    return new VehicleImpl(velocity, areaOfControl, departure, destination, sense);
 }
 
 }

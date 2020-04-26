@@ -2,17 +2,14 @@ package model.entities;
 
 import org.apache.commons.lang3.tuple.Pair;
 
+import controller.io.ModelConstraints.DirOfMovement;
+
 public interface Vehicle {
 
 /**
  * @return the vehicle velocity. 
  */
 int getVelocity();
-
-/**
- * @return the vehicle acceleration.
- */
-int getAcceleration();
 
 /**
  * 
@@ -25,6 +22,8 @@ int getAreaOfControl();
  * @return the position of the vehicle
  */
 Pair<Integer, Integer> getPosition();
+
+void setPosition(Pair<Integer, Integer> pos);
 
 /**
  * 
@@ -41,22 +40,9 @@ Pair<Integer, Integer> getDestination();
 /**
  * increase the vehicle velocity.
  */
-void incVelocity();
+void setVelocity(int velocity);
 
-/**
- * decreases the vehicle velocity.
- */
-void dimVelocity();
 
-/**
- * increase the vehicle acceleration.
- */
-void incAcceleration();
-
-/**
- * decrease the vehicle acceleration.
- */
-void dimAcceleration();
-
+DirOfMovement getSense();
 
 }
