@@ -14,8 +14,8 @@ public final class GridImpl<T> implements Grid<T> {
         private int columns;
  
         public GridImpl(final int rows, final int columns) {
-                this.rows = rows;
-                this.columns = columns;
+            this.rows = rows;
+            this.columns = columns;
         }
 
         public int getnRows() {
@@ -34,9 +34,23 @@ public final class GridImpl<T> implements Grid<T> {
             return genericMap.values().stream();
         }
 
-
         public T getElement(final Pair<Integer, Integer> pos) {
             return genericMap.get(pos);
         }
+
+        /**
+         * @return the genericMap
+         */
+        public Map<Pair<Integer, Integer>, T> getGenericMap() {
+            return genericMap;
+        }
+
+        /**
+         * @param genericMap the genericMap to set
+         */
+        public void setGenericMap(final Map<Pair<Integer, Integer>, T> genericMap) {
+            this.genericMap = genericMap;
+        }
+
 
 }
