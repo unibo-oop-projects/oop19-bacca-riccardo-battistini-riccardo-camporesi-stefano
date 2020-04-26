@@ -8,6 +8,7 @@ import javafx.fxml.FXML;
 import javafx.scene.control.Menu;
 import javafx.stage.Stage;
 import model.ScenarioParameters;
+import view.mediator.ControllerMediator;
 import view.utils.DialogManager;
 import view.utils.FileChooserClass;
 
