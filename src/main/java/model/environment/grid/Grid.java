@@ -1,14 +1,11 @@
 package model.environment.grid;
 
-import java.util.Iterator;
 import java.util.stream.Stream;
 
 import org.apache.commons.lang3.tuple.Pair;
 
-import model.environment.cell.CellImpl;
 
-
-public interface Grid<Cell> {
+public interface Grid<T> {
 
         /**
          * @return the number of rows
@@ -21,23 +18,17 @@ public interface Grid<Cell> {
         int getnColumns();
 
         /**
-         * @param row
-         * @param column
-         * @return gets the value of the corresponding cell, or null if none is defined
+         * @return a new stream composed by the keys of the genericMap
          */
-        CellImpl getCell(int row, int column);
+        Stream<Pair<Integer, Integer>> getKeyStream();
 
         /**
-         * @return a new set<Pair> composed by cells inside the grid
+         * @return a stream composed by the values of the genericMap
          */
-        Stream<Pair<Integer, Integer>> getSet();
+        Stream<T> getValueStream();
 
-        /**
-         * @param onlyNonNull
-         * @return iterates row-by-row the grid, excluding empty cells if the argument is true
-         * This Iterator has been token from an older exam
-         */
-        Iterator<CellImpl> iterator(boolean onlyNonNull);
+        T getElement(Pair<Integer, Integer> pos);
+
 }
 
 
