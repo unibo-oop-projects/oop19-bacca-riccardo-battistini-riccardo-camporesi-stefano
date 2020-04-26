@@ -12,7 +12,7 @@ private Pair<Integer, Integer> destination;
 private int areaOfControl;
 private DirOfMovement sense;
 
-public VehicleBuilder setSense(DirOfMovement sense) {
+public final VehicleBuilder setSense(DirOfMovement sense) {
     this.sense = sense;
     return this;
 }

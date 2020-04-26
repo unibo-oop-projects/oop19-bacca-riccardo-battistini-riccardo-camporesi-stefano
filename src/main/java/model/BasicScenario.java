@@ -8,14 +8,10 @@ import java.util.Map.Entry;
 
 import org.apache.commons.lang3.tuple.Pair;
 
-import Vehicles.Vehicle;
-import Vehicles.VehicleBuilder;
-import base.ModelConstraints.DirOfMovement;
-import rules.DriverSight;
-import rules.StandardDriverBehaviour;
+import model.entities.Vehicle;
 
 public class BasicScenario {
-    
+
     private static final int MINVELOCITY = 20;
     private static final int MINACCELERATION = 10;
     private static final int AREAOFCONTROL = 15;
@@ -24,7 +20,7 @@ public class BasicScenario {
     private DriverSight sight;
     private StandardDriverBehaviour behaviour;
     private Map<List<Vehicle>, List<Pair<Integer, Integer>>> carRoutes;
-    
+
 
     public BasicScenario() {
         this.carRoutes = new HashMap<>();
