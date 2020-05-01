@@ -1,29 +1,27 @@
 package view.controllers;
 
+import java.io.IOException;
+import java.util.HashMap;
+import java.util.Map;
+
 import javafx.fxml.FXML;
 import javafx.scene.control.CheckBox;
 import javafx.scene.control.Slider;
 import javafx.scene.layout.VBox;
-import model.ScenarioParameters;
-import view.mediator.ControllerMediator;
+import view.utils.ViewParameters;
+import view.utils.sceneFactory.SceneManager;
+import static model.ModelConstraints.Weather;
+import view.utils.ControllerVariablesNames;
+
 
 public class ControlPanelController {
 
-    /**
-     * @to know the current state of the stats panel
-     * */
-    private int setStats = 0;
+    private ViewParameters viewParam;
 
+    private int simulationStat = 0;
     private int setDynamicLight = 0;
 
-    /**
-     * @to know the current state of the simulation
-     * */
-    private int simulationStat = 0;
 
-    private ScenarioParameters parameters = new ScenarioParameters();
-
-    /*this VBox contains all the controls below*/
     @FXML 
     private VBox controls;
     @FXML
@@ -41,92 +39,79 @@ public class ControlPanelController {
     @FXML
     private Slider redLight;
     @FXML
-    private CheckBox stats;
-    @FXML
     private CheckBox dynamicTrafficLight;
 
+    private Map<ControllerVariablesNames, Double> values = new HashMap<>();
 
     public final void start() {
-        if (simulationStat == 1) {
-            System.out.println("hai disattivato la simulazione\n");
-            simulationStat--;
-        } else {
-            System.out.println("hai attivato la simulazione\n");
-            simulationStat++;
-        }
+        simulationStat = ((simulationStat == 1) ? (0) : (1));
+        values.compute(ControllerVariablesNames.SIMULATIONSTAT, (key, val) -> val = (double) simulationStat);
+        this.viewParam.setValues(values);
+        System.out.println(values);
+        controls.setDisable(false);
     }
+
 
     /**
      * @sets the values of all the different sliders
      */
     @FXML
     public void setFromNorth() {
-        System.out.println("macchine da nord: " + north.getValue());
-        parameters.setCarFromNorth((int) north.getValue());
+        values.compute(ControllerVariablesNames.NORTH, (key, val) -> val = north.getValue());
+
+        this.viewParam.setValues(values);
     }
 
     @FXML
     public final void setFromSouth() {
-        System.out.println("macchine da sud: " + south.getValue());
-        parameters.setCarFromSouth((int) south.getValue());
+        values.compute(ControllerVariablesNames.SOUTH, (key, val) -> val = south.getValue());
+
+        this.viewParam.setValues(values);
     }
 
     @FXML
     public final void setFromEast() {
-        System.out.println("macchine da est: " + east.getValue());
-        parameters.setCarFromEast((int) east.getValue());
+        values.compute(ControllerVariablesNames.EAST, (key, val) -> val = east.getValue());
+
+        this.viewParam.setValues(values);
     }
 
     @FXML
     public final void setFromWest() {
-        System.out.println("macchine da ovest: " + west.getValue());
-        parameters.setCarFromWest((int) west.getValue());
+        values.compute(ControllerVariablesNames.WEST, (key, val) -> val = west.getValue());
+
+        this.viewParam.setValues(values);
     }
 
     @FXML
     public final void setMaxVel() {
-        System.out.println("max acc: " + maxVel.getValue());
-        parameters.setMaxVel((int) maxVel.getValue());
+        values.compute(ControllerVariablesNames.MAXVEL, (key, val) -> val = maxVel.getValue());
+
+        this.viewParam.setValues(values);
     }
 
     @FXML
     public final void setGreenLight() {
-        System.out.println("durata verde: " + greenLight.getValue());
-        parameters.setGreenLightTime((int) greenLight.getValue());
+        values.compute(ControllerVariablesNames.GREENLIGHT, (key, val) -> val = greenLight.getValue());
+
+        this.viewParam.setValues(values);
     }
 
     @FXML
     public final void setRedLight() {
-        System.out.println("durata rosso: " + redLight.getValue());
-        parameters.setRedLightTime((int) redLight.getValue());
-    }
+        values.compute(ControllerVariablesNames.REDLIGHT, (key, val) -> val = redLight.getValue());
 
-    /**
-     * @sets activation or reactivation of statistics panel
-     */
-    public void enableStats() {
-        if (setStats == 1) {
-            System.out.println("hai disattivato le statistiche\n");
-            setStats--;
-        } else {
-            System.out.println("hai attivato le statistiche\n");
-            setStats++;
-        }
+        this.viewParam.setValues(values);
     }
 
     /**
      * @sets activation or reactivation of statistics panel
      */
     public void enableDynamicTrafficLight() {
-        if (setDynamicLight == 1) {
-            System.out.println("hai disattivato il semaforo dinamico\n");
-            setDynamicLight--;
-            parameters.setEnableDynamicTrafficLight(setDynamicLight);
-        } else {
-            System.out.println("hai attivato il semaforo dinamico\n");
-            setDynamicLight++;
-            parameters.setEnableDynamicTrafficLight(setDynamicLight);
-        }
+        setDynamicLight = ((setDynamicLight == 1) ? (0) : (1));
+        values.compute(ControllerVariablesNames.DYNAMICLIGHT, (key, val) -> val = (double) setDynamicLight);
+
+        this.viewParam.setValues(values);
     }
 
     /**
@@ -137,16 +122,16 @@ public class ControlPanelController {
         south.setValue(0);
         east.setValue(0);
         west.setValue(0);
-        maxVel.setValue(3);
+        maxVel.setValue(values.get(ControllerVariablesNames.MAXVEL));
         greenLight.setValue(0);
         redLight.setValue(0);
-
-        setStats = 0;
-        stats.setSelected(false);
-        setDynamicLight = 0;
         dynamicTrafficLight.setSelected(false);
 
+        values.entrySet().stream().forEach(x -> x.setValue(0.0));
+        values.entrySet().stream().filter(x -> x.getKey().equals(ControllerVariablesNames.MAXVEL)).map(x -> x.setValue(4.0));
+        this.viewParam.setValues(values);
     }
+
 
     public final void resetTime() {
         start();
@@ -161,22 +146,43 @@ public class ControlPanelController {
         controls.setDisable(true);
     }
 
-    public final void correctedFile() {
-        resetAll();
-        controls.setDisable(false);
+
+    public final void operateOn() throws IOException {
+        SceneManager manager = new SceneManager();
+        manager.getScenefactory().wizardLoader().load();
     }
 
-    public final void operateOn() {
-       correctedFile();
-       getParametersInstance();
+    public final void confirmWizardParameters(final ChoiceController controller) {
+        values.compute(ControllerVariablesNames.NROADS, (key, val) -> val = (double) controller.getNroads());
+        values.compute(ControllerVariablesNames.NLANES, (key, val) -> val = (double) controller.getNlanes());
+        values.compute(ControllerVariablesNames.WEATHERCONDITIONS, (key, val) -> val = (double) (controller.getWeather() == Weather.SUNNY 
+                ? 1 : controller.getWeather() == Weather.CLOUDY 
+                ? 2 : 3));
+        this.viewParam.setValues(values);
+        start();
     }
 
-    public final void getParametersInstance() {
-        ControllerMediator.getInstance().menuBarControllerDoSomething(getParameters());
+
+    /**
+     * @return the controls
+     */
+    public VBox getControls() {
+        return controls;
     }
 
-    public final ScenarioParameters getParameters() {
-        return this.parameters;
+    /**
+     * @return the viewParam
+     */
+    public ViewParameters getViewParam() {
+        return viewParam;
+    }
+
+
+    /**
+     * @param viewParam the viewParam to set
+     */
+    public void setViewParam(final ViewParameters viewParam) {
+        this.viewParam = viewParam;
     }
 
 

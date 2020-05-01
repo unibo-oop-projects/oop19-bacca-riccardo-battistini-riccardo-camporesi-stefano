@@ -7,10 +7,8 @@ import javafx.application.Platform;
 import javafx.fxml.FXML;
 import javafx.scene.control.Menu;
 import javafx.stage.Stage;
-import model.ScenarioParameters;
 import view.mediator.ControllerMediator;
-import view.utils.DialogManager;
-import view.utils.FileChooserClass;
+import view.utils.ViewParameters;
 
 public class MenuBarController {
 
@@ -20,18 +18,14 @@ public class MenuBarController {
     @FXML
     private Menu recent;
 
-    private ScenarioParameters parametersInstance;
-
-    private static final DialogManager MANAGER = new DialogManager();
-
-    private FileChooserClass filechooser = new FileChooserClass(this);
+    private ViewParameters viewParam;
 
     /**
      * @throws IOException 
      * @sets the configuration file selected by the user
      */
     public void openFile() throws IOException {
-        MANAGER.getDialogfactory().fileChooser(new IOException(), this).show();
+        ControllerMediator.getInstance().controlPanelControllerOperateOn();
     }
 
     /**
@@ -39,7 +33,7 @@ public class MenuBarController {
      * @param file
      */
     public void openRecent(final File file) {
-        filechooser.openRecent(file);
+        //da cavare
     }
 
     /**
@@ -47,8 +41,7 @@ public class MenuBarController {
      */
     @FXML
     public void clear() {
-        recent.getItems().clear();
-        filechooser.clearRecents();
+        //da cavare
     }
 
     /**
@@ -65,22 +58,25 @@ public class MenuBarController {
     }
 
     public final void resetParameters() {
-        ControllerMediator.getInstance().controlPanelControllerOperateOn();
+        ControllerMediator.getInstance().controlPanelControllerResetParameters();
     }
 
-    public final void doSomething(final ScenarioParameters parametersInstance) {
-        this.parametersInstance = parametersInstance;
+    /**
+     * @return the viewParam
+     */
+    public ViewParameters getViewParam() {
+        return viewParam;
     }
 
-    public final Stage getStage() {
-        return this.primaryStage;
+    /**
+     * @param viewParam the viewParam to set
+     */
+    public void setViewParam(final ViewParameters viewParam) {
+        this.viewParam = viewParam;
     }
 
-    public final Menu getRecent() {
-        return this.recent;
+    public void doSomething() {
+
     }
 
-    public final ScenarioParameters getParametersInstance() {
-        return this.parametersInstance;
-    }
 }
