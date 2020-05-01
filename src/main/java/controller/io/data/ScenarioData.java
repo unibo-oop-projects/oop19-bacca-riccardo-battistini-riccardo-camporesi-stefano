@@ -1,9 +1,7 @@
 package controller.io.data;
 
-import static model.ModelConstraints.MAXGRIDHEIGTH;
-import static model.ModelConstraints.MAXGRIDWIDTH;
-import static model.ModelConstraints.MINGRIDHEIGTH;
-import static model.ModelConstraints.MINGRIDWIDTH;
+import static model.ModelConstraints.GRIDHEIGTH;
+import static model.ModelConstraints.GRIDWIDTH;
 import static model.ModelConstraints.Weather;
 
 import java.util.Set;

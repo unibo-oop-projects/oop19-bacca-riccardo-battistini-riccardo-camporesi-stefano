@@ -11,7 +11,7 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.dataformat.yaml.YAMLFactory;
 
 import controller.io.data.ScenarioData;
-import view.utils.DialogManager;
+import view.utils.dialog.DialogManager;
 
 public class ScenarioLoaderImpl implements ScenarioLoader {
 
