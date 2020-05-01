@@ -1,13 +1,15 @@
-package view.utils;
+package view.utils.sceneFactory;
+
+import java.io.IOException;
 
 /**
  * This is an interface for Dialogs. These objects can be shown as popups and interact with the user.
  */
-public interface Dialog {
+public interface SceneLoader {
 
     /**
      * Sets and show the dialog.
      */
-    void show();
+    void load() throws IOException;
 }
 

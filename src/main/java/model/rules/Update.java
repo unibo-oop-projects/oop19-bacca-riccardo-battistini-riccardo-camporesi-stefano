@@ -3,7 +3,7 @@ package model.rules;
 import java.util.List;
 import java.util.function.Consumer;
 
-import model.Database;
+import model.RulesDatabase;
 import model.entities.vehicle.Vehicle;
 
 /*
@@ -11,18 +11,18 @@ import model.entities.vehicle.Vehicle;
  */
 public class Update implements Consumer<List<Vehicle>> {
 
-    private Database database;
+    private RulesDatabase database;
 
 
     public final void accept(final List<Vehicle> vehicles) {
         database.modidyVehicleList(vehicles);
     }
 
-    public final Database getDatabase() {
+    public final RulesDatabase getDatabase() {
         return database;
     }
 
-    public final void setDatabase(final Database database) {
+    public final void setDatabase(final RulesDatabase database) {
         this.database = database;
     }
 

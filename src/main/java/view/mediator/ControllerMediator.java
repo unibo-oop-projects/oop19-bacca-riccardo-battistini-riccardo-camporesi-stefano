@@ -1,6 +1,8 @@
 package view.mediator;
 
-import model.ScenarioParameters;
+import java.io.IOException;
+
+import view.controllers.ChoiceController;
 import view.controllers.ControlPanelController;
 import view.controllers.MenuBarController;
 
@@ -22,23 +24,30 @@ public class ControllerMediator implements IMediateControllers {
      */
     public void registerControlPanelController(final ControlPanelController controller) {
         controlPanelController = controller;
-
-    }
-
-    /**
-     * @param parameters
-     */
-    public void menuBarControllerDoSomething(final ScenarioParameters parameters) {
-        menuBarController.doSomething(parameters);
-
     }
 
     /**
      * 
      */
-    public void controlPanelControllerOperateOn() {
+    public void menuBarControllerDoSomething() {
+        menuBarController.doSomething();
+    }
+
+    /**
+     * @throws IOException 
+     * 
+     */
+    public void controlPanelControllerOperateOn() throws IOException {
         controlPanelController.operateOn();
 
+    }
+
+    public final void controlPanelControllerConfirmedWizardParameters(final ChoiceController controller) {
+        controlPanelController.confirmWizardParameters(controller);
+    }
+
+    public final void controlPanelControllerResetParameters() {
+        controlPanelController.resetParameters();
     }
 
     public static ControllerMediator getInstance() {

@@ -1,6 +1,7 @@
 package view.mediator;
 
-import model.ScenarioParameters;
+import java.io.IOException;
+
 import view.controllers.ControlPanelController;
 import view.controllers.MenuBarController;
 
@@ -19,12 +20,12 @@ public interface IMediateControllers {
     void registerControlPanelController(ControlPanelController controller);
 
     /**
-     * @param parameters
+     *
      */
-    void menuBarControllerDoSomething(ScenarioParameters parameters);
+    void menuBarControllerDoSomething();
 
     /**
      * 
      */
-    void controlPanelControllerOperateOn();
+    void controlPanelControllerOperateOn() throws IOException;
 }

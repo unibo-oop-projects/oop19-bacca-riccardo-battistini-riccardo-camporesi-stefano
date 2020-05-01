@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-    
+
 <?import java.lang.*?>
 <?import java.util.*?>
 <?import javafx.geometry.*?>
@@ -8,29 +8,17 @@
 <?import javafx.scene.paint.*?>
 <?import javafx.scene.text.*?>
 
-
 <MenuBar VBox.vgrow="NEVER" xmlns="http://javafx.com/javafx/8" xmlns:fx="http://javafx.com/fxml/1" fx:controller="view.controllers.MenuBarController">
   <menus>
     <Menu mnemonicParsing="false" text="File">
       <items>
         <MenuItem mnemonicParsing="false" onAction="#openFile" text="Open…" />
-        <Menu fx:id="recent" mnemonicParsing="false" text="Open Recent Files">
-                 <items>
-                    <SeparatorMenuItem mnemonicParsing="false" />
-                    <MenuItem mnemonicParsing="false" onAction="#clear" text="Clear History" />
-                 </items></Menu>
-        <SeparatorMenuItem mnemonicParsing="false" />
-        <MenuItem mnemonicParsing="false" text="Save" />
-        <MenuItem mnemonicParsing="false" text="Save As…" />
         <SeparatorMenuItem mnemonicParsing="false" />
         <MenuItem mnemonicParsing="false" onAction="#quit" text="Quit" />
       </items>
     </Menu>
     <Menu mnemonicParsing="false" text="Edit">
       <items>
-        <MenuItem mnemonicParsing="false" text="Undo" />
-        <MenuItem mnemonicParsing="false" text="Redo" />
-              <SeparatorMenuItem mnemonicParsing="false" />
               <MenuItem mnemonicParsing="false" onAction="#resetParameters" text="Reset Parameters" />
               <MenuItem mnemonicParsing="false" text="Reset Time" />
               <SeparatorMenuItem mnemonicParsing="false" />

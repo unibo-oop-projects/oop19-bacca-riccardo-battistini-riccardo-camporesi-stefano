@@ -5,12 +5,12 @@ import java.util.Optional;
 
 import org.apache.commons.lang3.tuple.Pair;
 
-import model.Database;
+import model.RulesDatabase;
 import model.ModelConstraints;
 import model.ModelConstraints.DirOfMovement;
 import model.entities.vehicle.Vehicle;
 
-public class StandardDriverBehaviour  extends AbstractDriverBehaviour implements DriverBehaviour, Observer {
+public class StandardDriverBehaviour  extends AbstractDriverBehaviour implements Observer {
 
     private DriverSight sight;
     private List<Vehicle> vehicles;
@@ -24,12 +24,12 @@ public class StandardDriverBehaviour  extends AbstractDriverBehaviour implements
 
 
     public final void update() {
-        List<Vehicle> vehicle = (List<Vehicle>) database.getUpdate(this);
+        List<Vehicle> vehicle = database.getUpdate(this);
         this.vehicles = !vehicle.equals(vehicles) ? vehicle : vehicles;
     }
 
 
-    public final void roadSight(final Database database) {
+    public final void roadSight(final RulesDatabase database) {
         listUpdater.setDatabase(database);
 
         setVelocity();
@@ -53,7 +53,7 @@ public class StandardDriverBehaviour  extends AbstractDriverBehaviour implements
 
 
     private void randomization() {
-        double probSlowdown = 0.75;
+        double probSlowdown = Math.random();
         for (Vehicle v: vehicles) {
             v.setVelocity(((v.getVelocity() > 0) && (Math.random() <= probSlowdown)) 
                     ? v.getVelocity() - ModelConstraints.CONST_ACCELERATION : v.getVelocity());

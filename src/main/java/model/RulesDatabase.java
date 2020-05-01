@@ -1,17 +1,20 @@
 package model;
 
+import java.util.LinkedList;
 import java.util.List;
+import java.util.Optional;
 
 import model.entities.vehicle.Vehicle;
 import model.rules.Observer;
 import model.rules.Subject;
 
-public class Database implements Subject {
+public class RulesDatabase implements Subject {
 
     private List<Vehicle> vehicles;
     private List<Observer> observers;
 
-    public Database(final List<Vehicle> vehicles) {
+    public RulesDatabase(final List<Vehicle> vehicles) {
+        this.observers = new LinkedList<>();
         this.vehicles = vehicles;
     }
 
@@ -21,12 +24,7 @@ public class Database implements Subject {
     }
 
     public final void register(final Observer obj) {
-        if (obj == null) {
-            throw new NullPointerException("Null Observer");
-        }
-        if (!observers.contains(obj)) {
-            observers.add(obj);
-        }
+        this.observers.add(Optional.of(obj).orElseThrow());
     }
 
     public final void unregister(final Observer obj) {
@@ -35,9 +33,7 @@ public class Database implements Subject {
 
 
     public final void notifyObservers() {
-        for (Observer obj : observers) {
-                obj.update();
-        }
+        observers.forEach(x -> x.update());
     }
 
     public final List<Vehicle> getUpdate(final Observer obj) {

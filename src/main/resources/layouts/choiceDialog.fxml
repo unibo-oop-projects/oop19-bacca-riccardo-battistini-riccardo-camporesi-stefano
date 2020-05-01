@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.text.*?>
+<?import javafx.scene.control.*?>
+<?import java.lang.*?>
+<?import javafx.scene.layout.*?>
+
+<Pane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="307.0" prefWidth="378.0" xmlns="http://javafx.com/javafx/8" xmlns:fx="http://javafx.com/fxml/1" fx:controller="view.controllers.ChoiceController">
+   <children>
+      <Label alignment="CENTER" contentDisplay="CENTER" layoutX="27.0" layoutY="20.0" text="Please select values for this parameters:" textAlignment="CENTER" underline="true">
+         <font>
+            <Font size="18.0" />
+         </font>
+      </Label>
+      <Label layoutX="34.0" layoutY="82.0" text="Number of roads:" />
+      <Separator layoutX="27.0" layoutY="116.0" prefHeight="6.0" prefWidth="324.0" />
+      <Label layoutX="34.0" layoutY="147.0" text="Number of lanes per road:" />
+      <Label layoutX="34.0" layoutY="217.0" text="Weather conditions:" />
+      <Separator layoutX="27.0" layoutY="182.0" prefHeight="6.0" prefWidth="324.0" />
+      <Separator layoutX="27.0" layoutY="252.0" prefHeight="0.0" prefWidth="324.0" />
+      <Button layoutX="277.0" layoutY="266.0" mnemonicParsing="false" onMouseReleased="#confirmParameters" text="CONFIRM" />
+      <Button fx:id="closeButton" layoutX="34.0" layoutY="266.0" mnemonicParsing="false" onMouseReleased="#closeWizard" text="CANCEL" />
+      <ComboBox fx:id="nroads" layoutX="202.0" layoutY="77.0" prefWidth="150.0" />
+      <ComboBox fx:id="nlanes" layoutX="202.0" layoutY="140.0" prefWidth="150.0" />
+      <ComboBox fx:id="weather" layoutX="202.0" layoutY="212.0" prefWidth="150.0" />
+   </children>
+</Pane>

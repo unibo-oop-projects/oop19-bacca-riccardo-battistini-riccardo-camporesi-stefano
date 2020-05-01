@@ -78,6 +78,23 @@ public final class ModelConstraints {
     public static final int MAXLANESPERROAD = 2;
 
 
+    public enum Weather {
+        /**
+         * edges weight = 1
+         */
+        SUNNY,
+
+        /**
+         * edges weight = 2
+         */
+        CLOUDY,
+
+        /**
+         * edges weight = 3
+         */
+        RAINY;
+    }
+
     public enum DirOfMovement {
         /**
          * 
@@ -98,23 +115,6 @@ public final class ModelConstraints {
          * 
          */
         WEST_EAST; 
-    }
-
-    public enum Weather {
-        /**
-         *
-         */
-        SUNNY, 
-
-        /**
-         * 
-         */
-        FOGGY,
-
-        /**
-         * 
-         */
-        RAINY;
     }
 
     public enum GeneratorType {
