@@ -2,7 +2,7 @@ package model.rules;
 
 import model.entities.vehicle.Vehicle;
 
-public abstract class AbstractDriverBehaviour implements DriverBehaviour {
+public abstract class AbstractDriverBehaviour implements DriverBehaviour, Observer {
 
     private Vehicle vehicle;
 

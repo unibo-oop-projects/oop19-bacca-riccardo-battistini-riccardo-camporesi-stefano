@@ -4,7 +4,6 @@ import java.util.List;
 
 import model.entities.vehicle.Vehicle;
 
-
 public interface Subject {
 
     void register(Observer obj);
