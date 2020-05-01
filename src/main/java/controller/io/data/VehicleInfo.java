@@ -10,7 +10,7 @@ import model.ModelConstraints.GeneratorType;
 public final class VehicleInfo {
 
     @ValueOfEnum(enumClass = ModelConstraints.DirOfMovement.class, message = "it must be any of {enumClass}")
-    private String sense;
+    private DirOfMovement sense;
 
     @Size(min = ModelConstraints.MINLANESPERROAD, max = ModelConstraints.MAXLANESPERROAD, 
             message = "The value representing the number of allowed lanes must be comprised between {min} and {max}")
@@ -21,11 +21,11 @@ public final class VehicleInfo {
 
     private VehicleInfo() { }
 
-    public String getSense() {
+    public DirOfMovement getSense() {
             return sense;
     }
 
-    public void setSense(final String sense) {
+    public void setSense(final DirOfMovement sense) {
             this.sense = sense;
     }
 

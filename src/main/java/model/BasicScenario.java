@@ -21,7 +21,7 @@ public class BasicScenario {
     private Database database;
     private DriverSight sight;
     private StandardDriverBehaviour behaviour;
-    private Map<List<Vehicle>, List<Pair<Integer, Integer>>> carRoutes;
+    private Map<List<Vehicle>, LinkedList<Pair<Integer, Integer>>> carRoutes;
 
 
     public BasicScenario() {
@@ -32,9 +32,7 @@ public class BasicScenario {
         behaviour = new StandardDriverBehaviour(sight, database);
         database.register(behaviour);
 
-        for(int i=0; i<15; i++) {
-            vehicles.add(createVehicles());
-        }
+       
 
         database.modidyVehicleList(getVehicles());
     }

@@ -30,6 +30,6 @@ public abstract class NWayRoad implements Road {
      dist = (int) Math.ceil((double) this.grid.getnColumns() / (2));
      return dist; 
     }
-    
+
 
 }

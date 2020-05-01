@@ -19,7 +19,7 @@ public final class RoadInfo {
     private int lanesNumber;
 
     @ValueOfEnum(enumClass = ModelConstraints.DirOfMovement.class, message = "it must be any of {enumClass}")
-    private String sense;
+    private DirOfMovement sense;
 
     @ValueOfEnum(enumClass = ModelConstraints.Obstacles.class, message = "it must be any of {enumClass}")
     private String obstacles;
@@ -34,7 +34,7 @@ public final class RoadInfo {
             return lanesNumber;
     }
 
-    public String getSense() {
+    public DirOfMovement getSense() {
             return sense;
     }
 
@@ -50,7 +50,7 @@ public final class RoadInfo {
             this.lanesNumber = lanesNumber;
     }
 
-    public void setSense(final String sense) {
+    public void setSense(final DirOfMovement sense) {
             this.sense = sense;
     }
 

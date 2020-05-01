@@ -62,8 +62,8 @@ private void findSense() {
  */
 private Lane setStartEnd() {
 
-  this.grid.getCell(start.getLeft(), start.getRight()).setType(Type.START);
-  this.grid.getCell(end.getLeft(), end.getRight()).setType(Type.END);
+  this.grid.getElement(start).setType(Type.START);
+  this.grid.getElement(end).setType(Type.END);
   return this;
 }
 
@@ -75,7 +75,7 @@ private Lane setConnectCrossroad() {
 
 this.refinedSet().filter(p -> p != start)
                  .filter(p -> p != end)
-                 .map(p -> grid.getCell(p.getLeft(), p.getRight()))
+                 .map(p -> grid.getElement(p))
                  .forEach(p -> p.setType(p.getType() == Type.CONNECTION ? Type.CROSSROAD : Type.CONNECTION));
  return this;
 }
@@ -88,12 +88,12 @@ private Stream<Pair<Integer, Integer>> refinedSet() {
 
   if (this.sense.equals(DirOfMovement.EAST_WEST) || this.sense.equals(DirOfMovement.WEST_EAST)) {
 
-    return this.grid.getSet().filter(p -> p.getRight().equals(start.getRight()));
+    return this.grid.getKeyStream().filter(p -> p.getRight().equals(start.getRight()));
   }
 
   else {
 
-    return this.grid.getSet().filter(p -> p.getLeft().equals(start.getLeft()));
+    return this.grid.getKeyStream().filter(p -> p.getLeft().equals(start.getLeft()));
   }
 }
 
@@ -125,19 +125,19 @@ private void createVertices() {
  
   for (int i = p.getLeft(); i <= p.getRight(); i++) {
      if (this.sense.equals(DirOfMovement.WEST_EAST)) { 
-         this.lane.addVertex(grid.getCell(i, end.getRight()));
+         this.lane.addVertex(grid.getElement(Pair.of(i, end.getRight())));
      }
      if (this.sense.equals(DirOfMovement.SOUTH_NORTH)) {
-         this.lane.addVertex(grid.getCell(end.getLeft(), i));
-     }
+         this.lane.addVertex(grid.getElement(Pair.of(end.getLeft(), i)));
+     } 
   }
 
   for (int i = p.getLeft(); i >= p.getRight(); i--) {
       if (this.sense.equals(DirOfMovement.EAST_WEST)) {
-          this.lane.addVertex(grid.getCell(i, end.getRight()));
+          this.lane.addVertex(grid.getElement(Pair.of(i, end.getRight())));
       }
       if (this.sense.equals(DirOfMovement.NORTH_SOUTH)) {
-          this.lane.addVertex(grid.getCell(end.getLeft(), i));
+          this.lane.addVertex(grid.getElement(Pair.of(end.getLeft(), i)));
       }
   }
 }
@@ -152,13 +152,13 @@ private void createEdges() {
        if (this.sense.equals(DirOfMovement.WEST_EAST)) { 
 
           DefaultWeightedEdge d = new DefaultWeightedEdge(); 
-          this.lane.addEdge(grid.getCell(i, end.getRight()), grid.getCell(i + 1, end.getRight()), d);
+          this.lane.addEdge(grid.getElement(Pair.of(i, end.getRight())), grid.getElement(Pair.of(i + 1, end.getRight())), d);
           this.lane.setEdgeWeight(d, STWEIGHT);
        }
        if (this.sense.equals(DirOfMovement.SOUTH_NORTH)) {
 
            DefaultWeightedEdge d = new DefaultWeightedEdge(); 
-           this.lane.addEdge(grid.getCell(end.getLeft(), i), grid.getCell(end.getLeft(), i + 1), d);
+           this.lane.addEdge(grid.getElement(Pair.of(end.getLeft(), i)), grid.getElement(Pair.of(end.getLeft(), i + 1)), d);
            this.lane.setEdgeWeight(d, STWEIGHT);
        }
    }
@@ -167,13 +167,13 @@ private void createEdges() {
        if (this.sense.equals(DirOfMovement.EAST_WEST)) {
 
            DefaultWeightedEdge d = new DefaultWeightedEdge(); 
-             this.lane.addEdge(grid.getCell(i, end.getRight()), grid.getCell(i - 1, end.getRight()), d); 
+             this.lane.addEdge(grid.getElement(Pair.of(i, end.getRight())), grid.getElement(Pair.of(i - 1, end.getRight())), d); 
              this.lane.setEdgeWeight(d, STWEIGHT);
        }
        if (this.sense.equals(DirOfMovement.NORTH_SOUTH)) {
 
            DefaultWeightedEdge d = new DefaultWeightedEdge();
-           this.lane.addEdge(grid.getCell(end.getLeft(), i), grid.getCell(end.getLeft(), i - 1), d);
+           this.lane.addEdge(grid.getElement(Pair.of(end.getLeft(), i)), grid.getElement(Pair.of(end.getLeft(), i - 1)), d);
            this.lane.setEdgeWeight(d, STWEIGHT);
        }
    }
@@ -201,6 +201,20 @@ public DirOfMovement getSense() {
  */
 public SimpleDirectedWeightedGraph<Cell, DefaultWeightedEdge> getLane() {
     return lane;
+}
+
+/**
+ *  {@inheritDoc}
+ */
+public Pair<Integer, Integer> getStart() {
+    return start;
+}
+
+ /**
+  *  {@inheritDoc}
+  */
+public Pair<Integer, Integer> getEnd() {
+    return end;
 }
 
 }
