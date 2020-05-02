@@ -12,10 +12,8 @@ import model.environment.cell.Cell.Type;
 import model.environment.grid.Grid;
 
 /**
- * 
  * questa classe impiega un'interfaccia fluente, significa che ogni metodo restituisce un'istanza 
  * della stesa classe che si sta cercando di modificare, posso fare modifica parziali ad alcuni campi.
- *
  */
 public class LaneImpl implements Lane {
 
@@ -48,7 +46,6 @@ private void findSense() {
   }
   if (this.start.getRight().equals(this.end.getRight())) {
        this.sense = this.start.getLeft() < this.end.getLeft() ? DirOfMovement.WEST_EAST : DirOfMovement.EAST_WEST;
-
 
   }
 

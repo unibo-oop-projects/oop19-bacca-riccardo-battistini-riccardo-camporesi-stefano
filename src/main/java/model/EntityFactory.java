@@ -19,8 +19,8 @@ import org.jgrapht.alg.DijkstraShortestPath;
 import org.jgrapht.graph.DefaultWeightedEdge;
 import org.jgrapht.graph.SimpleDirectedWeightedGraph;
 
-import controller.io.data.RoadInfo;
-import controller.io.data.VehicleInfo;
+import controller.io.data.RoadData;
+import controller.io.data.VehicleData;
 import model.entities.road.OneWayRoad;
 import model.entities.road.Road;
 import model.entities.road.TwoWayRoad;
@@ -68,12 +68,12 @@ public class EntityFactory {
      * @param grid grid where road are created
      * @return create all the Roads
      */
-    public Set<Road> createRoads(final Set<RoadInfo> allRoads, final Grid<Cell> grid) {
+    public Set<Road> createRoads(final Set<RoadData> allRoads, final Grid<Cell> grid) {
          Set<Road> roads = new HashSet<>();
 
          if (this.checkGrid) {
  
-              for (RoadInfo road : allRoads) {
+              for (RoadData road : allRoads) {
                  switch (road.getLanesNumber()) {
 
                  case 1 : Road r1 = new OneWayRoad(road, grid);
@@ -127,14 +127,14 @@ public class EntityFactory {
     * @param roads all roads built
     * @return create all vehicles
     */
-    public Set<Vehicle> createVehicles(final Set<VehicleInfo> vehicles, final Set<Road> roads) {
+    public Set<Vehicle> createVehicles(final Set<VehicleData> vehicles, final Set<Road> roads) {
          Set<Vehicle> totalVehicles = new HashSet<>();
          List<Pair<Integer, Integer>> endPoints = this.findEnd(roads);
          Pair<Integer, Integer> start;
          Random r = new Random();
 
         if (this.checkGraph) {
-            for (VehicleInfo v : vehicles) {
+            for (VehicleData v : vehicles) {
               start = this.findStart(v, roads);
               totalVehicles.addAll(this.createSetVehicles(v, start, endPoints.get(r.nextInt(endPoints.size()))));
             }
@@ -152,7 +152,7 @@ public class EntityFactory {
      * @param roads all roads built
      * @return a set of vehicle built
      */
-    private Set<Vehicle> createSetVehicles(final VehicleInfo vehicles, final Pair<Integer, Integer> start, final Pair<Integer, Integer> end) {
+    private Set<Vehicle> createSetVehicles(final VehicleData vehicles, final Pair<Integer, Integer> start, final Pair<Integer, Integer> end) {
         Set<Vehicle> vehiclesSet = new HashSet<>();
         Pair<Integer, Integer> departure = start;
         Pair<Integer, Integer> destination = end;
@@ -226,7 +226,7 @@ public class EntityFactory {
      * @return
      */
 
-    private Pair<Integer, Integer> findStart(final VehicleInfo vehicles, final Set<Road> roads) {
+    private Pair<Integer, Integer> findStart(final VehicleData vehicles, final Set<Road> roads) {
        Queue<Pair<Integer, Integer>> startPoint = new LinkedList<>();
        roads.stream().flatMap(i -> i.getRoads().entrySet().stream())
                      .flatMap(j -> j.getValue().stream())

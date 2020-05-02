@@ -20,14 +20,12 @@ import model.entities.vehicle.Vehicle;
 import model.environment.cell.Cell;
 import model.environment.grid.Grid;
 
-
 public class BasicScenarioImpl implements BasicScenario, Observer {
-
 
     private RulesDatabase database;
     private DriverSight sight;
     private StandardDriverBehaviour behaviour;
-    
+
     private ScenarioData infoScenario;
     private Grid<Cell> grid;
     private Set<Road> roads;
@@ -54,7 +52,7 @@ public class BasicScenarioImpl implements BasicScenario, Observer {
         this.mergedLane = this.factory.createGraph(roads);
         this.vehicles = this.factory.createVehicles(infoScenario.getVehicles(), roads);
         this.vehicles.forEach(vehicle ->  this.factory.setVehiclesPath(vehicle, carPaths, mergedLane, grid));
-       
+
     }
 
     public void createRulesDataBase() {
