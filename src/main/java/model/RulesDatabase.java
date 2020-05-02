@@ -5,8 +5,8 @@ import java.util.List;
 import java.util.Optional;
 
 import model.entities.vehicle.Vehicle;
-import model.rules.Observer;
-import model.rules.Subject;
+import model.observer.Observer;
+import model.observer.Subject;
 
 public class RulesDatabase implements Subject {
 

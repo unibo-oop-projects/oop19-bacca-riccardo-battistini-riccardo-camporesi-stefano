@@ -7,7 +7,7 @@ import java.util.Set;
 
 import org.apache.commons.lang3.tuple.Pair;
 
-import controller.io.data.RoadData;
+import controller.data.RoadData;
 import model.ModelConstraints.DirOfMovement;
 import model.environment.cell.Cell;
 import model.environment.grid.Grid;

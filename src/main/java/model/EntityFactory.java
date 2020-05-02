@@ -19,8 +19,8 @@ import org.jgrapht.alg.DijkstraShortestPath;
 import org.jgrapht.graph.DefaultWeightedEdge;
 import org.jgrapht.graph.SimpleDirectedWeightedGraph;
 
-import controller.io.data.RoadData;
-import controller.io.data.VehicleData;
+import controller.data.RoadData;
+import controller.data.VehicleData;
 import model.entities.road.OneWayRoad;
 import model.entities.road.Road;
 import model.entities.road.TwoWayRoad;
