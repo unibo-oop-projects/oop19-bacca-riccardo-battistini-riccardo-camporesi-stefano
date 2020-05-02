@@ -6,6 +6,8 @@ import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
 
+import controller.data.RoadData;
+import controller.data.VehicleData;
 import model.observer.Observer;
 import model.observer.Subject;
 
@@ -15,8 +17,8 @@ import model.observer.Subject;
 public final class ScenarioData implements Subject {
 
         private Weather weather;
-        private Set<VehicleInfo> vehicles;
-        private Set<RoadInfo> roads;
+        private Set<VehicleData> vehicles;
+        private Set<RoadData> roads;
         private Set<Observer> objSet;
 
         public ScenarioData() { 
@@ -29,11 +31,11 @@ public final class ScenarioData implements Subject {
                 return weather;
         }
 
-        public Set<VehicleInfo> getVehicles() {
+        public Set<VehicleData> getVehicles() {
                 return vehicles;
         }
 
-        public Set<RoadInfo> getRoads() {
+        public Set<RoadData> getRoads() {
                 return roads;
         }
 
@@ -41,11 +43,11 @@ public final class ScenarioData implements Subject {
                 this.weather = weather;
         }
 
-        public void setVehicles(final Set<VehicleInfo> vehicles) {
+        public void setVehicles(final Set<VehicleData> vehicles) {
                 this.vehicles = vehicles;
         }
 
-        public void setRoads(final Set<RoadInfo> roads) {
+        public void setRoads(final Set<RoadData> roads) {
                 this.roads = roads;
         }
 

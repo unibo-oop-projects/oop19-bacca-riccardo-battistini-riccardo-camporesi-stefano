@@ -1,15 +1,13 @@
-package controller.io.data;
+package model;
 
 import javax.validation.constraints.Size;
 
 import org.checkerframework.checker.nullness.qual.NonNull;
+import controller.io.ModelConstraints;
+import controller.io.ModelConstraints.DirOfMovement;
+import controller.io.ValueOfEnum;
 
-import controller.io.validation.ValueOfEnum;
-import model.ModelConstraints;
-import model.ModelConstraints.DirOfMovement;
-import model.ModelConstraints.Obstacles;
-
-public final class RoadInfo {
+public final class RoadData {
 
     @NonNull
     private String name;
@@ -24,7 +22,7 @@ public final class RoadInfo {
     @ValueOfEnum(enumClass = ModelConstraints.Obstacles.class, message = "it must be any of {enumClass}")
     private String obstacles;
 
-    private RoadInfo() { }
+    private RoadData() { }
 
     public String getName() {
             return name;
