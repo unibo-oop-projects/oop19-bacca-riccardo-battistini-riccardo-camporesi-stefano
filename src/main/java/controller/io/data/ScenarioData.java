@@ -2,8 +2,12 @@ package controller.io.data;
 
 import static model.ModelConstraints.Weather;
 
+import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
+
+import model.observer.Observer;
+import model.observer.Subject;
 
 /**
  * That is the model class that will carry the content of the config.yml file.
@@ -13,8 +17,13 @@ public final class ScenarioData implements Subject {
         private Weather weather;
         private Set<VehicleInfo> vehicles;
         private Set<RoadInfo> roads;
+        private Set<Observer> objSet;
 
-        public ScenarioData() { }
+        public ScenarioData() { 
+            this.vehicles = new HashSet<>();
+            this.roads = new HashSet<>();
+            this.objSet = new HashSet<>();
+        }
 
         public Weather getWeather() {
                 return weather;
@@ -46,20 +55,20 @@ public final class ScenarioData implements Subject {
         }
 
         @Override
-        public void register(Observer obj) {
-            this.observer.add(obj);
+        public void register(final Observer obj) {
+            this.objSet.add(obj);
 
         }
 
         @Override
-        public void unregister(Observer obj) {
-            this.observer.remove(obj);
+        public void unregister(final Observer obj) {
+            this.objSet.remove(obj);
 
         }
 
         @Override
         public void notifyObservers() {
 
-            this.observer.forEach(obs -> obs.update(this));
+            this.objSet.forEach(obs -> obs.update(this));
         }
 }

@@ -84,10 +84,10 @@ this.refinedSet().filter(p -> p != start)
  */
 private Stream<Pair<Integer, Integer>> refinedSet() {
 
-  if (this.sense.equals(DirOfMovement.EAST_WEST) || this.sense.equals(DirOfMovement.WEST_EAST)) {
+    if (this.sense.equals(DirOfMovement.EAST_WEST) || this.sense.equals(DirOfMovement.WEST_EAST)) {
 
-    return this.grid.getKeyStream().filter(p -> p.getRight().equals(start.getRight()));
-  }
+        return this.grid.getKeyStream().filter(p -> p.getRight().equals(start.getRight()));
+    }
 
   else {
 

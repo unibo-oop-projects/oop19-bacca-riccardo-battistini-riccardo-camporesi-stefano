@@ -17,15 +17,10 @@ public final class ModelConstraints {
      */
     public static final int MINVELOCITY = 0;
 
- 
-
     /**
      * 
      */
     public static final int MAXVELOCITY = 10;
-    /**
-     * 
-     */
 
     /**
      * 

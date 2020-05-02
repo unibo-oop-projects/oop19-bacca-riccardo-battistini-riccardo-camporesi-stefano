@@ -39,6 +39,7 @@ public class EntityFactory {
     private boolean checkRoads;
     private boolean checkGraph;
     private boolean checkVehicles;
+    private boolean checkTrafficLight;
 
     /**
      * this fields are used to verify that the creation is done in the right order.
@@ -48,6 +49,7 @@ public class EntityFactory {
         this.checkRoads = false;
         this.checkGraph = false;
         this.checkVehicles = false;
+        this.checkTrafficLight = false;
     }
 
    /**
@@ -72,7 +74,6 @@ public class EntityFactory {
          Set<Road> roads = new HashSet<>();
 
          if (this.checkGrid) {
- 
               for (RoadInfo road : allRoads) {
                  switch (road.getLanesNumber()) {
 
@@ -91,8 +92,7 @@ public class EntityFactory {
                  }
               }
               this.checkRoads = true;
-         }
-         else {
+         } else {
              throw new IllegalStateException("Grid has not yet been created!");
          }
               return roads;
@@ -113,8 +113,7 @@ public class EntityFactory {
                           .forEach(k -> Graphs.addGraph(lanes, k.getLane()));
 
             this.checkGraph = true;
-        }
-        else {
+        } else {
             throw new IllegalStateException("Roads have not yet been created!");
         }
 
@@ -139,10 +138,9 @@ public class EntityFactory {
               totalVehicles.addAll(this.createSetVehicles(v, start, endPoints.get(r.nextInt(endPoints.size()))));
             }
             this.checkVehicles = true;
-        }
-       else {
+        } else {
            throw new IllegalStateException("Lanes haven't yet been merged!");
-       }
+        }
        return totalVehicles;
     }
 
@@ -175,19 +173,17 @@ public class EntityFactory {
      * @param mergedLane the final Graph Lane
      * @param grid
      */
-    public void setVehiclesPath(final Vehicle vehicle, final Map<List<Vehicle>, LinkedList<Pair<Integer, Integer>>> carPath, final SimpleDirectedWeightedGraph<Cell, DefaultWeightedEdge> mergedLane, final Grid<Cell> grid) {
-        List<Vehicle> list = new LinkedList<>();
+    public void setVehiclesPath(final Vehicle vehicle, final Map<Set<Vehicle>, LinkedList<Pair<Integer, Integer>>> carPath, final SimpleDirectedWeightedGraph<Cell, DefaultWeightedEdge> mergedLane, final Grid<Cell> grid) {
+        Set<Vehicle> list = new HashSet<>();
         LinkedList<Pair<Integer, Integer>> vehiclePath = new LinkedList<>();
         List<DefaultWeightedEdge> edges;
 
         if (this.checkVehicles) {
-
-            for (Entry<List<Vehicle>, LinkedList<Pair<Integer, Integer>>> entry: carPath.entrySet()) {
+            for (Entry<Set<Vehicle>, LinkedList<Pair<Integer, Integer>>> entry: carPath.entrySet()) {
                 if (entry.getValue().getFirst().equals(vehicle.getDeparture()) && entry.getValue().getLast().equals(vehicle.getDestination())) {
 
                     entry.getKey().add(vehicle);
-                }
-                else {
+                } else {
                      edges = DijkstraShortestPath.findPathBetween(mergedLane, grid.getElement(vehicle.getDeparture()), grid.getElement(vehicle.getDestination()));
                      edges.stream().forEach(edge -> vehiclePath.add(mergedLane.getEdgeSource(edge).getPosition()));
                      vehiclePath.add(vehicle.getDestination());
@@ -195,8 +191,7 @@ public class EntityFactory {
                      carPath.put(list, vehiclePath);
                 }
             }
-       }
-        else {
+       } else {
             throw new IllegalStateException("Vehicles haven't been created!");
         }
     }
