@@ -11,8 +11,9 @@ import org.apache.commons.lang3.tuple.Pair;
 import org.jgrapht.graph.DefaultWeightedEdge;
 import org.jgrapht.graph.SimpleDirectedWeightedGraph;
 
+import controller.io.data.ScenarioData;
 import model.rules.DriverSight;
-import model.rules.Observer;
+import model.observer.Observer;
 import model.rules.StandardDriverBehaviour;
 import model.entities.road.Road;
 import model.entities.vehicle.Vehicle;
@@ -20,13 +21,14 @@ import model.environment.cell.Cell;
 import model.environment.grid.Grid;
 
 
-public class BasicScenarioImpl implements BasicScenario, Observer  {
+public class BasicScenarioImpl implements BasicScenario, Observer {
 
 
     private RulesDatabase database;
     private DriverSight sight;
     private StandardDriverBehaviour behaviour;
-
+    
+    private ScenarioData infoScenario;
     private Grid<Cell> grid;
     private Set<Road> roads;
     private Set<Vehicle> vehicles;
@@ -48,10 +50,11 @@ public class BasicScenarioImpl implements BasicScenario, Observer  {
     public void createEntities() {
         this.factory.check();
         this.grid = this.factory.createGrid(ModelConstraints.GRIDWIDTH, ModelConstraints.GRIDHEIGTH);
-        this.roads = this.factory.createRoads(RoadInfo, grid);
+        this.roads = this.factory.createRoads(infoScenario.getRoads(), grid);
         this.mergedLane = this.factory.createGraph(roads);
-        this.vehicles = this.factory.createVehicles(vehicleInfo, roads);
-        this.factory.setVehiclesPath(vehicle, carPaths, mergedLane, grid);
+        this.vehicles = this.factory.createVehicles(infoScenario.getVehicles(), roads);
+        this.vehicles.forEach(vehicle ->  this.factory.setVehiclesPath(vehicle, carPaths, mergedLane, grid));
+       
     }
 
     public void createRulesDataBase() {
@@ -64,8 +67,9 @@ public class BasicScenarioImpl implements BasicScenario, Observer  {
     }
 
     @Override
-    public void update() {
-        // TODO Auto-generated method stub
-        
+    public void update(Object object) {
+       this.infoScenario = (ScenarioData) object;
+
     }
+
 }

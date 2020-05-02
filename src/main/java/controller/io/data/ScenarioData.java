@@ -4,20 +4,24 @@ import static model.ModelConstraints.GRIDHEIGTH;
 import static model.ModelConstraints.GRIDWIDTH;
 import static model.ModelConstraints.Weather;
 
+import java.util.List;
 import java.util.Set;
 
 import javax.validation.constraints.NotNull;
 import javax.validation.constraints.Size;
 
 import controller.io.validation.ValueOfEnum;
+import model.observer.Observer;
+import model.observer.Subject;
 
 /**
  * That is the model class that will carry the content of the config.yml file.
  */
-public final class ScenarioData {
+public final class ScenarioData implements Subject {
 
         @NotNull
         private String name;
+        private List<Observer> observer;
 
         @Size(min = MINGRIDHEIGTH, max = MAXGRIDHEIGTH, 
                 message = "The value representing the height of the grid must be comprised between {min} and {max}")
@@ -87,5 +91,23 @@ public final class ScenarioData {
         public String toString() {
                 return "ScenarioData [name=" + name + ", gridHeight=" + gridHeight + ", gridWidth=" + gridWidth
                                 + ", weather=" + weather + ", vehicles=" + vehicles + ", roads=" + roads + "]";
+        }
+
+        @Override
+        public void register(Observer obj) {
+            this.observer.add(obj);
+
+        }
+
+        @Override
+        public void unregister(Observer obj) {
+            this.observer.remove(obj);
+
+        }
+
+        @Override
+        public void notifyObservers() {
+
+            this.observer.forEach(obs -> obs.update(this));
         }
 }
