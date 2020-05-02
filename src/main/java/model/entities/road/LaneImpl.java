@@ -1,6 +1,5 @@
 package model.entities.road;
 
-
 import java.util.stream.Stream;
 
 import org.apache.commons.lang3.tuple.Pair;
@@ -12,11 +11,10 @@ import model.environment.cell.Cell;
 import model.environment.cell.Cell.Type;
 import model.environment.grid.Grid;
 
-
 /**
  * 
  * questa classe impiega un'interfaccia fluente, significa che ogni metodo restituisce un'istanza 
- * della stesa classe che si sta cercando di modificare, posso fare modifica parziali ad alcuni campi
+ * della stesa classe che si sta cercando di modificare, posso fare modifica parziali ad alcuni campi.
  *
  */
 public class LaneImpl implements Lane {

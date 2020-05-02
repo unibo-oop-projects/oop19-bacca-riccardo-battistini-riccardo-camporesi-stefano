@@ -1,51 +1,92 @@
 package view.utils;
-/* creo i colori per le macchine(5 colori), coloti per il semaforo, sfondo e sfondo semaforo e strada*/
-/*rosso , verde, giallo, grigio, arancione, viola, bianco, nero*/
-/*assiocio a degli oggetti a delle immagini -> es: il semaforo ha 1 sfondo statico e i tre pallini dinamici*/
-import java.awt.Color;
+
+import java.util.EnumMap;
+import java.util.List;
+import java.util.Random;
+
+import javafx.scene.paint.Color;
+
+import static javafx.scene.paint.Color.GREEN;
+import static javafx.scene.paint.Color.GREY;
+import static javafx.scene.paint.Color.ORANGE;
+import static javafx.scene.paint.Color.YELLOW;
+import static javafx.scene.paint.Color.BLUE;
+import static javafx.scene.paint.Color.RED;
+import static javafx.scene.paint.Color.PURPLE;
+
+import model.environment.Point;
+import model.environment.cell.Cell.Type;
 
 /**
- * 
- * Utility class for colors.
- *
+ * Utility class for handling colours and images.
  */
-
 public final class ColorsUtils {
 
-/**
- * color red.
- */
- public static final Color RED = new Color(255, 0, 0);
- /**
-  * color green.
-  */
- public static final Color GREEN = new Color(0, 255, 0);
- /**
-  * color yellow.
-  */
- public static final Color YELLOW = new Color(255, 255, 0);
- /**
-  * color grey.
-  */
- public static final Color GREY = new Color(128, 128, 128);
- /**
-  * color orange.
-  */
- public static final Color ORANGE = new Color(255, 129, 0);
- /**
-  * color purple.
-  */
- public static final Color PURPLE = new Color(128, 0, 128);
- /**
-  * color white.
-  */
- public static final Color WHITE = new Color(255, 255, 255);
- /**
-  * color black.
-  */
- public static final Color BLACK = new Color(0, 0, 0);
- 
- private ColorsUtils() {
- 
- }
+
+    /**
+     * The height of the visual representation of a cell.
+     */
+    public static final int CELLHEIGHT = 8;
+
+    /**
+     * The width of the visual representation of a cell.
+     */
+    public static final int CELLWIDTH = 8;
+
+    /**
+     * A list of colours that will be used to represent entities. 
+     */
+    public static final List<Color> COLOURS = List.of(ORANGE, RED, PURPLE, BLUE, YELLOW);
+
+    /**
+     * A map to associate each type of cell to a colour.
+     */
+    public static final EnumMap<Type, Color> TYPE_TO_COLOR = new EnumMap<Type, Color>(Type.class) {
+
+        /**
+         * 
+         */
+        private static final long serialVersionUID = -7063313937288153002L;
+
+    {
+            this.put(Type.CONNECTION, GREY);
+            this.put(Type.CROSSROAD, GREY);
+            this.put(Type.END, GREY);
+            this.put(Type.START, GREY);
+            this.put(Type.SIMPLE, GREEN);
+    }};
+
+    private ColorsUtils() { }
+
+    /**
+     * Returns a random colour chosen from the given list.
+     * @param colours the list from which colours can be picked
+     * @return a random drawn colour
+     */
+    public static Color randomColorGenerator(final List<Color> colours) {
+        Random random = new Random();
+        return colours.get(random.nextInt(colours.size()));
+    }
+
+    /**
+     * Returns the colour associated with the given type of cell.
+     * @param type of the cell to convert 
+     * @return the colour corresponding to the type chosen
+     */
+    public static Color typeToColor(final Type type) {
+        return TYPE_TO_COLOR.get(type);
+    }
+
+    /**
+     * Returns the point from which the drawing of a rectangle of pixels should start to represent a cell.
+     * @param point of the model grid in which is the cell to draw
+     * @return the upper-left point from which the drawing of a 8x8 cell of pixels should begin
+     */
+    public static Point cellToPixel(final Point point) {
+        return Point.of(
+                    point.getX() * CELLWIDTH,
+                    point.getY() * CELLHEIGHT
+                );
+    }
+
 }

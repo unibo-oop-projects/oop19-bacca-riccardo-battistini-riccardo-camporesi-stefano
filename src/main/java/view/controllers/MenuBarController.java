@@ -53,10 +53,6 @@ public class MenuBarController {
         System.exit(0);
     }
 
-    public void goOnce() {
-        /*Battistini will implement this method will act on the complete time of the simulation*/
-    }
-
     public final void resetParameters() {
         ControllerMediator.getInstance().controlPanelControllerResetParameters();
     }

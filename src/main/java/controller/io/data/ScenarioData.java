@@ -1,57 +1,22 @@
 package controller.io.data;
 
-import static model.ModelConstraints.GRIDHEIGTH;
-import static model.ModelConstraints.GRIDWIDTH;
 import static model.ModelConstraints.Weather;
 
 import java.util.List;
 import java.util.Set;
-
-import javax.validation.constraints.NotNull;
-import javax.validation.constraints.Size;
-
-import controller.io.validation.ValueOfEnum;
-import model.observer.Observer;
-import model.observer.Subject;
 
 /**
  * That is the model class that will carry the content of the config.yml file.
  */
 public final class ScenarioData implements Subject {
 
-        @NotNull
-        private String name;
-        private List<Observer> observer;
-
-        @Size(min = MINGRIDHEIGTH, max = MAXGRIDHEIGTH, 
-                message = "The value representing the height of the grid must be comprised between {min} and {max}")
-        private int gridHeight;
-
-        @Size(min = MINGRIDWIDTH, max = MAXGRIDWIDTH, 
-                message = "The value representing the width of the grid must be comprised between {min} and {max}")
-        private int gridWidth;
-
-        @ValueOfEnum(enumClass = Weather.class, message = "it must be any of {enumClass}")
-        private String weather;
-
+        private Weather weather;
         private Set<VehicleInfo> vehicles;
         private Set<RoadInfo> roads;
 
         public ScenarioData() { }
 
-        public String getName() {
-                return name;
-        }
-
-        public int getGridHeight() {
-                return gridHeight;
-        }
-
-        public int getGridWidth() {
-                return gridWidth;
-        }
-
-        public String getWeather() {
+        public Weather getWeather() {
                 return weather;
         }
 
@@ -63,19 +28,7 @@ public final class ScenarioData implements Subject {
                 return roads;
         }
 
-        public void setName(final String name) {
-                this.name = name;
-        }
-
-        public void setGridHeight(final int gridHeight) {
-                this.gridHeight = gridHeight;
-        }
-
-        public void setGridWidth(final int gridWidth) {
-                this.gridWidth = gridWidth;
-        }
-
-        public void setWeather(final String weather) {
+        public void setWeather(final Weather weather) {
                 this.weather = weather;
         }
 
@@ -89,8 +42,7 @@ public final class ScenarioData implements Subject {
 
         @Override
         public String toString() {
-                return "ScenarioData [name=" + name + ", gridHeight=" + gridHeight + ", gridWidth=" + gridWidth
-                                + ", weather=" + weather + ", vehicles=" + vehicles + ", roads=" + roads + "]";
+            return "ScenarioData [weather=" + weather + ", vehicles=" + vehicles + ", roads=" + roads + "]";
         }
 
         @Override
