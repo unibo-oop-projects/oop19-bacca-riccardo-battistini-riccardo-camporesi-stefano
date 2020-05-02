@@ -1,7 +1,7 @@
-package model.rules;
+package model.observer;
 
 public interface Observer {
 
   //method to update the observer, used by subject
-    void update();
+    void update(Object object);
 }
