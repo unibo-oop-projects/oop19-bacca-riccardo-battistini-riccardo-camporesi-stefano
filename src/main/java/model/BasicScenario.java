@@ -28,7 +28,6 @@ public class BasicScenario {
         behaviour = new StandardDriverBehaviour(sight, database);
         database.register(behaviour);
 
-       
 
         database.modidyVehicleList(getVehicles());
     }
