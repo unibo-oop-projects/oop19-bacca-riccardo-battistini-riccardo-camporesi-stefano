@@ -1,9 +1,11 @@
 package model.entities.vehicle;
 
-import org.apache.commons.lang3.tuple.Pair;
-
 import model.ModelConstraints.DirOfMovement;
+import model.environment.Point;
 
+/**
+ * 
+ */
 public interface Vehicle {
 
 /**
@@ -21,28 +23,35 @@ int getAreaOfControl();
  * 
  * @return the position of the vehicle
  */
-Pair<Integer, Integer> getPosition();
+Point getPosition();
 
-void setPosition(Pair<Integer, Integer> pos);
+/**
+ * 
+ * @param pos
+ */
+void setPosition(Point pos);
 
 /**
  * 
  * @return the start position of the vehicle
  */
-Pair<Integer, Integer> getDeparture();
+Point getDeparture();
 
 /**
  * 
  * @return the ending position of the vehicle
  */
-Pair<Integer, Integer> getDestination();
+Point getDestination();
 
 /**
  * increase the vehicle velocity.
  */
 void setVelocity(int velocity);
 
-
+/**
+ * 
+ * @return
+ */
 DirOfMovement getSense();
 
 }

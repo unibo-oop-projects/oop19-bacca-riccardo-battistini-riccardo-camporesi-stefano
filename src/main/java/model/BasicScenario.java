@@ -5,10 +5,10 @@ import java.util.LinkedList;
 import java.util.List;
 import java.util.Map;
 
-import org.apache.commons.lang3.tuple.Pair;
 import model.rules.DriverSight;
 import model.rules.StandardDriverBehaviour;
 import model.entities.vehicle.Vehicle;
+import model.environment.Point;
 
 
 public class BasicScenario {
@@ -17,7 +17,7 @@ public class BasicScenario {
     private RulesDatabase database;
     private DriverSight sight;
     private StandardDriverBehaviour behaviour;
-    private Map<List<Vehicle>, LinkedList<Pair<Integer, Integer>>> carRoutes;
+    private Map<List<Vehicle>, LinkedList<Point>> carRoutes;
 
 
     public BasicScenario() {

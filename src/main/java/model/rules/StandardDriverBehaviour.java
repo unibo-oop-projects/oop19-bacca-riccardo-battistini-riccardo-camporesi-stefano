@@ -3,12 +3,11 @@ package model.rules;
 import java.util.List;
 import java.util.Optional;
 
-import org.apache.commons.lang3.tuple.Pair;
-
 import model.RulesDatabase;
 import model.ModelConstraints;
 import model.ModelConstraints.DirOfMovement;
 import model.entities.vehicle.Vehicle;
+import model.environment.Point;
 
 public class StandardDriverBehaviour  extends AbstractDriverBehaviour implements Observer {
 
@@ -66,19 +65,19 @@ public class StandardDriverBehaviour  extends AbstractDriverBehaviour implements
             DirOfMovement sense = v.getSense();
             switch (sense) {
                 case WEST_EAST:
-                    v.setPosition(Pair.of(v.getPosition().getLeft() + v.getVelocity(), v.getPosition().getRight()));
+                    v.setPosition(Point.of(v.getPosition().getX() + v.getVelocity(), v.getPosition().getY()));
                     break;
 
                 case EAST_WEST:
-                    v.setPosition(Pair.of(v.getPosition().getLeft() - v.getVelocity(), v.getPosition().getRight()));
+                    v.setPosition(Point.of(v.getPosition().getX() - v.getVelocity(), v.getPosition().getY()));
                     break;
 
                 case NORTH_SOUTH:
-                    v.setPosition(Pair.of(v.getPosition().getLeft(), v.getPosition().getRight() - v.getVelocity()));
+                    v.setPosition(Point.of(v.getPosition().getX(), v.getPosition().getY() - v.getVelocity()));
                     break;
 
                 case SOUTH_NORTH:
-                    v.setPosition(Pair.of(v.getPosition().getLeft(), v.getPosition().getRight() + v.getVelocity()));
+                    v.setPosition(Point.of(v.getPosition().getX(), v.getPosition().getY() + v.getVelocity()));
                     break;
             default:
                 break;

@@ -7,7 +7,6 @@ import java.util.List;
 import java.util.Map;
 import java.util.Set;
 
-import org.apache.commons.lang3.tuple.Pair;
 import org.jgrapht.graph.DefaultWeightedEdge;
 import org.jgrapht.graph.SimpleDirectedWeightedGraph;
 
@@ -17,6 +16,7 @@ import model.observer.Observer;
 import model.rules.StandardDriverBehaviour;
 import model.entities.road.Road;
 import model.entities.vehicle.Vehicle;
+import model.environment.Point;
 import model.environment.cell.Cell;
 import model.environment.grid.Grid;
 
@@ -32,7 +32,7 @@ public class BasicScenarioImpl implements BasicScenario, Observer {
     private Set<Vehicle> vehicles;
     private EntityFactory factory;
     private SimpleDirectedWeightedGraph<Cell, DefaultWeightedEdge> mergedLane;
-    private Map<List<Vehicle>, LinkedList<Pair<Integer, Integer>>> carPaths;
+    private Map<List<Vehicle>, LinkedList<Point>> carPaths;
 
  
     public BasicScenarioImpl() {

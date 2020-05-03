@@ -1,10 +1,10 @@
 package model.entities.road;
 
-import org.apache.commons.lang3.tuple.Pair;
 import org.jgrapht.graph.DefaultWeightedEdge;
 import org.jgrapht.graph.SimpleDirectedWeightedGraph;
 
 import model.ModelConstraints.DirOfMovement;
+import model.environment.Point;
 import model.environment.cell.Cell;
 
 public interface Lane {
@@ -24,10 +24,10 @@ public interface Lane {
     /**
      * @return the start  point of the lane
      */
-    Pair<Integer, Integer> getStart();
+    Point getStart();
 
     /**
     * @return the end point of the lane
     */
-    Pair<Integer, Integer> getEnd();
+    Point getEnd();
 }
