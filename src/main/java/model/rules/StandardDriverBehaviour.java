@@ -7,11 +7,11 @@ import java.util.Optional;
 import java.util.Set;
 import java.util.Map.Entry;
 
-import org.apache.commons.lang3.tuple.Pair;
-
+import model.RulesDatabase;
 import model.ModelConstraints;
 import model.entities.trafficlight.TrafficLight;
 import model.entities.vehicle.Vehicle;
+import model.environment.Point;
 import model.observer.Observer;
 import model.rules.sight.DriverSight;
 import model.rules.utils.RulesDatabase;
@@ -22,10 +22,10 @@ public class StandardDriverBehaviour  extends AbstractDriverBehaviour implements
     private DriverSight sight;
     private Set<Vehicle> vehicles;
     private Update setUpdater;
-    private Map<Set<Vehicle>, LinkedList<Pair<Integer, Integer>>> carPaths;
+    private Map<Set<Vehicle>, LinkedList<Point>> carPaths;
     private Set<TrafficLight> trafficLights;
 
-    public StandardDriverBehaviour(final DriverSight sight, final Map<Set<Vehicle>, LinkedList<Pair<Integer, Integer>>> carPaths, final Set<TrafficLight> trafficLights) {
+    public StandardDriverBehaviour(final DriverSight sight, final Map<Set<Vehicle>, LinkedList<Point>> carPaths, final Set<TrafficLight> trafficLights) {
         this.sight = sight;
         this.vehicles = new HashSet<>();
         this.setUpdater = new Update();
@@ -56,7 +56,7 @@ public class StandardDriverBehaviour  extends AbstractDriverBehaviour implements
             Optional<Integer> distFromObstacle =  sight.getCarObstacle(v.getPosition(), v.getAreaOfControl(), v.getSense(), this.getVehicles());
             if (distFromObstacle.isPresent()) {
                 v.setVelocity((distFromObstacle.get() < v.getVelocity()) 
-                        ?  distFromObstacle.get() : Math.min(v.getVelocity() + ModelConstraints.CONST_ACCELERATION, ModelConstraints.MAXVELOCITY));
+                        ?  distFromObstacle.get() : Math.min(v.getVelocity() + ModelConstraints.CONST_ACCELERATION, ModelConstraints.MAX_VELOCITY));
             }
         }
         setUpdater.accept(getVehicles());
@@ -74,7 +74,7 @@ public class StandardDriverBehaviour  extends AbstractDriverBehaviour implements
 
     private void move() { 
         for (Vehicle v: vehicles) {
-            for (Entry<Set<Vehicle>, LinkedList<Pair<Integer, Integer>>> entry: carPaths.entrySet()) {
+            for (Entry<Set<Vehicle>, LinkedList<Point>> entry: carPaths.entrySet()) {
                 if (entry.getKey().contains(v)) {
                     for (int i = 0; i < entry.getValue().size() - 1; i++) {
                         if (entry.getValue().get(i).equals(v.getPosition())) {

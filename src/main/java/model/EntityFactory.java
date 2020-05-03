@@ -1,8 +1,7 @@
 package model;
 
-import static model.ModelConstraints.AREAOFCONTROL;
-import static model.ModelConstraints.MINVELOCITY;
-
+import static model.ModelConstraints.AREA_OF_CONTROL;
+import static model.ModelConstraints.MIN_VELOCITY;
 
 import java.util.HashSet;
 import java.util.LinkedList;
@@ -13,7 +12,6 @@ import java.util.Map.Entry;
 import java.util.Queue;
 import java.util.Random;
 
-import org.apache.commons.lang3.tuple.Pair;
 import org.jgrapht.Graphs;
 import org.jgrapht.alg.DijkstraShortestPath;
 import org.jgrapht.graph.DefaultWeightedEdge;
@@ -26,10 +24,12 @@ import model.entities.road.Road;
 import model.entities.road.TwoWayRoad;
 import model.entities.vehicle.Vehicle;
 import model.entities.vehicle.VehicleBuilder;
+import model.environment.Point;
 import model.environment.cell.Cell;
 import model.environment.grid.Grid;
 import model.environment.grid.GridFactory;
 import model.environment.grid.GridFactoryImpl;
+import utils.Log;
 
 /**
  * This class's purpose is to create the entities necessary for the creation of a BasicScenario.
@@ -39,7 +39,6 @@ public class EntityFactory {
     private boolean checkRoads;
     private boolean checkGraph;
     private boolean checkVehicles;
-    private boolean checkTrafficLight;
 
     /**
      * this fields are used to verify that the creation is done in the right order.
@@ -49,7 +48,6 @@ public class EntityFactory {
         this.checkRoads = false;
         this.checkGraph = false;
         this.checkVehicles = false;
-        this.checkTrafficLight = false;
     }
 
    /**
@@ -74,8 +72,8 @@ public class EntityFactory {
          Set<Road> roads = new HashSet<>();
 
          if (this.checkGrid) {
+ 
               for (RoadData road : allRoads) {
-
                  switch (road.getLanesNumber()) {
 
                  case 1 : Road r1 = new OneWayRoad(road, grid);
@@ -93,7 +91,8 @@ public class EntityFactory {
                  }
               }
               this.checkRoads = true;
-         } else {
+         }
+         else {
              throw new IllegalStateException("Grid has not yet been created!");
          }
               return roads;
@@ -114,8 +113,9 @@ public class EntityFactory {
                           .forEach(k -> Graphs.addGraph(lanes, k.getLane()));
 
             this.checkGraph = true;
-        } else {
-            throw new IllegalStateException("Roads have not yet been created!");
+        }
+        else {
+            Log.getConsoleLogger().error("Roads have not yet been created!", new IllegalStateException());
         }
 
         return lanes;
@@ -129,8 +129,8 @@ public class EntityFactory {
     */
     public Set<Vehicle> createVehicles(final Set<VehicleData> vehicles, final Set<Road> roads) {
          Set<Vehicle> totalVehicles = new HashSet<>();
-         List<Pair<Integer, Integer>> endPoints = this.findEnd(roads);
-         Pair<Integer, Integer> start;
+         List<Point> endPoints = this.findEnd(roads);
+         Point start;
          Random r = new Random();
 
         if (this.checkGraph) {
@@ -139,9 +139,10 @@ public class EntityFactory {
               totalVehicles.addAll(this.createSetVehicles(v, start, endPoints.get(r.nextInt(endPoints.size()))));
             }
             this.checkVehicles = true;
-        } else {
-           throw new IllegalStateException("Lanes haven't yet been merged!");
         }
+       else {
+           throw new IllegalStateException("Lanes haven't yet been merged!");
+       }
        return totalVehicles;
     }
 
@@ -151,17 +152,17 @@ public class EntityFactory {
      * @param roads all roads built
      * @return a set of vehicle built
      */
-    private Set<Vehicle> createSetVehicles(final VehicleData vehicles, final Pair<Integer, Integer> start, final Pair<Integer, Integer> end) {
+    private Set<Vehicle> createSetVehicles(final VehicleData vehicles, final Point start, final Point end) {
         Set<Vehicle> vehiclesSet = new HashSet<>();
-        Pair<Integer, Integer> departure = start;
-        Pair<Integer, Integer> destination = end;
+        Point departure = start;
+        Point destination = end;
 
        for (int i = 0; i < vehicles.getNumber(); i++) { 
            vehiclesSet.add(new VehicleBuilder()
-                      .setVelocity(MINVELOCITY + 1)
-                      .setAreaOfControl(AREAOFCONTROL)
-                      .setDeparture(departure.getLeft(), departure.getRight())
-                      .setDestination(destination.getLeft(), destination.getRight())
+                      .setVelocity(MIN_VELOCITY + 1)
+                      .setAreaOfControl(AREA_OF_CONTROL)
+                      .setDeparture(departure.getX(), departure.getY())
+                      .setDestination(destination.getX(), destination.getY())
                       .build());
             }
         return vehiclesSet;
@@ -174,17 +175,19 @@ public class EntityFactory {
      * @param mergedLane the final Graph Lane
      * @param grid
      */
-    public void setVehiclesPath(final Vehicle vehicle, final Map<Set<Vehicle>, LinkedList<Pair<Integer, Integer>>> carPath, final SimpleDirectedWeightedGraph<Cell, DefaultWeightedEdge> mergedLane, final Grid<Cell> grid) {
-        Set<Vehicle> list = new HashSet<>();
-        LinkedList<Pair<Integer, Integer>> vehiclePath = new LinkedList<>();
+    public void setVehiclesPath(final Vehicle vehicle, final Map<List<Vehicle>, LinkedList<Point>> carPath, final SimpleDirectedWeightedGraph<Cell, DefaultWeightedEdge> mergedLane, final Grid<Cell> grid) {
+        List<Vehicle> list = new LinkedList<>();
+        LinkedList<Point> vehiclePath = new LinkedList<>();
         List<DefaultWeightedEdge> edges;
 
         if (this.checkVehicles) {
-            for (Entry<Set<Vehicle>, LinkedList<Pair<Integer, Integer>>> entry: carPath.entrySet()) {
+
+            for (Entry<List<Vehicle>, LinkedList<Point>> entry: carPath.entrySet()) {
                 if (entry.getValue().getFirst().equals(vehicle.getDeparture()) && entry.getValue().getLast().equals(vehicle.getDestination())) {
 
                     entry.getKey().add(vehicle);
-                } else {
+                }
+                else {
                      edges = DijkstraShortestPath.findPathBetween(mergedLane, grid.getElement(vehicle.getDeparture()), grid.getElement(vehicle.getDestination()));
                      edges.stream().forEach(edge -> vehiclePath.add(mergedLane.getEdgeSource(edge).getPosition()));
                      vehiclePath.add(vehicle.getDestination());
@@ -192,7 +195,8 @@ public class EntityFactory {
                      carPath.put(list, vehiclePath);
                 }
             }
-       } else {
+       }
+        else {
             throw new IllegalStateException("Vehicles haven't been created!");
         }
     }
@@ -204,9 +208,9 @@ public class EntityFactory {
      * @param roads
      * @return
      */
-    private List<Pair<Integer, Integer>> findEnd(final Set<Road> roads) {
+    private List<Point> findEnd(final Set<Road> roads) {
 
-        List<Pair<Integer, Integer>> endPoints = new LinkedList<>();
+        List<Point> endPoints = new LinkedList<>();
 
         roads.stream().flatMap(i -> i.getRoads().entrySet().stream())
                       .flatMap(j -> j.getValue().stream())
@@ -221,9 +225,8 @@ public class EntityFactory {
      * @param roads
      * @return
      */
-
-    private Pair<Integer, Integer> findStart(final VehicleData vehicles, final Set<Road> roads) {
-       Queue<Pair<Integer, Integer>> startPoint = new LinkedList<>();
+    private Point findStart(final VehicleData vehicles, final Set<Road> roads) {
+       Queue<Point> startPoint = new LinkedList<>();
        roads.stream().flatMap(i -> i.getRoads().entrySet().stream())
                      .flatMap(j -> j.getValue().stream())
                      .filter(k -> k.getSense().equals(vehicles.getSense()))

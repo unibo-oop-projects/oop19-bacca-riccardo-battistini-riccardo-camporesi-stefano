@@ -1,17 +1,24 @@
 package model.entities.vehicle;
 
-import org.apache.commons.lang3.tuple.Pair;
-
 import model.ModelConstraints.DirOfMovement;
+import model.environment.Point;
 
+/**
+ * 
+ */
 public class VehicleBuilder {
 
 private int velocity;
-private Pair<Integer, Integer> departure;
-private Pair<Integer, Integer> destination;
+private Point departure;
+private Point destination;
 private int areaOfControl;
 private DirOfMovement sense;
 
+/**
+ * 
+ * @param sense
+ * @return
+ */
 public final VehicleBuilder setSense(DirOfMovement sense) {
     this.sense = sense;
     return this;
@@ -24,7 +31,7 @@ public final VehicleBuilder setSense(DirOfMovement sense) {
  * @return the starting position of the vehicle
  */
 public VehicleBuilder setDeparture(final int x, final int y) {
-  this.departure = Pair.of(x, y);
+  this.departure = Point.of(x, y);
   return this;
 }
 
@@ -35,7 +42,7 @@ public VehicleBuilder setDeparture(final int x, final int y) {
  * @return the ending position of the vehicle
  */
 public VehicleBuilder setDestination(final int x, final int y) {
-  this.destination = Pair.of(x, y);
+  this.destination = Point.of(x, y);
   return this;
 }
 

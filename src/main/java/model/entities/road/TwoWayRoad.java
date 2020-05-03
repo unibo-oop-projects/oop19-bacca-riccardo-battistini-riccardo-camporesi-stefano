@@ -1,6 +1,7 @@
 package model.entities.road;
 
 import model.ModelConstraints.DirOfMovement;
+import model.environment.Point;
 import model.environment.cell.Cell;
 import model.environment.grid.Grid;
 
@@ -11,27 +12,30 @@ import java.util.List;
 import java.util.Map;
 import java.util.Set;
 
-import org.apache.commons.lang3.tuple.Pair;
-
 import controller.data.RoadData;
 
-
+/**
+ * 
+ */
 public class TwoWayRoad extends NWayRoad {
 
-    private RoadData info;
-    private List<Pair<Integer, Integer>> startPoint;
-    private List<Pair<Integer, Integer>> endPoint;
-    private Grid<Cell> grid;
-    private Map<String, Set<Lane>> road;
+        private RoadData info;
+        private List<Point> startPoints;
+        private List<Point> endPoints;
+        private Grid<Cell> grid;
+        private Map<String, Set<Lane>> road;
 
-
-
+    /**
+     * 
+     * @param info
+     * @param grid
+     */
     public TwoWayRoad(final RoadData info, final Grid<Cell> grid) {
         super(grid);
         this.info = info;
         this.grid = grid;
-        this.startPoint = new LinkedList<>();
-        this.endPoint = new LinkedList<>();
+        this.startPoints = new LinkedList<>();
+        this.endPoints = new LinkedList<>();
         this.road = new HashMap<>();
     }
 
@@ -41,26 +45,27 @@ public class TwoWayRoad extends NWayRoad {
     private void findStart(final DirOfMovement sense) {
 
         if (sense.equals(DirOfMovement.WEST_EAST) || sense.equals(DirOfMovement.EAST_WEST)) {
-              this.startPoint.add(Pair.of(0, this.distanceRow()));
-              this.startPoint.add(Pair.of(grid.getnColumns() - 1, this.distanceRow() + 1));
+            this.startPoints.add(Point.of(0, this.distanceRow()));
+            this.startPoints.add(Point.of(grid.getNumberColumns() - 1, this.distanceRow() + 1));
         }
         else {
-              this.startPoint.add(Pair.of(this.distanceCol(), grid.getnRows() - 1));
-              this.startPoint.add(Pair.of(this.distanceCol() + 1, 0));
+            this.startPoints.add(Point.of(this.distanceCol(), grid.getNumberRows() - 1));
+            this.startPoints.add(Point.of(this.distanceCol() + 1, 0));
 
         }
     }
 
     private void findEnd(final DirOfMovement sense) {
 
-       if (sense.equals(DirOfMovement.EAST_WEST) || sense.equals(DirOfMovement.WEST_EAST)) {
-            this.endPoint.add(Pair.of(grid.getnColumns() - 1, this.distanceRow()));
-            this.endPoint.add(Pair.of(0, this.distanceRow() + 1));
-      }
-       else {
-            this.endPoint.add(Pair.of(this.distanceCol(), 0));
-            this.endPoint.add(Pair.of(this.distanceCol() + 1, grid.getnRows() - 1));
-       }
+        if (sense.equals(DirOfMovement.EAST_WEST) || sense.equals(DirOfMovement.WEST_EAST)) {
+            this.endPoints.add(Point.of(grid.getNumberColumns() - 1, this.distanceRow()));
+            this.endPoints.add(Point.of(0, this.distanceRow() + 1));
+        }
+        else {
+            this.endPoints.add(Point.of(this.distanceCol(), 0));
+            this.endPoints.add(Point.of(this.distanceCol() + 1, grid.getNumberRows() - 1));
+        }
+
     }
 
     /**
@@ -73,8 +78,8 @@ public class TwoWayRoad extends NWayRoad {
           this.findStart(info.getSense());
           this.findEnd(info.getSense());
 
-          Lane lane1 = new LaneImpl(startPoint.get(0), endPoint.get(0), this.grid);
-          Lane lane2 = new LaneImpl(startPoint.get(1), endPoint.get(1), this.grid);
+          Lane lane1 = new LaneImpl(startPoints.get(0), endPoints.get(0), this.grid);
+          Lane lane2 = new LaneImpl(startPoints.get(1), endPoints.get(1), this.grid);
 
           lanes.add(lane1);
           lanes.add(lane2);
@@ -87,7 +92,6 @@ public class TwoWayRoad extends NWayRoad {
      */
      @Override
      public Map<String, Set<Lane>> getRoads() {
-
          return this.road;
      }
 

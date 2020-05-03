@@ -3,36 +3,52 @@ package model.environment.grid;
 import java.util.Map;
 import java.util.stream.Stream;
 
-import org.apache.commons.lang3.tuple.Pair;
+import model.environment.Point;
 
-
+/**
+ * 
+ * @param <T>
+ */
 public interface Grid<T> {
 
         /**
          * @return the number of rows
          */
-        int getnRows();
+        int getNumberRows();
 
         /**
          * @return the number of columns
          */
-        int getnColumns();
+        int getNumberColumns();
 
         /**
          * @return a new stream composed by the keys of the genericMap
          */
-        Stream<Pair<Integer, Integer>> getKeyStream();
+        Stream<Point> getKeyStream();
 
         /**
          * @return a stream composed by the values of the genericMap
          */
         Stream<T> getValueStream();
 
-        T getElement(Pair<Integer, Integer> pos);
+        /**
+         * 
+         * @param pos
+         * @return
+         */
+        T getElement(Point pos);
 
-        void setGenericMap(Map<Pair<Integer, Integer>, T> genericMap);
+        /**
+         * 
+         * @param genericMap
+         */
+        void setGenericMap(Map<Point, T> genericMap);
 
-        Map<Pair<Integer, Integer>, T> getGenericMap();
+        /**
+         * 
+         * @return
+         */
+        Map<Point, T> getGenericMap();
 
 }
 

@@ -3,19 +3,22 @@ package model;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.LinkedList;
+import java.util.List;
 import java.util.Map;
 import java.util.Set;
 
-import org.apache.commons.lang3.tuple.Pair;
 import org.jgrapht.graph.DefaultWeightedEdge;
 import org.jgrapht.graph.SimpleDirectedWeightedGraph;
 
-import controller.io.data.ScenarioData;
+import controller.data.ScenarioData;
+import model.rules.DriverSight;
+import model.observer.Observer;
 import model.rules.StandardDriverBehaviour;
 import model.rules.sight.DriverSight;
 import model.rules.utils.RulesDatabase;
 import model.entities.road.Road;
 import model.entities.vehicle.Vehicle;
+import model.environment.Point;
 import model.environment.cell.Cell;
 import model.environment.grid.Grid;
 
@@ -30,7 +33,7 @@ public class ScenarioImpl implements Scenario {
     private Set<Vehicle> vehicles;
     private EntityFactory factory;
     private SimpleDirectedWeightedGraph<Cell, DefaultWeightedEdge> mergedLane;
-    private Map<Set<Vehicle>, LinkedList<Pair<Integer, Integer>>> carPaths;
+    private Map<List<Vehicle>, LinkedList<Point>> carPaths;
 
  
     public ScenarioImpl() {
@@ -45,7 +48,7 @@ public class ScenarioImpl implements Scenario {
 
     public final void createEntities() {
         this.factory.check();
-        this.grid = this.factory.createGrid(ModelConstraints.GRIDWIDTH, ModelConstraints.GRIDHEIGTH);
+        this.grid = this.factory.createGrid(ModelConstraints.GRID_WIDTH, ModelConstraints.GRID_HEIGTH);
         this.roads = this.factory.createRoads(infoScenario.getRoads(), grid);
         this.mergedLane = this.factory.createGraph(roads);
         this.vehicles = this.factory.createVehicles(infoScenario.getVehicles(), roads);

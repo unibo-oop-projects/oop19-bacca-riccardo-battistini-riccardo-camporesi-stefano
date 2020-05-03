@@ -1,11 +1,11 @@
 package model.entities.trafficlight;
 
-import org.apache.commons.lang3.tuple.Pair;
+import model.environment.Point;
 
 public class TrafficLightImpl implements TrafficLight {
 
     private Status status;
-    private Pair<Integer, Integer> position;
+    private Point position;
 
     public TrafficLightImpl() {
         this.status = Status.GREEN;
@@ -42,14 +42,13 @@ public class TrafficLightImpl implements TrafficLight {
 
     }
 
-    public final Pair<Integer, Integer> getPosition() {
+    public final Point getPosition() {
         return this.position;
     }
 
 
-    public final void setPosition(final Pair<Integer, Integer> position) {
+    public final void setPosition(final Point position) {
         this.position = position;
     }
-
 
 }

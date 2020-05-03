@@ -3,10 +3,16 @@ package model.entities.road;
 import model.environment.cell.Cell;
 import model.environment.grid.Grid;
 
-
+/**
+ * 
+ */
 public abstract class NWayRoad implements Road {
     private Grid<Cell> grid;
  
+    /**
+     * 
+     * @param grid
+     */
     public NWayRoad(final Grid<Cell> grid) {
       this.grid = grid;
     }
@@ -17,7 +23,7 @@ public abstract class NWayRoad implements Road {
      */
     public int distanceRow() {
      int dist;
-     dist = (int) Math.ceil((double) this.grid.getnRows() / (2));
+     dist = (int) Math.ceil((double) this.grid.getNumberRows() / (2));
      return dist;
     }
 
@@ -27,7 +33,7 @@ public abstract class NWayRoad implements Road {
      */
     public int distanceCol() {
      int dist;
-     dist = (int) Math.ceil((double) this.grid.getnColumns() / (2));
+     dist = (int) Math.ceil((double) this.grid.getNumberColumns() / (2));
      return dist; 
     }
 

@@ -5,7 +5,7 @@ public final class ModelConstraints {
     /**
      * 
      */
-    public static final int AREAOFCONTROL = 15;
+    public static final int AREA_OF_CONTROL = 15;
 
     /**
      * 
@@ -15,77 +15,77 @@ public final class ModelConstraints {
     /**
      * 
      */
-    public static final int MINVELOCITY = 0;
+    public static final int MIN_VELOCITY = 0;
 
     /**
      * 
      */
-    public static final int MAXVELOCITY = 10;
+    public static final int MAX_VELOCITY = 10;
 
     /**
      * 
      */
-    public static final int GRIDHEIGTH = 100;
+    public static final int GRID_HEIGTH = 100;
 
     /**
      * 
      */
-    public static final int GRIDWIDTH = 100;
+    public static final int GRID_WIDTH = 100;
 
     /**
      * 
      */
-    public static final int MINROADS = 1;
+    public static final int MIN_ROADS = 1;
 
     /**
      * 
      */
-    public static final int MAXROADS = 4;
+    public static final int MAX_ROADS = 4;
 
     /**
      * 
      */
-    public static final int MINTRAFFICLIGHTS = 1;
+    public static final int MIN_TRAFFICLIGHTS = 1;
 
     /**
      * 
      */
-    public static final int MAXTRAFFICLIGHTS = 4;
+    public static final int MAX_TRAFFICLIGHTS = 4;
 
     /**
      * 
      */
-    public static final int MINTOTALCARS = 4;
+    public static final int MIN_TOTALCARS = 4;
 
     /**
      * 
      */
-    public static final int MAXTOTALCARS = 60;
+    public static final int MAX_TOTALCARS = 60;
 
     /**
      * 
      */
-    public static final int MINLANESPERROAD = 1;
+    public static final int MIN_LANES_PER_ROAD = 1;
 
     /**
      * 
      */
-    public static final int MAXLANESPERROAD = 2;
+    public static final int MAX_LANES_PER_ROAD = 2;
 
 
     public enum Weather {
         /**
-         * edges weight = 1
+         * edges weight = 1.
          */
         SUNNY,
 
         /**
-         * edges weight = 2
+         * edges weight = 2.
          */
         CLOUDY,
 
         /**
-         * edges weight = 3
+         * edges weight = 3.
          */
         RAINY;
     }
@@ -134,23 +134,6 @@ public final class ModelConstraints {
          * 
          */
         RED;
-    }
-
-    public enum Obstacles {
-        /**
-         * 
-         */
-        NONE,
-
-        /**
-         * 
-         */
-        WORK,
-
-        /**
-         * 
-         */
-        DISCONNECTED;
     }
 
     private ModelConstraints() { }

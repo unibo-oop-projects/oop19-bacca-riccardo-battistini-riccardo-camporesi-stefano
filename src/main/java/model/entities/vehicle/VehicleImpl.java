@@ -1,101 +1,100 @@
 package model.entities.vehicle;
 
-import org.apache.commons.lang3.tuple.Pair;
-
 import model.ModelConstraints.DirOfMovement;
+import model.environment.Point;
 
+/**
+ * 
+ */
 public class VehicleImpl implements Vehicle {
 
-private int velocity;
-private int areaOfControl;
-private Pair<Integer, Integer> position;
-private final Pair<Integer, Integer> departure;
-private final Pair<Integer, Integer> destination;
-private DirOfMovement sense;
+    private int velocity;
+    private int areaOfControl;
+    private Point position;
+    private final Point departure;
+    private final Point destination;
+    private DirOfMovement sense;
 
-/**
- * Constructor to create a {@link Vehicle}.
- * @param velocity -the vehicle velocity.
- * @param acceleration -the vehicle acceleration.
- * @param areaOfControl - the sight of the driver
- */
-//visibilità al solo package
+    /**
+     * Constructor to create a {@link Vehicle}.
+     * @param velocity -the vehicle velocity.
+     * @param acceleration -the vehicle acceleration.
+     * @param areaOfControl - the sight of the driver
+     */
+    // package-private visibility
+    VehicleImpl(final int vel, final int areaOfC, final Point start, final Point end, final DirOfMovement sense) {
+    this.velocity = vel;
+    this.areaOfControl = areaOfC;
+    this.departure = start;
+    this.position = start;
+    this.destination = end;
+    this.sense = sense;
+    }
 
-VehicleImpl(final int vel, final int areaOfC, final Pair<Integer, Integer> start, final Pair<Integer, Integer> end, final DirOfMovement sense) {
- this.velocity = vel;
- this.areaOfControl = areaOfC;
- this.departure = start;
- this.position = start;
- this.destination = end;
- this.sense = sense;
-}
+    /**
+     *  {@inheritDoc}
+     */
+    @Override
+    public int getVelocity() {
 
-/**
- *  {@inheritDoc}
- */
-@Override
-public int getVelocity() {
+    return this.velocity;
+    }
 
- return this.velocity;
-}
+    /**
+     * {@inheritDoc}
+     */
+    @Override
+    public int getAreaOfControl() {
+        return this.areaOfControl;
+    }
 
+    /**
+     * {@inheritDoc}
+     */
+    @Override
+    public Point getPosition() {
+        return this.position;
+    }
 
-/**
- * {@inheritDoc}
- */
-@Override
-public int getAreaOfControl() {
+    /**
+     * {@inheritDoc}
+     */
+    public void setPosition(final Point pos) {
+        this.position = pos;
+    }
 
-return this.areaOfControl;
-}
+    /**
+     * 
+     * {@inheritDoc}
+     */
+    @Override
+    public Point getDeparture() {
+        return this.departure;
+    }
 
-/**
- * 
- * {@inheritDoc}
- */
-@Override
-public Pair<Integer, Integer> getPosition() {
+    /**
+     * 
+     * {@inheritDoc}
+     */
+    @Override
+    public Point getDestination() {
+        return this.destination;
+    }
 
- return this.position;
-}
+    /**
+     *  {@inheritDoc}
+     */
+    @Override
+    public void setVelocity(final int velocity) {
+        this.velocity = velocity;
+    }
 
-public void setPosition(Pair<Integer, Integer> pos) {
- this.position = pos;
- 
-}
-
-/**
- * 
- * {@inheritDoc}
- */
-@Override
-public Pair<Integer, Integer> getDeparture() {
-
- return this.departure;
-}
-
-/**
- * 
- * {@inheritDoc}
- */
-@Override
-public Pair<Integer, Integer> getDestination() {
-
- return this.destination;
-}
-
-/**
- *  {@inheritDoc}
- */
-@Override
-public void setVelocity(int velocity) {
-
- this.velocity = velocity;
-}
-
-public DirOfMovement getSense() {
-    return sense;
-}
+    /**
+     * {@inheritDoc}
+     */
+    public DirOfMovement getSense() {
+        return sense;
+    }
 
 
 }
