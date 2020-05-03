@@ -58,8 +58,8 @@ public class TwoWayRoad extends NWayRoad {
             this.endPoint.add(Pair.of(0, this.distanceRow() + 1));
       }
        else {
-            this.endPoint.add(Pair.of(0, this.distanceCol()));
-            this.endPoint.add(Pair.of(grid.getnRows() - 1, this.distanceCol() + 1));
+            this.endPoint.add(Pair.of(this.distanceCol(), 0));
+            this.endPoint.add(Pair.of(this.distanceCol() + 1, grid.getnRows() - 1));
        }
     }
 
