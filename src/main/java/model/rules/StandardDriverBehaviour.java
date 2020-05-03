@@ -1,36 +1,47 @@
 package model.rules;
 
-import java.util.List;
+import java.util.HashSet;
+import java.util.LinkedList;
+import java.util.Map;
 import java.util.Optional;
+import java.util.Set;
+import java.util.Map.Entry;
 
 import org.apache.commons.lang3.tuple.Pair;
 
-import model.RulesDatabase;
 import model.ModelConstraints;
-import model.ModelConstraints.DirOfMovement;
+import model.entities.trafficlight.TrafficLight;
 import model.entities.vehicle.Vehicle;
+import model.observer.Observer;
+import model.rules.sight.DriverSight;
+import model.rules.utils.RulesDatabase;
+import model.rules.utils.Update;
 
 public class StandardDriverBehaviour  extends AbstractDriverBehaviour implements Observer {
 
     private DriverSight sight;
-    private List<Vehicle> vehicles;
-    private Subject database;
-    private Update listUpdater = new Update();
+    private Set<Vehicle> vehicles;
+    private Update setUpdater;
+    private Map<Set<Vehicle>, LinkedList<Pair<Integer, Integer>>> carPaths;
+    private Set<TrafficLight> trafficLights;
 
-    public StandardDriverBehaviour(final DriverSight sight, final Subject subject) {
+    public StandardDriverBehaviour(final DriverSight sight, final Map<Set<Vehicle>, LinkedList<Pair<Integer, Integer>>> carPaths, final Set<TrafficLight> trafficLights) {
         this.sight = sight;
-        this.database = subject;
+        this.vehicles = new HashSet<>();
+        this.setUpdater = new Update();
+        this.carPaths = carPaths;
+        this.trafficLights = trafficLights;
     }
 
 
-    public final void update() {
-        List<Vehicle> vehicle = database.getUpdate(this);
-        this.vehicles = !vehicle.equals(vehicles) ? vehicle : vehicles;
+    @SuppressWarnings("unchecked")
+    public final void update(final Object object) {
+        this.vehicles = (Set<Vehicle>) object;
     }
 
 
     public final void roadSight(final RulesDatabase database) {
-        listUpdater.setDatabase(database);
+        setUpdater.setDatabase(database);
 
         setVelocity();
         randomization();
@@ -38,17 +49,17 @@ public class StandardDriverBehaviour  extends AbstractDriverBehaviour implements
     }
 
     /*
-     * this vehicle set the acceleration (if negative deceleration) of one vehicle, based on the distance from the first obstacle (another car)
+     * this method set the acceleration (if negative deceleration) of one vehicle, based on the distance from the first obstacle (another car)
      */
     private void setVelocity() {
         for (Vehicle v: vehicles) {
-            Optional<Integer> distFromObstacle =  sight.getObstacle(v.getPosition(), v.getAreaOfControl(), v.getSense(), this.getVehicles());
+            Optional<Integer> distFromObstacle =  sight.getCarObstacle(v.getPosition(), v.getAreaOfControl(), v.getSense(), this.getVehicles());
             if (distFromObstacle.isPresent()) {
                 v.setVelocity((distFromObstacle.get() < v.getVelocity()) 
                         ?  distFromObstacle.get() : Math.min(v.getVelocity() + ModelConstraints.CONST_ACCELERATION, ModelConstraints.MAXVELOCITY));
             }
         }
-        listUpdater.accept(getVehicles());
+        setUpdater.accept(getVehicles());
     }
 
 
@@ -58,33 +69,23 @@ public class StandardDriverBehaviour  extends AbstractDriverBehaviour implements
             v.setVelocity(((v.getVelocity() > 0) && (Math.random() <= probSlowdown)) 
                     ? v.getVelocity() - ModelConstraints.CONST_ACCELERATION : v.getVelocity());
         }
-        listUpdater.accept(getVehicles());
+        setUpdater.accept(getVehicles());
     }
 
     private void move() { 
         for (Vehicle v: vehicles) {
-            DirOfMovement sense = v.getSense();
-            switch (sense) {
-                case WEST_EAST:
-                    v.setPosition(Pair.of(v.getPosition().getLeft() + v.getVelocity(), v.getPosition().getRight()));
-                    break;
-
-                case EAST_WEST:
-                    v.setPosition(Pair.of(v.getPosition().getLeft() - v.getVelocity(), v.getPosition().getRight()));
-                    break;
-
-                case NORTH_SOUTH:
-                    v.setPosition(Pair.of(v.getPosition().getLeft(), v.getPosition().getRight() - v.getVelocity()));
-                    break;
-
-                case SOUTH_NORTH:
-                    v.setPosition(Pair.of(v.getPosition().getLeft(), v.getPosition().getRight() + v.getVelocity()));
-                    break;
-            default:
-                break;
+            for (Entry<Set<Vehicle>, LinkedList<Pair<Integer, Integer>>> entry: carPaths.entrySet()) {
+                if (entry.getKey().contains(v)) {
+                    for (int i = 0; i < entry.getValue().size() - 1; i++) {
+                        if (entry.getValue().get(i).equals(v.getPosition())) {
+                            v.setPosition(entry.getValue().get(i + v.getVelocity()));
+                        }
+                    }
+                }
             }
         }
-        listUpdater.accept(getVehicles());
+
+        setUpdater.accept(getVehicles());
     }
 
 
@@ -93,7 +94,7 @@ public class StandardDriverBehaviour  extends AbstractDriverBehaviour implements
     }
 
 
-    public final List<Vehicle> getVehicles() {
+    public final Set<Vehicle> getVehicles() {
         return vehicles;
     }
 

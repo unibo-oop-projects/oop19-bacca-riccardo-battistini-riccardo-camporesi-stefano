@@ -1,21 +1,20 @@
-package model.rules;
+package model.rules.utils;
 
-import java.util.List;
+import java.util.Set;
 import java.util.function.Consumer;
 
-import model.RulesDatabase;
 import model.entities.vehicle.Vehicle;
 
 /*
  * this class is used to update the vehicle list on the observable class "database" every time needed
  */
-public class Update implements Consumer<List<Vehicle>> {
+public class Update implements Consumer<Set<Vehicle>> {
 
     private RulesDatabase database;
 
 
-    public final void accept(final List<Vehicle> vehicles) {
-        database.modidyVehicleList(vehicles);
+    public final void accept(final Set<Vehicle> vehicles) {
+        database.modifyVehicleList(vehicles);
     }
 
     public final RulesDatabase getDatabase() {

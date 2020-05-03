@@ -7,21 +7,21 @@ import java.util.Set;
 
 import org.apache.commons.lang3.tuple.Pair;
 
-import controller.io.data.RoadInfo;
+import controller.data.RoadData;
 import model.ModelConstraints.DirOfMovement;
 import model.environment.cell.Cell;
 import model.environment.grid.Grid;
 
 public class OneWayRoad extends NWayRoad  {
 
-    private RoadInfo info;
+    private RoadData info;
     private Pair<Integer, Integer> startPoint;
     private Pair<Integer, Integer> endPoint;
     private Grid<Cell> grid;
     private Map<String, Set<Lane>> road;
 
 
-    public OneWayRoad(final RoadInfo sd1, final Grid<Cell> grid) {
+    public OneWayRoad(final RoadData sd1, final Grid<Cell> grid) {
         super(grid);
         this.info = sd1;
         this.grid = grid;

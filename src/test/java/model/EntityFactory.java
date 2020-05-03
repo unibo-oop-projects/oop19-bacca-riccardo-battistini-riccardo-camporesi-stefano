@@ -47,7 +47,7 @@ public class EntityFactory {
      * @return a Set of VehicleInfo which are now complete of departure point
      *         (Pair(x,y)) and destination point (Pair(x,y)).
      */
-    public Set<Vehicle> createVehicles(final VehicleInfo vehicles) {
+    public Set<Vehicle> createVehicles(final VehicleData vehicles) {
         Set<Vehicle> completeVehicles;
         
         for (int i = 0; i < vehicles.getNumber(); i++) { 
@@ -68,7 +68,7 @@ public class EntityFactory {
     public Set<Road> createRoads(final ScenarioData sd1) {
       Grid<Cell> grid = new GridImpl<>(GRIDWIDTH, GRIDHEIGTH);
       Set<Road> roads = new HashSet<>();
-      for (RoadInfo road : sd1.getRoads()) {
+      for (RoadData road : sd1.getRoads()) {
          switch (road.getLanesNumber()) {
 
          case 1 : Road r1 = new OneWayRoad(road, grid);

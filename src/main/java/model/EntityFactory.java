@@ -19,8 +19,8 @@ import org.jgrapht.alg.DijkstraShortestPath;
 import org.jgrapht.graph.DefaultWeightedEdge;
 import org.jgrapht.graph.SimpleDirectedWeightedGraph;
 
-import controller.io.data.RoadInfo;
-import controller.io.data.VehicleInfo;
+import controller.data.RoadData;
+import controller.data.VehicleData;
 import model.entities.road.OneWayRoad;
 import model.entities.road.Road;
 import model.entities.road.TwoWayRoad;
@@ -39,6 +39,7 @@ public class EntityFactory {
     private boolean checkRoads;
     private boolean checkGraph;
     private boolean checkVehicles;
+    private boolean checkTrafficLight;
 
     /**
      * this fields are used to verify that the creation is done in the right order.
@@ -48,6 +49,7 @@ public class EntityFactory {
         this.checkRoads = false;
         this.checkGraph = false;
         this.checkVehicles = false;
+        this.checkTrafficLight = false;
     }
 
    /**
@@ -68,12 +70,12 @@ public class EntityFactory {
      * @param grid grid where road are created
      * @return create all the Roads
      */
-    public Set<Road> createRoads(final Set<RoadInfo> allRoads, final Grid<Cell> grid) {
+    public Set<Road> createRoads(final Set<RoadData> allRoads, final Grid<Cell> grid) {
          Set<Road> roads = new HashSet<>();
 
          if (this.checkGrid) {
- 
-              for (RoadInfo road : allRoads) {
+              for (RoadData road : allRoads) {
+
                  switch (road.getLanesNumber()) {
 
                  case 1 : Road r1 = new OneWayRoad(road, grid);
@@ -91,8 +93,7 @@ public class EntityFactory {
                  }
               }
               this.checkRoads = true;
-         }
-         else {
+         } else {
              throw new IllegalStateException("Grid has not yet been created!");
          }
               return roads;
@@ -113,8 +114,7 @@ public class EntityFactory {
                           .forEach(k -> Graphs.addGraph(lanes, k.getLane()));
 
             this.checkGraph = true;
-        }
-        else {
+        } else {
             throw new IllegalStateException("Roads have not yet been created!");
         }
 
@@ -127,22 +127,21 @@ public class EntityFactory {
     * @param roads all roads built
     * @return create all vehicles
     */
-    public Set<Vehicle> createVehicles(final Set<VehicleInfo> vehicles, final Set<Road> roads) {
+    public Set<Vehicle> createVehicles(final Set<VehicleData> vehicles, final Set<Road> roads) {
          Set<Vehicle> totalVehicles = new HashSet<>();
          List<Pair<Integer, Integer>> endPoints = this.findEnd(roads);
          Pair<Integer, Integer> start;
          Random r = new Random();
 
         if (this.checkGraph) {
-            for (VehicleInfo v : vehicles) {
+            for (VehicleData v : vehicles) {
               start = this.findStart(v, roads);
               totalVehicles.addAll(this.createSetVehicles(v, start, endPoints.get(r.nextInt(endPoints.size()))));
             }
             this.checkVehicles = true;
-        }
-       else {
+        } else {
            throw new IllegalStateException("Lanes haven't yet been merged!");
-       }
+        }
        return totalVehicles;
     }
 
@@ -152,7 +151,7 @@ public class EntityFactory {
      * @param roads all roads built
      * @return a set of vehicle built
      */
-    private Set<Vehicle> createSetVehicles(final VehicleInfo vehicles, final Pair<Integer, Integer> start, final Pair<Integer, Integer> end) {
+    private Set<Vehicle> createSetVehicles(final VehicleData vehicles, final Pair<Integer, Integer> start, final Pair<Integer, Integer> end) {
         Set<Vehicle> vehiclesSet = new HashSet<>();
         Pair<Integer, Integer> departure = start;
         Pair<Integer, Integer> destination = end;
@@ -175,19 +174,17 @@ public class EntityFactory {
      * @param mergedLane the final Graph Lane
      * @param grid
      */
-    public void setVehiclesPath(final Vehicle vehicle, final Map<List<Vehicle>, LinkedList<Pair<Integer, Integer>>> carPath, final SimpleDirectedWeightedGraph<Cell, DefaultWeightedEdge> mergedLane, final Grid<Cell> grid) {
-        List<Vehicle> list = new LinkedList<>();
+    public void setVehiclesPath(final Vehicle vehicle, final Map<Set<Vehicle>, LinkedList<Pair<Integer, Integer>>> carPath, final SimpleDirectedWeightedGraph<Cell, DefaultWeightedEdge> mergedLane, final Grid<Cell> grid) {
+        Set<Vehicle> list = new HashSet<>();
         LinkedList<Pair<Integer, Integer>> vehiclePath = new LinkedList<>();
         List<DefaultWeightedEdge> edges;
 
         if (this.checkVehicles) {
-
-            for (Entry<List<Vehicle>, LinkedList<Pair<Integer, Integer>>> entry: carPath.entrySet()) {
+            for (Entry<Set<Vehicle>, LinkedList<Pair<Integer, Integer>>> entry: carPath.entrySet()) {
                 if (entry.getValue().getFirst().equals(vehicle.getDeparture()) && entry.getValue().getLast().equals(vehicle.getDestination())) {
 
                     entry.getKey().add(vehicle);
-                }
-                else {
+                } else {
                      edges = DijkstraShortestPath.findPathBetween(mergedLane, grid.getElement(vehicle.getDeparture()), grid.getElement(vehicle.getDestination()));
                      edges.stream().forEach(edge -> vehiclePath.add(mergedLane.getEdgeSource(edge).getPosition()));
                      vehiclePath.add(vehicle.getDestination());
@@ -195,8 +192,7 @@ public class EntityFactory {
                      carPath.put(list, vehiclePath);
                 }
             }
-       }
-        else {
+       } else {
             throw new IllegalStateException("Vehicles haven't been created!");
         }
     }
@@ -226,7 +222,7 @@ public class EntityFactory {
      * @return
      */
 
-    private Pair<Integer, Integer> findStart(final VehicleInfo vehicles, final Set<Road> roads) {
+    private Pair<Integer, Integer> findStart(final VehicleData vehicles, final Set<Road> roads) {
        Queue<Pair<Integer, Integer>> startPoint = new LinkedList<>();
        roads.stream().flatMap(i -> i.getRoads().entrySet().stream())
                      .flatMap(j -> j.getValue().stream())

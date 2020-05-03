@@ -1,4 +1,4 @@
-package view.utils.sceneFactory;
+package view.loader.scenefactory;
 
 import java.io.IOException;
 

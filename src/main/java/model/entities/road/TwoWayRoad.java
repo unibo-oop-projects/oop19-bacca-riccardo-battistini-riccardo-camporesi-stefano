@@ -13,12 +13,12 @@ import java.util.Set;
 
 import org.apache.commons.lang3.tuple.Pair;
 
-import controller.io.data.RoadInfo;
+import controller.data.RoadData;
 
 
 public class TwoWayRoad extends NWayRoad {
 
-    private RoadInfo info;
+    private RoadData info;
     private List<Pair<Integer, Integer>> startPoint;
     private List<Pair<Integer, Integer>> endPoint;
     private Grid<Cell> grid;
@@ -26,7 +26,7 @@ public class TwoWayRoad extends NWayRoad {
 
 
 
-    public TwoWayRoad(final RoadInfo info, final Grid<Cell> grid) {
+    public TwoWayRoad(final RoadData info, final Grid<Cell> grid) {
         super(grid);
         this.info = info;
         this.grid = grid;

@@ -1,12 +1,8 @@
 package model.rules;
 
-
-import model.RulesDatabase;
-import model.entities.vehicle.Vehicle;
+import model.rules.utils.RulesDatabase;
 
 public interface DriverBehaviour {
-
-    void setVehicle(Vehicle vehicle);
 
     void roadSight(RulesDatabase database);
 

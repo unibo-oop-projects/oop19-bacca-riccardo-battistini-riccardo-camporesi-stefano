@@ -5,8 +5,8 @@ import java.util.Set;
 import javax.validation.constraints.NotNull;
 import javax.validation.constraints.Size;
 
-import model.RoadInfo;
-import model.VehicleInfo;
+import model.RoadData;
+import model.VehicleData;
 
 import static controller.io.ModelConstraints.MAXGRIDHEIGTH;
 import static controller.io.ModelConstraints.MINGRIDHEIGTH;
@@ -33,8 +33,8 @@ public final class ScenarioData {
         @ValueOfEnum(enumClass = Weather.class, message = "it must be any of {enumClass}")
         private String weather;
 
-        private Set<VehicleInfo> vehicles;
-        private Set<RoadInfo> roads;
+        private Set<VehicleData> vehicles;
+        private Set<RoadData> roads;
 
         public ScenarioData() { }
 
@@ -54,11 +54,11 @@ public final class ScenarioData {
                 return weather;
         }
 
-        public Set<VehicleInfo> getVehicles() {
+        public Set<VehicleData> getVehicles() {
                 return vehicles;
         }
 
-        public Set<RoadInfo> getRoads() {
+        public Set<RoadData> getRoads() {
                 return roads;
         }
 
@@ -78,11 +78,11 @@ public final class ScenarioData {
                 this.weather = weather;
         }
 
-        public void setVehicles(final Set<VehicleInfo> vehicles) {
+        public void setVehicles(final Set<VehicleData> vehicles) {
                 this.vehicles = vehicles;
         }
 
-        public void setRoads(final Set<RoadInfo> roads) {
+        public void setRoads(final Set<RoadData> roads) {
                 this.roads = roads;
         }
 

@@ -1,6 +1,5 @@
 package model.entities.road;
 
-
 import java.util.stream.Stream;
 
 import org.apache.commons.lang3.tuple.Pair;
@@ -12,12 +11,9 @@ import model.environment.cell.Cell;
 import model.environment.cell.Cell.Type;
 import model.environment.grid.Grid;
 
-
 /**
- * 
  * questa classe impiega un'interfaccia fluente, significa che ogni metodo restituisce un'istanza 
- * della stesa classe che si sta cercando di modificare, posso fare modifica parziali ad alcuni campi
- *
+ * della stesa classe che si sta cercando di modificare, posso fare modifica parziali ad alcuni campi.
  */
 public class LaneImpl implements Lane {
 
@@ -50,7 +46,6 @@ private void findSense() {
   }
   if (this.start.getRight().equals(this.end.getRight())) {
        this.sense = this.start.getLeft() < this.end.getLeft() ? DirOfMovement.WEST_EAST : DirOfMovement.EAST_WEST;
-
 
   }
 
@@ -86,10 +81,10 @@ this.refinedSet().filter(p -> p != start)
  */
 private Stream<Pair<Integer, Integer>> refinedSet() {
 
-  if (this.sense.equals(DirOfMovement.EAST_WEST) || this.sense.equals(DirOfMovement.WEST_EAST)) {
+    if (this.sense.equals(DirOfMovement.EAST_WEST) || this.sense.equals(DirOfMovement.WEST_EAST)) {
 
-    return this.grid.getKeyStream().filter(p -> p.getRight().equals(start.getRight()));
-  }
+        return this.grid.getKeyStream().filter(p -> p.getRight().equals(start.getRight()));
+    }
 
   else {
 

@@ -1,16 +1,13 @@
 package controller.io.data;
 
-import static model.ModelConstraints.GRIDHEIGTH;
-import static model.ModelConstraints.GRIDWIDTH;
 import static model.ModelConstraints.Weather;
 
+import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
 
-import javax.validation.constraints.NotNull;
-import javax.validation.constraints.Size;
-
-import controller.io.validation.ValueOfEnum;
+import controller.data.RoadData;
+import controller.data.VehicleData;
 import model.observer.Observer;
 import model.observer.Subject;
 
@@ -19,95 +16,61 @@ import model.observer.Subject;
  */
 public final class ScenarioData implements Subject {
 
-        @NotNull
-        private String name;
-        private List<Observer> observer;
+        private Weather weather;
+        private Set<VehicleData> vehicles;
+        private Set<RoadData> roads;
+        private Set<Observer> objSet;
 
-        @Size(min = MINGRIDHEIGTH, max = MAXGRIDHEIGTH, 
-                message = "The value representing the height of the grid must be comprised between {min} and {max}")
-        private int gridHeight;
-
-        @Size(min = MINGRIDWIDTH, max = MAXGRIDWIDTH, 
-                message = "The value representing the width of the grid must be comprised between {min} and {max}")
-        private int gridWidth;
-
-        @ValueOfEnum(enumClass = Weather.class, message = "it must be any of {enumClass}")
-        private String weather;
-
-        private Set<VehicleInfo> vehicles;
-        private Set<RoadInfo> roads;
-
-        public ScenarioData() { }
-
-        public String getName() {
-                return name;
+        public ScenarioData() { 
+            this.vehicles = new HashSet<>();
+            this.roads = new HashSet<>();
+            this.objSet = new HashSet<>();
         }
 
-        public int getGridHeight() {
-                return gridHeight;
-        }
-
-        public int getGridWidth() {
-                return gridWidth;
-        }
-
-        public String getWeather() {
+        public Weather getWeather() {
                 return weather;
         }
 
-        public Set<VehicleInfo> getVehicles() {
+        public Set<VehicleData> getVehicles() {
                 return vehicles;
         }
 
-        public Set<RoadInfo> getRoads() {
+        public Set<RoadData> getRoads() {
                 return roads;
         }
 
-        public void setName(final String name) {
-                this.name = name;
-        }
-
-        public void setGridHeight(final int gridHeight) {
-                this.gridHeight = gridHeight;
-        }
-
-        public void setGridWidth(final int gridWidth) {
-                this.gridWidth = gridWidth;
-        }
-
-        public void setWeather(final String weather) {
+        public void setWeather(final Weather weather) {
                 this.weather = weather;
         }
 
-        public void setVehicles(final Set<VehicleInfo> vehicles) {
+        public void setVehicles(final Set<VehicleData> vehicles) {
                 this.vehicles = vehicles;
         }
 
-        public void setRoads(final Set<RoadInfo> roads) {
+        public void setRoads(final Set<RoadData> roads) {
                 this.roads = roads;
         }
 
         @Override
         public String toString() {
-                return "ScenarioData [name=" + name + ", gridHeight=" + gridHeight + ", gridWidth=" + gridWidth
-                                + ", weather=" + weather + ", vehicles=" + vehicles + ", roads=" + roads + "]";
+            return "ScenarioData [weather=" + weather + ", vehicles=" + vehicles + ", roads=" + roads + "]";
         }
 
         @Override
-        public void register(Observer obj) {
-            this.observer.add(obj);
+        public void register(final Observer obj) {
+            this.objSet.add(obj);
 
         }
 
         @Override
-        public void unregister(Observer obj) {
-            this.observer.remove(obj);
+        public void unregister(final Observer obj) {
+            this.objSet.remove(obj);
 
         }
 
         @Override
         public void notifyObservers() {
 
-            this.observer.forEach(obs -> obs.update(this));
+            this.objSet.forEach(obs -> obs.update(this));
         }
 }
