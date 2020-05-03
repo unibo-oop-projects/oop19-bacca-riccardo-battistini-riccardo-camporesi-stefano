@@ -1,13 +1,8 @@
 package model.rules;
 
-import model.entities.vehicle.Vehicle;
+import model.observer.Observer;
 
 public abstract class AbstractDriverBehaviour implements DriverBehaviour, Observer {
 
-    private Vehicle vehicle;
-
-    public final void setVehicle(final Vehicle vehicle) {
-        this.vehicle = vehicle;
-    }
 
 }

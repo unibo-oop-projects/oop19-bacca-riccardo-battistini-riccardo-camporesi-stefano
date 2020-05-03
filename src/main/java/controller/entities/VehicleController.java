@@ -1,10 +1,11 @@
 package controller.entities;
 
-import model.BasicScenario;
+import model.Scenario;
+import model.ScenarioImpl;
 
 public class VehicleController {
 
-    private BasicScenario scen = new BasicScenario();
+    private Scenario scen = new ScenarioImpl();
 
     public final void compute() {
         scen.getBehaviour().roadSight(scen.getDatabase());

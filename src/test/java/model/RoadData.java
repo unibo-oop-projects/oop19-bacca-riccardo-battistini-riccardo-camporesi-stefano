@@ -7,7 +7,7 @@ import controller.io.ModelConstraints;
 import controller.io.ModelConstraints.DirOfMovement;
 import controller.io.ValueOfEnum;
 
-public final class RoadInfo {
+public final class RoadData {
 
     @NonNull
     private String name;
@@ -22,7 +22,7 @@ public final class RoadInfo {
     @ValueOfEnum(enumClass = ModelConstraints.Obstacles.class, message = "it must be any of {enumClass}")
     private String obstacles;
 
-    private RoadInfo() { }
+    private RoadData() { }
 
     public String getName() {
             return name;

@@ -1,24 +1,23 @@
 package view.utils;
 
 import java.util.HashMap;
-import java.util.LinkedList;
-import java.util.List;
 import java.util.Map;
-import java.util.Optional;
 
-import view.utils.observer.Observer;
-import view.utils.observer.ViewSubject;
+import view.controllers.UIController;
 
-public final class ViewParameters implements ViewSubject {
+public final class ViewParameters {
 
-    private Map<ControllerVariablesNames, Double> values = new HashMap<>();
-    private List<Observer> observers;
+    private UIController controller;
+    private Map<ControllerVariablesNames, Double> values;
 
-
-    public ViewParameters() {
-        super();
-        this.observers = new LinkedList<>();
+    /**
+     * @param controller
+     */
+    public ViewParameters(final UIController controller) {
+        this.controller = controller;
+        this.values = new HashMap<>();
     }
+
     /**
      * @return the values
      */
@@ -31,27 +30,8 @@ public final class ViewParameters implements ViewSubject {
      */
     public void setValues(final Map<ControllerVariablesNames, Double> values) {
         this.values = values;
-        this.notifyObservers();
+        controller.notifyObservers();
     }
 
-
-    public void register(final Observer obj) {
-        this.observers.add(Optional.of(obj).orElseThrow());
-    }
-
-    @Override
-    public void unregister(final Observer obj) {
-        observers.remove(obj);
-    }
-
-    @Override
-    public void notifyObservers() {
-        this.observers.forEach(x -> x.update());
-    }
-
-    @Override
-    public Map<ControllerVariablesNames, Double> getUpdate(final Observer obj) {
-        return this.getValues();
-    }
 
 }

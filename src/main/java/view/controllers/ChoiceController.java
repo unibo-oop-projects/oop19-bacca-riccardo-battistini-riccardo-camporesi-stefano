@@ -35,6 +35,10 @@ public final class ChoiceController implements Initializable {
         stage.close();
     }
 
+    /**
+     * @param location
+     * @param resources
+     */
     public void initialize(final URL location, final ResourceBundle resources) {
         ObservableList<Integer> list = FXCollections.observableArrayList(1, 2);
         ObservableList<Weather> conditions = FXCollections.observableArrayList(Weather.CLOUDY, Weather.RAINY, Weather.SUNNY);

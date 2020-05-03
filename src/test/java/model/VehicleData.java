@@ -5,7 +5,7 @@ import javax.validation.constraints.Size;
 import controller.io.ModelConstraints;
 import controller.io.ValueOfEnum;
 
-public final class VehicleInfo {
+public final class VehicleData {
 
     @ValueOfEnum(enumClass = ModelConstraints.DirOfMovement.class, message = "it must be any of {enumClass}")
     private String sense;
@@ -17,7 +17,7 @@ public final class VehicleInfo {
     @ValueOfEnum(enumClass = ModelConstraints.GeneratorType.class, message = "it must be any of {enumClass}")
     private String generatorType;
 
-    private VehicleInfo() { }
+    private VehicleData() { }
 
     public String getSense() {
             return sense;

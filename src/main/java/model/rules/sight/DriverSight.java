@@ -1,9 +1,10 @@
-package model.rules;
+package model.rules.sight;
 
 import java.util.List;
 import java.util.stream.Collectors;
 
 import java.util.Optional;
+import java.util.Set;
 
 import model.ModelConstraints.DirOfMovement;
 import model.entities.vehicle.Vehicle;
@@ -27,6 +28,12 @@ public class DriverSight {
 
     private Optional<Integer> getDistFromObstacle(final int obstaclePos, final int vehiclePos) {
         return Optional.of(obstaclePos - vehiclePos - 1);
+    }
+
+    public final Optional<Integer> getTrafficLightObstacle(final Pair<Integer, Integer> actualPos, final int areaOfControl, final DirOfMovement sense, final List<Vehicle> vehicles) {
+        //trovare distanza dal semaforo, che è nella mia stessa direzione per forza quindi la direzione non serve TOP
+        return null;
+
     }
 
 }

@@ -82,7 +82,7 @@ this.refinedSet().filter(p -> p != start)
  */
 private Stream<Point> refinedSet() {
 
-  if (this.sense.equals(DirOfMovement.EAST_WEST) || this.sense.equals(DirOfMovement.WEST_EAST)) {
+    if (this.sense.equals(DirOfMovement.EAST_WEST) || this.sense.equals(DirOfMovement.WEST_EAST)) {
 
     return this.grid.getKeyStream().filter(p -> p.getY() == start.getY());
   }

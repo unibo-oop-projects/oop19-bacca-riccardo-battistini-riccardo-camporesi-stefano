@@ -9,8 +9,11 @@ import javafx.scene.control.CheckBox;
 import javafx.scene.control.Slider;
 import javafx.scene.layout.VBox;
 import view.utils.ViewParameters;
-import view.utils.sceneFactory.SceneManager;
+
 import static model.ModelConstraints.Weather;
+
+import view.loader.scenefactory.SceneManager;
+import view.mediator.ControllerMediator;
 import view.utils.ControllerVariablesNames;
 
 
@@ -118,18 +121,27 @@ public class ControlPanelController {
      * @resets all the parameters about the simulation
      */
     public void resetParameters() {
+        values.entrySet().stream().filter(x -> x.getKey().equals(ControllerVariablesNames.MAXVEL)).map(x -> x.setValue(4.0));
+        System.out.println(values);
         north.setValue(0);
         south.setValue(0);
         east.setValue(0);
         west.setValue(0);
-        maxVel.setValue(values.get(ControllerVariablesNames.MAXVEL));
+        maxVel.setValue(0);
         greenLight.setValue(0);
         redLight.setValue(0);
         dynamicTrafficLight.setSelected(false);
 
-        values.entrySet().stream().forEach(x -> x.setValue(0.0));
-        values.entrySet().stream().filter(x -> x.getKey().equals(ControllerVariablesNames.MAXVEL)).map(x -> x.setValue(4.0));
         this.viewParam.setValues(values);
+    }
+
+    /**
+     * @resets wizard parameters
+     */
+    private void resetWizard() {
+        values.compute(ControllerVariablesNames.NROADS, (key, val) -> val = (double) 0);
+        values.compute(ControllerVariablesNames.NLANES, (key, val) -> val = (double) 0);
+        values.compute(ControllerVariablesNames.WEATHERCONDITIONS, (key, val) -> val = (double) 0);
     }
 
 
@@ -143,23 +155,46 @@ public class ControlPanelController {
     public void resetAll() {
         resetParameters();
         resetTime();
+        resetWizard();
         controls.setDisable(true);
     }
 
-
+    /**
+     * @throws IOException
+     * called by menuBarController, create a new scene for the wizard
+     */
     public final void operateOn() throws IOException {
         SceneManager manager = new SceneManager();
         manager.getScenefactory().wizardLoader().load();
     }
 
     public final void confirmWizardParameters(final ChoiceController controller) {
+        sliderActivation(controller);
         values.compute(ControllerVariablesNames.NROADS, (key, val) -> val = (double) controller.getNroads());
         values.compute(ControllerVariablesNames.NLANES, (key, val) -> val = (double) controller.getNlanes());
         values.compute(ControllerVariablesNames.WEATHERCONDITIONS, (key, val) -> val = (double) (controller.getWeather() == Weather.SUNNY 
                 ? 1 : controller.getWeather() == Weather.CLOUDY 
                 ? 2 : 3));
         this.viewParam.setValues(values);
-        start();
+        ControllerMediator.getInstance().createScenarioInstance();
+    }
+
+    /**
+     * sets slider's activation based on road and lane choices.
+     * @param controller
+     */
+    private void sliderActivation(final ChoiceController controller) {
+        if (controller.getNroads().equals(1) && controller.getNlanes().equals(1)) {
+            north.setDisable(true);
+            south.setDisable(true);
+            east.setDisable(true);
+        } else if (controller.getNroads().equals(1) && controller.getNlanes().equals(2)) {
+            north.setDisable(true);
+            south.setDisable(true);
+        } else if (controller.getNroads().equals(2) && controller.getNlanes().equals(1)) {
+            east.setDisable(true);
+            north.setDisable(true);
+        } 
     }
 
 
