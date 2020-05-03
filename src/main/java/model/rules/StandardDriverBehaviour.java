@@ -45,7 +45,7 @@ public class StandardDriverBehaviour  extends AbstractDriverBehaviour implements
             Optional<Integer> distFromObstacle =  sight.getObstacle(v.getPosition(), v.getAreaOfControl(), v.getSense(), this.getVehicles());
             if (distFromObstacle.isPresent()) {
                 v.setVelocity((distFromObstacle.get() < v.getVelocity()) 
-                        ?  distFromObstacle.get() : Math.min(v.getVelocity() + ModelConstraints.CONST_ACCELERATION, ModelConstraints.MAXVELOCITY));
+                        ?  distFromObstacle.get() : Math.min(v.getVelocity() + ModelConstraints.CONST_ACCELERATION, ModelConstraints.MAX_VELOCITY));
             }
         }
         listUpdater.accept(getVehicles());

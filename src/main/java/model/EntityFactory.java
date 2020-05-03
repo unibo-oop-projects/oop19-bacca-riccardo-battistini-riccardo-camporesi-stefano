@@ -1,7 +1,7 @@
 package model;
 
-import static model.ModelConstraints.AREAOFCONTROL;
-import static model.ModelConstraints.MINVELOCITY;
+import static model.ModelConstraints.AREA_OF_CONTROL;
+import static model.ModelConstraints.MIN_VELOCITY;
 
 
 import java.util.HashSet;
@@ -159,8 +159,8 @@ public class EntityFactory {
 
        for (int i = 0; i < vehicles.getNumber(); i++) { 
            vehiclesSet.add(new VehicleBuilder()
-                      .setVelocity(MINVELOCITY + 1)
-                      .setAreaOfControl(AREAOFCONTROL)
+                      .setVelocity(MIN_VELOCITY + 1)
+                      .setAreaOfControl(AREA_OF_CONTROL)
                       .setDeparture(departure.getLeft(), departure.getRight())
                       .setDestination(destination.getLeft(), destination.getRight())
                       .build());
