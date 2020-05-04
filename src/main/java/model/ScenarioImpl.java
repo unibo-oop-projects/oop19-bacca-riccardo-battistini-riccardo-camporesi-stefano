@@ -3,7 +3,6 @@ package model;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.LinkedList;
-import java.util.List;
 import java.util.Map;
 import java.util.Set;
 
@@ -11,12 +10,11 @@ import org.jgrapht.graph.DefaultWeightedEdge;
 import org.jgrapht.graph.SimpleDirectedWeightedGraph;
 
 import controller.data.ScenarioData;
-import model.rules.DriverSight;
-import model.observer.Observer;
 import model.rules.StandardDriverBehaviour;
 import model.rules.sight.DriverSight;
 import model.rules.utils.RulesDatabase;
 import model.entities.road.Road;
+import model.entities.trafficlight.TrafficLight;
 import model.entities.vehicle.Vehicle;
 import model.environment.Point;
 import model.environment.cell.Cell;
@@ -30,10 +28,11 @@ public class ScenarioImpl implements Scenario {
     private ScenarioData infoScenario;
     private Grid<Cell> grid;
     private Set<Road> roads;
+    private Set<TrafficLight> trafficLights;
     private Set<Vehicle> vehicles;
     private EntityFactory factory;
     private SimpleDirectedWeightedGraph<Cell, DefaultWeightedEdge> mergedLane;
-    private Map<List<Vehicle>, LinkedList<Point>> carPaths;
+    private Map<Set<Vehicle>, LinkedList<Point>> carPaths;
 
  
     public ScenarioImpl() {
@@ -43,6 +42,7 @@ public class ScenarioImpl implements Scenario {
         this.mergedLane = new SimpleDirectedWeightedGraph<Cell, DefaultWeightedEdge>(DefaultWeightedEdge.class);
         this.carPaths = new HashMap<>();
         this.factory = new EntityFactory();
+        this.setTrafficLights(new HashSet<>());
     }
 
 
@@ -53,21 +53,20 @@ public class ScenarioImpl implements Scenario {
         this.mergedLane = this.factory.createGraph(roads);
         this.vehicles = this.factory.createVehicles(infoScenario.getVehicles(), roads);
         this.vehicles.forEach(vehicle ->  this.factory.setVehiclesPath(vehicle, carPaths, mergedLane, grid));
+        this.setTrafficLights(this.factory.createTrafficLights(this.infoScenario.getRoads(), grid));
+        this.database.modifyScenarioInstance(this);
     }
 
 
     public final void createRulesDatabase() {
         this.database = new RulesDatabase();
         this.sight = new DriverSight();
-        this.behaviour = new StandardDriverBehaviour(sight, carPaths); //qui va passato anche un set di trafficlight
+        this.behaviour = new StandardDriverBehaviour(sight); //qui va passato anche un set di trafficlight
         this.database.register(behaviour);
-        this.database.modifyVehicleList(getVehicles());
+        this.database.modifyScenarioInstance(this);
 
     }
 
-    private Set<Vehicle> getVehicles() {
-        return this.vehicles;
-    }
 
     public final void update(final Object object) {
        this.infoScenario = (ScenarioData) object;
@@ -88,6 +87,47 @@ public class ScenarioImpl implements Scenario {
      */
     public StandardDriverBehaviour getBehaviour() {
         return behaviour;
+    }
+
+
+    /**
+     * @return vehicles
+     */
+    public Set<Vehicle> getVehicles() {
+        return this.vehicles;
+    }
+
+
+    /**
+     * @param vehicles the vehicles to set
+     */
+    public void setVehicles(final Set<Vehicle> vehicles) {
+        this.vehicles = vehicles;
+        this.database.modifyScenarioInstance(this);
+    }
+
+
+    /**
+     * @return the carPaths
+     */
+    public Map<Set<Vehicle>, LinkedList<Point>> getCarPaths() {
+        return carPaths;
+    }
+
+
+    /**
+     * @return the trafficLights
+     */
+    public Set<TrafficLight> getTrafficLights() {
+        return trafficLights;
+    }
+
+
+    /**
+     * @param trafficLights the trafficLights to set
+     */
+    public void setTrafficLights(final Set<TrafficLight> trafficLights) {
+        this.trafficLights = trafficLights;
     }
 
 }
