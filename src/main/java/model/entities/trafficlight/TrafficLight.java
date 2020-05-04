@@ -1,6 +1,8 @@
 package model.entities.trafficlight;
 
-import org.apache.commons.lang3.tuple.Pair;
+
+import model.ModelConstraints.DirOfMovement;
+import model.environment.Point;
 
 public interface TrafficLight {
 
@@ -19,9 +21,12 @@ public interface TrafficLight {
       */
      void setStatus();
 
-     Pair<Integer, Integer> getPosition();
+     Point getPosition();
 
-     void setPosition(Pair<Integer, Integer> position);
+     void setPosition(Point position);
 
+     DirOfMovement getSense();
+
+     void setSense(DirOfMovement sense);
  
 }

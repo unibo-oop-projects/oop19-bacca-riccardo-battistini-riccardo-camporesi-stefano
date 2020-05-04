@@ -1,14 +1,18 @@
 package model.entities.trafficlight;
 
+import model.ModelConstraints.DirOfMovement;
 import model.environment.Point;
 
 public class TrafficLightImpl implements TrafficLight {
 
     private Status status;
     private Point position;
+    private DirOfMovement sense;
 
-    public TrafficLightImpl() {
+    public TrafficLightImpl(final Point position, final DirOfMovement sense) {
         this.status = Status.GREEN;
+        this.position = position;
+        this.sense = sense;
     }
 
     /**
@@ -49,6 +53,20 @@ public class TrafficLightImpl implements TrafficLight {
 
     public final void setPosition(final Point position) {
         this.position = position;
+    }
+
+    /**
+     * @return the sense
+     */
+    public DirOfMovement getSense() {
+        return sense;
+    }
+
+    /**
+     * @param sense the sense to set
+     */
+    public void setSense(final DirOfMovement sense) {
+        this.sense = sense;
     }
 
 }
