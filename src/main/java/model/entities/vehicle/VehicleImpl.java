@@ -95,6 +95,11 @@ public class VehicleImpl implements Vehicle {
     public DirOfMovement getSense() {
         return sense;
     }
+    
+    public String toString() {
+        return "vel = " + getVelocity() + "     pos = " + getPosition() + "    senso = " + getSense();
+        
+    }
 
 
 }

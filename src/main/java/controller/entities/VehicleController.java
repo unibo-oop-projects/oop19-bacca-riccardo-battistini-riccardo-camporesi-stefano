@@ -8,6 +8,6 @@ public class VehicleController {
     private Scenario scen = new ScenarioImpl();
 
     public final void compute() {
-        scen.getBehaviour().roadSight(scen.getDatabase());
+        scen.getBehaviour().roadSight();
     }
 }
