@@ -3,6 +3,7 @@ package model.rules.utils;
 import java.util.Set;
 import java.util.function.Consumer;
 
+import model.ScenarioImpl;
 import model.entities.vehicle.Vehicle;
 
 /*
@@ -10,19 +11,19 @@ import model.entities.vehicle.Vehicle;
  */
 public class Update implements Consumer<Set<Vehicle>> {
 
-    private RulesDatabase database;
+    private ScenarioImpl scenario;
 
 
     public final void accept(final Set<Vehicle> vehicles) {
-        database.modifyVehicleList(vehicles);
+        scenario.setVehicles(vehicles);
     }
 
-    public final RulesDatabase getDatabase() {
-        return database;
+    public final ScenarioImpl getScenario() {
+        return scenario;
     }
 
-    public final void setDatabase(final RulesDatabase database) {
-        this.database = database;
+    public final void setScenario(final ScenarioImpl scenario) {
+        this.scenario = scenario;
     }
 
 

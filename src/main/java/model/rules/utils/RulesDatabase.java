@@ -3,22 +3,22 @@ package model.rules.utils;
 import java.util.HashSet;
 import java.util.Optional;
 import java.util.Set;
-import model.entities.vehicle.Vehicle;
+
+import model.ScenarioImpl;
 import model.observer.Observer;
 import model.observer.Subject;
 
 public class RulesDatabase implements Subject {
 
-    private Set<Vehicle> vehicles;
     private Set<Observer> observers;
+    private ScenarioImpl scenario;
 
     public RulesDatabase() {
         this.observers = new HashSet<>();
-        this.vehicles = new HashSet<>();
-    }
+   }
 
-    public final void modifyVehicleList(final Set<Vehicle> vehicles) {
-        this.vehicles = vehicles;
+    public final void modifyScenarioInstance(final ScenarioImpl scenario) {
+        this.scenario = scenario;
         notifyObservers();
     }
 
@@ -32,6 +32,6 @@ public class RulesDatabase implements Subject {
 
 
     public final void notifyObservers() {
-        observers.forEach(x -> x.update(this.vehicles));
+        observers.forEach(x -> x.update(this.scenario));
     }
 }
