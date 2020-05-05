@@ -44,11 +44,13 @@ public class UIController implements Initializable, ViewSubject {
         simTabController.setViewParam(viewParam);
         ControllerMediator.getInstance().registerMenuBarController(menuController);
         ControllerMediator.getInstance().registerControlPanelController(controlController);
+        ControllerMediator.getInstance().registerUIController(this);
         observers = new LinkedList<>();
     }
 
 
     public final void createScenarioInstance() {
+        controlController.getControls().setDisable(false);
         //ci sarà l'istanza di controller
         //avviso controller tramite quell'istanza di creare basic scenario tramite questo metodo
     }
