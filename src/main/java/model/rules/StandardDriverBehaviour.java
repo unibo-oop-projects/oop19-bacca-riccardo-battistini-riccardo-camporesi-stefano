@@ -1,5 +1,6 @@
 package model.rules;
 
+import java.util.HashMap;
 import java.util.HashSet;
 import java.util.LinkedList;
 import java.util.Map;
@@ -7,42 +8,44 @@ import java.util.Optional;
 import java.util.Set;
 import java.util.Map.Entry;
 
-import model.RulesDatabase;
-import model.ModelConstraints;
+
+import static model.ModelConstraints.*;
+import model.ScenarioImpl;
 import model.entities.trafficlight.TrafficLight;
 import model.entities.vehicle.Vehicle;
 import model.environment.Point;
 import model.observer.Observer;
 import model.rules.sight.DriverSight;
-import model.rules.utils.RulesDatabase;
 import model.rules.utils.Update;
 
 public class StandardDriverBehaviour  extends AbstractDriverBehaviour implements Observer {
 
     private DriverSight sight;
-    private Set<Vehicle> vehicles;
     private Update setUpdater;
-    private Map<Set<Vehicle>, LinkedList<Point>> carPaths;
+    private ScenarioImpl scenario;
+    private Set<Vehicle> vehicles;
     private Set<TrafficLight> trafficLights;
+    private Map<Set<Vehicle>, LinkedList<Point>> carPaths;
 
-    public StandardDriverBehaviour(final DriverSight sight, final Map<Set<Vehicle>, LinkedList<Point>> carPaths, final Set<TrafficLight> trafficLights) {
+    public StandardDriverBehaviour(final DriverSight sight) {
         this.sight = sight;
-        this.vehicles = new HashSet<>();
         this.setUpdater = new Update();
-        this.carPaths = carPaths;
-        this.trafficLights = trafficLights;
+        this.vehicles = new HashSet<>();
+        this.trafficLights = new HashSet<>();
+        this.carPaths = new HashMap<>();
     }
 
 
-    @SuppressWarnings("unchecked")
     public final void update(final Object object) {
-        this.vehicles = (Set<Vehicle>) object;
+        this.scenario =  (ScenarioImpl) object;
+        this.vehicles = scenario.getVehicles();
+        this.carPaths = scenario.getCarPaths();
+        this.trafficLights = scenario.getTrafficLights();
+        setUpdater.setScenario(this.scenario);
     }
 
 
-    public final void roadSight(final RulesDatabase database) {
-        setUpdater.setDatabase(database);
-
+    public final void roadSight() {
         setVelocity();
         randomization();
         move();
@@ -53,10 +56,18 @@ public class StandardDriverBehaviour  extends AbstractDriverBehaviour implements
      */
     private void setVelocity() {
         for (Vehicle v: vehicles) {
-            Optional<Integer> distFromObstacle =  sight.getCarObstacle(v.getPosition(), v.getAreaOfControl(), v.getSense(), this.getVehicles());
-            if (distFromObstacle.isPresent()) {
+            Optional<Integer> distFromObstacle =  sight.getObstacle(v.getPosition(), v.getAreaOfControl(), v.getSense(), this.getVehicles());
+            Optional<Integer> distFromTrafficLight = sight.getTrafficLightObstacle(v.getPosition(), v.getAreaOfControl(), v.getSense(), this.trafficLights);
+            if (distFromObstacle.isPresent() && distFromTrafficLight.isEmpty() || distFromObstacle.isPresent() && distFromTrafficLight.isPresent()) {
                 v.setVelocity((distFromObstacle.get() < v.getVelocity()) 
-                        ?  distFromObstacle.get() : Math.min(v.getVelocity() + ModelConstraints.CONST_ACCELERATION, ModelConstraints.MAX_VELOCITY));
+                        ?  distFromObstacle.get() : Math.min(v.getVelocity() + CONST_ACCELERATION, MAX_VELOCITY));
+
+            } else if (distFromObstacle.isEmpty() && distFromTrafficLight.isPresent()) {
+                v.setVelocity((distFromTrafficLight.get() < v.getVelocity()) 
+                        ?  distFromTrafficLight.get() : Math.min(v.getVelocity() + CONST_ACCELERATION, MAX_VELOCITY));
+
+            } else {
+                v.setVelocity(Math.min(v.getVelocity() + CONST_ACCELERATION, MAX_VELOCITY));
             }
         }
         setUpdater.accept(getVehicles());
@@ -67,30 +78,29 @@ public class StandardDriverBehaviour  extends AbstractDriverBehaviour implements
         double probSlowdown = Math.random();
         for (Vehicle v: vehicles) {
             v.setVelocity(((v.getVelocity() > 0) && (Math.random() <= probSlowdown)) 
-                    ? v.getVelocity() - ModelConstraints.CONST_ACCELERATION : v.getVelocity());
+                    ? v.getVelocity() - CONST_ACCELERATION : v.getVelocity());
         }
         setUpdater.accept(getVehicles());
     }
 
     private void move() { 
+        System.out.println("\n\n\nMovimento:");
         for (Vehicle v: vehicles) {
+            System.out.println("prima dell'azione: \n" + v.toString());
             for (Entry<Set<Vehicle>, LinkedList<Point>> entry: carPaths.entrySet()) {
                 if (entry.getKey().contains(v)) {
                     for (int i = 0; i < entry.getValue().size() - 1; i++) {
                         if (entry.getValue().get(i).equals(v.getPosition())) {
                             v.setPosition(entry.getValue().get(i + v.getVelocity()));
+                            break;
                         }
                     }
                 }
             }
+            System.out.println("dopo azione:\n" + v.toString());
         }
 
         setUpdater.accept(getVehicles());
-    }
-
-
-    @Override
-    public void trafficLightSight() {
     }
 
 

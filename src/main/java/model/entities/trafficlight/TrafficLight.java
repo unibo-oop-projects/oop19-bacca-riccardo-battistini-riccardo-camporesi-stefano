@@ -1,27 +1,43 @@
 package model.entities.trafficlight;
 
-import org.apache.commons.lang3.tuple.Pair;
+
+import model.ModelConstraints.DirOfMovement;
+import model.environment.Point;
 
 public interface TrafficLight {
 
-     enum Status {
-         GREEN, RED, YELLOW
-     }
+    /**
+     * 
+     */
+    enum Status {
+        GREEN, RED, YELLOW
+    }
+
+   /**
+    * @return the status of the traffic light
+    */
+    Status getStatus();
+
+    /**
+     * switch the status of the traffic light following the sequence GREEN-YELLOW-RED.
+     */
+    void updateStatus();
 
     /**
      * 
-     * @return the status of the traffic light
+     * @return where vehicles should halt if phase is red.
      */
-     Status getStatus();
+    Point getPosition();
 
-     /**
-      * switch the status of the traffic light following the sequence GREEN-YELLOW-RED.
-      */
-     void setStatus();
+    /**
+     * 
+     * @param position where the stop line is located.
+     */
+    void setPosition(Point position);
 
-     Pair<Integer, Integer> getPosition();
 
-     void setPosition(Pair<Integer, Integer> position);
+     DirOfMovement getSense();
 
+     void setSense(DirOfMovement sense);
  
 }

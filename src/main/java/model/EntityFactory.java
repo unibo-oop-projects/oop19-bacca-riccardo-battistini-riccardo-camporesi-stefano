@@ -19,13 +19,17 @@ import org.jgrapht.graph.SimpleDirectedWeightedGraph;
 
 import controller.data.RoadData;
 import controller.data.VehicleData;
+import model.ModelConstraints.DirOfMovement;
 import model.entities.road.OneWayRoad;
 import model.entities.road.Road;
 import model.entities.road.TwoWayRoad;
+import model.entities.trafficlight.TrafficLight;
+import model.entities.trafficlight.TrafficLightImpl;
 import model.entities.vehicle.Vehicle;
 import model.entities.vehicle.VehicleBuilder;
 import model.environment.Point;
 import model.environment.cell.Cell;
+import model.environment.cell.Cell.Type;
 import model.environment.grid.Grid;
 import model.environment.grid.GridFactory;
 import model.environment.grid.GridFactoryImpl;
@@ -91,8 +95,7 @@ public class EntityFactory {
                  }
               }
               this.checkRoads = true;
-         }
-         else {
+         } else {
              throw new IllegalStateException("Grid has not yet been created!");
          }
               return roads;
@@ -113,8 +116,7 @@ public class EntityFactory {
                           .forEach(k -> Graphs.addGraph(lanes, k.getLane()));
 
             this.checkGraph = true;
-        }
-        else {
+        } else {
             Log.getConsoleLogger().error("Roads have not yet been created!", new IllegalStateException());
         }
 
@@ -139,8 +141,7 @@ public class EntityFactory {
               totalVehicles.addAll(this.createSetVehicles(v, start, endPoints.get(r.nextInt(endPoints.size()))));
             }
             this.checkVehicles = true;
-        }
-       else {
+        } else {
            throw new IllegalStateException("Lanes haven't yet been merged!");
        }
        return totalVehicles;
@@ -197,6 +198,7 @@ public class EntityFactory {
                }
         }
         else {
+
             throw new IllegalStateException("Vehicles haven't been created!");
         }
     }
@@ -251,4 +253,104 @@ public class EntityFactory {
  
       return startPoint.poll();
     }
+
+
+    private Point findCrossRoad(final Grid<Cell> grid) {
+        Map<Point, Cell> map = grid.getGenericMap();
+       return map.entrySet().stream().filter(x -> x.getValue().getType().equals(Type.CROSSROAD)).findFirst().get().getKey();
+     }
+
+
+    public final Set<TrafficLight> createTrafficLights(final Set<RoadData> roads, final Grid<Cell> grid) {
+        if (this.checkVehicles) {
+            Set<TrafficLight> trafficLights = new HashSet<>();
+            Point crossRoad = findCrossRoad(grid);
+
+            for (RoadData r : roads) {
+                switch (r.getLanesNumber()) {
+                case 1:
+                    trafficLights.addAll(oneLaneRoadsForTrafficLights(r, crossRoad));
+                    break;
+
+                case 2:
+                    trafficLights.addAll(twoLaneRoadsForTrafficLights(r, crossRoad));
+                    break;
+                default:
+                    break;
+                }
+            }
+            return trafficLights;
+        } else {
+            throw new IllegalStateException("Vehicles haven't been created!");
+        }
+    }
+
+    private Set<TrafficLight> oneLaneRoadsForTrafficLights(final RoadData r, final Point crossRoad) {
+        Set<TrafficLight> trafficLights = new HashSet<>();
+        switch (r.getSense()) {
+        case NORTH_SOUTH:
+            TrafficLight trafficLightNorth = new TrafficLightImpl(crossRoad.translateY(1), r.getSense());
+            trafficLights.add(trafficLightNorth);
+            break;
+        case SOUTH_NORTH:
+            TrafficLight trafficLightSouth = new TrafficLightImpl(crossRoad.translateY(-1), r.getSense());
+            trafficLights.add(trafficLightSouth);
+            break;
+        case WEST_EAST:
+            TrafficLight trafficLightWest = new TrafficLightImpl(crossRoad.translateX(-1), r.getSense());
+            trafficLights.add(trafficLightWest);
+            break;
+        case EAST_WEST:
+            TrafficLight trafficLightEast = new TrafficLightImpl(crossRoad.translateX(1), r.getSense());
+            trafficLights.add(trafficLightEast);
+            break;
+        default:
+            break;
+        }
+
+        return trafficLights;
+    }
+
+    private Set<TrafficLight> twoLaneRoadsForTrafficLights(final RoadData r, final Point crossRoad) {
+        Set<TrafficLight> trafficLights = new HashSet<>();
+        switch (r.getSense()) {
+        case NORTH_SOUTH:
+            TrafficLight trafficLightNorth = new TrafficLightImpl(crossRoad.translateY(1), r.getSense());
+            trafficLights.add(trafficLightNorth);
+
+            TrafficLight trafficLightSouth = new TrafficLightImpl(crossRoad.translateY(-1), DirOfMovement.SOUTH_NORTH);
+            trafficLights.add(trafficLightSouth);
+            break;
+
+        case SOUTH_NORTH:
+            TrafficLight trafficLightSouth2 = new TrafficLightImpl(crossRoad.translateY(-1), r.getSense());
+            trafficLights.add(trafficLightSouth2);
+
+            TrafficLight trafficLightNorth2 = new TrafficLightImpl(crossRoad.translateY(1), DirOfMovement.NORTH_SOUTH);
+            trafficLights.add(trafficLightNorth2);
+            break;
+
+        case WEST_EAST:
+            TrafficLight trafficLightWest = new TrafficLightImpl(crossRoad.translateX(-1), r.getSense());
+            trafficLights.add(trafficLightWest);
+
+            TrafficLight trafficLightEast = new TrafficLightImpl(crossRoad.translateX(1), DirOfMovement.EAST_WEST);
+            trafficLights.add(trafficLightEast);
+            break;
+
+        case EAST_WEST:
+            TrafficLight trafficLightEast2 = new TrafficLightImpl(crossRoad.translateX(1), r.getSense());
+            trafficLights.add(trafficLightEast2);
+
+            TrafficLight trafficLightWest2 = new TrafficLightImpl(crossRoad.translateX(-1), DirOfMovement.WEST_EAST);
+            trafficLights.add(trafficLightWest2);
+            break;
+
+        default:
+            break;
+        }
+
+        return trafficLights;
+    }
+
 }

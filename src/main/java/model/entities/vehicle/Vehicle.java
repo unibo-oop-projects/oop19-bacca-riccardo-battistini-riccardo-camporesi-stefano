@@ -54,4 +54,6 @@ void setVelocity(int velocity);
  */
 DirOfMovement getSense();
 
+String toString();
+
 }

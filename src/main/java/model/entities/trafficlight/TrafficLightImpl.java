@@ -1,14 +1,42 @@
 package model.entities.trafficlight;
 
+import org.apache.commons.lang3.tuple.Pair;
+
+import model.ModelConstraints.DirOfMovement;
 import model.environment.Point;
+
+import static model.ModelConstraints.GREEN_DEFAULT_DURATION;
+import static model.ModelConstraints.YELLOW_DEFAULT_DURATION;
+import static model.ModelConstraints.RED_DEFAULT_DURATION;
+
+import java.util.List;
 
 public class TrafficLightImpl implements TrafficLight {
 
+    private final PhasedCounter<Status> timer;
     private Status status;
     private Point position;
+    private DirOfMovement sense;
 
-    public TrafficLightImpl() {
+    private TrafficLightImpl(final PhasedCounter<Status> timer, final Point position, final DirOfMovement sense) {
         this.status = Status.GREEN;
+        this.position = position;
+        this.sense = sense;
+        this.timer = timer;
+    }
+
+    /**
+     * Static factory to initialize the phases of the trafficLight in the
+     * order in which they should succeed according to the constraints of the model.
+     * @return a new {@link TrafficLight} which starting phase is Red.
+     */
+    public static TrafficLightImpl createTrafficLight(final Point position, final DirOfMovement sense) {
+        List<Pair<Status, Integer>> phases =  List.of(
+            Pair.of(Status.GREEN, GREEN_DEFAULT_DURATION),
+            Pair.of(Status.YELLOW, YELLOW_DEFAULT_DURATION), 
+            Pair.of(Status.RED, RED_DEFAULT_DURATION));
+
+        return new TrafficLightImpl(new PhasedCounter<Status>(phases, new BoundedCounterImpl(GREEN_DEFAULT_DURATION, new CounterImpl(0))), position, sense);
     }
 
     /**
@@ -23,9 +51,16 @@ public class TrafficLightImpl implements TrafficLight {
      *  {@inheritDoc}
      */
     @Override
-    public void setStatus() {
+    public void updateStatus() {
+        timer.increment();
+        if (timer.getCurrentPhase() != status) {
+            setStatus();
+        }
+    }
 
-        switch (status) {
+    private void setStatus() {
+
+        switch (timer.getCurrentPhase()) {
 
             case GREEN:
                 this.status = Status.YELLOW;
@@ -39,7 +74,6 @@ public class TrafficLightImpl implements TrafficLight {
             default:
                 break;
         }
-
     }
 
     public final Point getPosition() {
@@ -49,6 +83,20 @@ public class TrafficLightImpl implements TrafficLight {
 
     public final void setPosition(final Point position) {
         this.position = position;
+    }
+
+    /**
+     * @return the sense
+     */
+    public DirOfMovement getSense() {
+        return sense;
+    }
+
+    /**
+     * @param sense the sense to set
+     */
+    public void setSense(final DirOfMovement sense) {
+        this.sense = sense;
     }
 
 }
