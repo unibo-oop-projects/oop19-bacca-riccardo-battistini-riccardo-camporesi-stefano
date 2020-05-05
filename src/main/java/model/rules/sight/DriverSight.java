@@ -1,14 +1,17 @@
 package model.rules.sight;
 
 
+import java.util.HashMap;
+import java.util.Map;
 import java.util.Optional;
 import java.util.Set;
 import java.util.stream.Collectors;
 
-import model.ModelConstraints.DirOfMovement;
+import constraints.DirOfMovement;
 import model.entities.trafficlight.TrafficLight;
 import model.entities.vehicle.Vehicle;
 import model.environment.Point;
+import model.entities.trafficlight.TrafficLight.Status;
 
 public class DriverSight {
  
@@ -38,32 +41,66 @@ public class DriverSight {
             }
         }
         return Optional.empty();
-        
     }
 
     private Optional<Integer> getDistFromObstacle(final int pos1, final int pos2) {
         return Optional.of(pos1 - pos2 - 1);
     }
 
-    public final Optional<Integer> getTrafficLightObstacle(final Point actualPos, final int areaOfControl, final DirOfMovement sense, final Set<TrafficLight> trafficLights) {
+    public final Map<Status, Optional<Integer>> getTrafficLightObstacle(final Point actualPos, final int areaOfControl, final DirOfMovement sense, final Set<TrafficLight> trafficLights) {
         TrafficLight light = trafficLights.stream().filter(x -> x.getSense().equals(sense)).findFirst().get();
         switch (sense) {
         case EAST_WEST:
             return ((light.getPosition().getX() <= actualPos.getX()) && (light.getPosition().getX() >= actualPos.getX() - areaOfControl))
-                    ? getDistFromObstacle(actualPos.getX(), light.getPosition().getX()) : Optional.empty();
+                    ?   new HashMap<>() {
+                        private static final long serialVersionUID = 1L;
+                        {
+                            put(light.getStatus(), getDistFromObstacle(actualPos.getX(), light.getPosition().getX()));
+                        }}
+                        : new HashMap<>() {
+                        private static final long serialVersionUID = 1L;
+                        {
+                            put(light.getStatus(), Optional.empty());
+                        }};
         case WEST_EAST:
             return ((light.getPosition().getX() >= actualPos.getX()) && (light.getPosition().getX() <= actualPos.getX() + areaOfControl))
-                    ? getDistFromObstacle(light.getPosition().getX(), actualPos.getX()) : Optional.empty();
+                    ? new HashMap<Status, Optional<Integer>>() {
+                        private static final long serialVersionUID = 1L;
+                        {
+                            put(light.getStatus(), getDistFromObstacle(light.getPosition().getX(), actualPos.getX()));
+                        }} 
+                    : new HashMap<>() {
+                    private static final long serialVersionUID = 1L;
+                    {
+                        put(light.getStatus(), Optional.empty());
+                    }};
         case NORTH_SOUTH:
             return ((light.getPosition().getY() <= actualPos.getY()) && (light.getPosition().getY() >= actualPos.getY() - areaOfControl)) 
-                    ? getDistFromObstacle(actualPos.getY(), light.getPosition().getY()) : Optional.empty();
+                    ? new HashMap<>() {
+                    private static final long serialVersionUID = 1L;
+                    {
+                        put(light.getStatus(), getDistFromObstacle(actualPos.getY(), light.getPosition().getY())); 
+                    }}
+                    : new HashMap<>() {
+                    private static final long serialVersionUID = 1L;
+                    {
+                        put(light.getStatus(), Optional.empty());
+                    }};
         case SOUTH_NORTH:
             return ((light.getPosition().getY() >= actualPos.getY()) && (light.getPosition().getY() <= actualPos.getY() + areaOfControl)) 
-            ? getDistFromObstacle(light.getPosition().getY(), actualPos.getY()) : Optional.empty();
+            ? new HashMap<>() {
+            private static final long serialVersionUID = 1L;
+            {
+                put(light.getStatus(), getDistFromObstacle(light.getPosition().getY(), actualPos.getY()));
+            }}
+            : new HashMap<>() {
+            private static final long serialVersionUID = 1L;
+            {
+                put(light.getStatus(), Optional.empty());
+            }};
         default:
-            return Optional.empty();
+            return null;
         }
-
     }
 
 }
