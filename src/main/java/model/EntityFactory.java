@@ -161,6 +161,7 @@ public class EntityFactory {
            vehiclesSet.add(new VehicleBuilder()
                       .setVelocity(MIN_VELOCITY + 1)
                       .setAreaOfControl(AREA_OF_CONTROL)
+                      .setSense(vehicles.getSense())
                       .setDeparture(departure.getX(), departure.getY())
                       .setDestination(destination.getX(), destination.getY())
                       .build());
@@ -170,37 +171,53 @@ public class EntityFactory {
 
     /**
      * 
-     * @param vehicle that have been created the Path
+     * @param vehicle that have been set the Path
      * @param carPath Map where there's a list of the Vehicle that have the same Path
      * @param mergedLane the final Graph Lane
      * @param grid
      */
     public void setVehiclesPath(final Vehicle vehicle, final Map<List<Vehicle>, LinkedList<Point>> carPath, final SimpleDirectedWeightedGraph<Cell, DefaultWeightedEdge> mergedLane, final Grid<Cell> grid) {
         List<Vehicle> list = new LinkedList<>();
-        LinkedList<Point> vehiclePath = new LinkedList<>();
-        List<DefaultWeightedEdge> edges;
 
         if (this.checkVehicles) {
-
-            for (Entry<List<Vehicle>, LinkedList<Point>> entry: carPath.entrySet()) {
-                if (entry.getValue().getFirst().equals(vehicle.getDeparture()) && entry.getValue().getLast().equals(vehicle.getDestination())) {
-
-                    entry.getKey().add(vehicle);
-                }
-                else {
-                     edges = DijkstraShortestPath.findPathBetween(mergedLane, grid.getElement(vehicle.getDeparture()), grid.getElement(vehicle.getDestination()));
-                     edges.stream().forEach(edge -> vehiclePath.add(mergedLane.getEdgeSource(edge).getPosition()));
-                     vehiclePath.add(vehicle.getDestination());
-                     list.add(vehicle);
-                     carPath.put(list, vehiclePath);
-                }
-            }
-       }
+               if (carPath.isEmpty()) {
+                   list.add(vehicle);
+                   carPath.put(list,  this.findNewPath(vehicle, mergedLane, grid));
+               }
+               else {
+                   for (Entry<List<Vehicle>, LinkedList<Point>> entry: carPath.entrySet()) {
+                       if (entry.getValue().getFirst().equals(vehicle.getDeparture()) && entry.getValue().getLast().equals(vehicle.getDestination())) {
+                           entry.getKey().add(vehicle);
+                       }
+                       else {
+                            list.add(vehicle);
+                            carPath.put(list,  this.findNewPath(vehicle, mergedLane, grid));
+                       }
+                   }
+               }
+        }
         else {
             throw new IllegalStateException("Vehicles haven't been created!");
         }
     }
 
+    /**
+     * 
+     * @param vehicle that have been set the Path
+     * @param carPath Map where there's a list of the Vehicle that have the same Path
+     * @param mergedLane the final Graph Lane
+     * @return the Path of the vehicle
+     */
+    private  LinkedList<Point> findNewPath(final Vehicle vehicle, final SimpleDirectedWeightedGraph<Cell, DefaultWeightedEdge> mergedLane, final Grid<Cell> grid) {
+        List<DefaultWeightedEdge> edges;
+        LinkedList<Point> vehiclePath = new LinkedList<>();
+
+        edges = DijkstraShortestPath.findPathBetween(mergedLane, grid.getElement(vehicle.getDeparture()), grid.getElement(vehicle.getDestination()));
+        edges.stream().forEach(edge -> vehiclePath.add(mergedLane.getEdgeSource(edge).getPosition()));
+        vehiclePath.add(vehicle.getDestination());
+
+        return vehiclePath;
+    }
 
 
     /**
