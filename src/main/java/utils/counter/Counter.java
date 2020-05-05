@@ -1,4 +1,4 @@
-package model.entities.trafficlight;
+package utils.counter;
 
 /**
  * Interface representing a simple counter.

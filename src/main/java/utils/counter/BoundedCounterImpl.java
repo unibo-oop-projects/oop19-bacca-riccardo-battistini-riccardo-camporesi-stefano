@@ -1,4 +1,4 @@
-package model.entities.trafficlight;
+package utils.counter;
 
 import utils.Log;
 
