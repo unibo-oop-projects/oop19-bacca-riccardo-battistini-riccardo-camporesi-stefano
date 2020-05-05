@@ -1,6 +1,7 @@
 package model.entities.road;
 
-import model.ModelConstraints.DirOfMovement;
+import model.entities.lane.Lane;
+import model.entities.lane.LaneImpl;
 import model.environment.Point;
 import model.environment.cell.Cell;
 import model.environment.grid.Grid;
@@ -12,6 +13,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Set;
 
+import constraints.DirOfMovement;
 import controller.data.RoadData;
 
 /**

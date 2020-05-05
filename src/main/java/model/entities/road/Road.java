@@ -3,6 +3,8 @@ package model.entities.road;
 import java.util.Map;
 import java.util.Set;
 
+import model.entities.lane.Lane;
+
 public interface Road {
 
 /**
