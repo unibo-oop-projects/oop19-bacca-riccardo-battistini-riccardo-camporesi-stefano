@@ -17,21 +17,13 @@ import static javafx.scene.paint.Color.PURPLE;
 import model.environment.Point;
 import model.environment.cell.Cell.Type;
 
+import static view.utils.ViewConstraints.CELLHEIGHT;
+import static view.utils.ViewConstraints.CELLWIDTH;
+
 /**
  * Utility class for handling colours and images.
  */
 public final class ColorsUtils {
-
-
-    /**
-     * The height of the visual representation of a cell.
-     */
-    public static final int CELLHEIGHT = 8;
-
-    /**
-     * The width of the visual representation of a cell.
-     */
-    public static final int CELLWIDTH = 8;
 
     /**
      * A list of colours that will be used to represent entities. 
@@ -64,7 +56,7 @@ public final class ColorsUtils {
      * @return a random drawn colour
      */
     public static Color randomColorGenerator(final List<Color> colours) {
-        Random random = new Random();
+        final Random random = new Random();
         return colours.get(random.nextInt(colours.size()));
     }
 

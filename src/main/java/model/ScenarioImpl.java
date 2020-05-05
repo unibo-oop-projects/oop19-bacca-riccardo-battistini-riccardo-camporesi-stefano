@@ -13,6 +13,7 @@ import controller.data.ScenarioData;
 import model.rules.StandardDriverBehaviour;
 import model.rules.sight.DriverSight;
 import model.rules.utils.RulesDatabase;
+import utils.Log;
 import model.entities.road.Road;
 import model.entities.trafficlight.TrafficLight;
 import model.entities.vehicle.Vehicle;
@@ -23,17 +24,18 @@ import model.environment.grid.Grid;
 
 public class ScenarioImpl implements Scenario {
 
-
     private RulesDatabase database;
     private ScenarioData infoScenario;
     private Grid<Cell> grid;
     private Set<Road> roads;
     private Set<TrafficLight> trafficLights;
     private Set<Vehicle> vehicles;
-    private EntityFactory factory;
+    private final EntityFactory factory;
     private SimpleDirectedWeightedGraph<Cell, DefaultWeightedEdge> mergedLane;
-    private Map<Set<Vehicle>, LinkedList<Point>> carPaths;
-
+    private final Map<Set<Vehicle>, LinkedList<Point>> carPaths;
+    private DriverSight sight;
+    private StandardDriverBehaviour behaviour;
+    private final UpdateStrategy updateStrategy;
  
     public ScenarioImpl() {
         this.carPaths = new HashMap<>();
@@ -43,9 +45,10 @@ public class ScenarioImpl implements Scenario {
         this.carPaths = new HashMap<>();
         this.factory = new EntityFactory();
         this.setTrafficLights(new HashSet<>());
+        this.updateStrategy = new UpdateStrategyImpl();
     }
 
-
+    @Override
     public final void createEntities() {
         this.factory.check();
         this.grid = this.factory.createGrid(ModelConstraints.GRID_WIDTH, ModelConstraints.GRID_HEIGTH);
@@ -57,7 +60,7 @@ public class ScenarioImpl implements Scenario {
         this.database.modifyScenarioInstance(this);
     }
 
-
+    @Override
     public final void createRulesDatabase() {
         this.database = new RulesDatabase();
         this.sight = new DriverSight();
@@ -67,7 +70,7 @@ public class ScenarioImpl implements Scenario {
 
     }
 
-
+    @Override
     public final void update(final Object object) {
        this.infoScenario = (ScenarioData) object;
     }
@@ -75,12 +78,10 @@ public class ScenarioImpl implements Scenario {
     /**
      * @return the database
      */
+    @Override
     public RulesDatabase getDatabase() {
         return database;
     }
-
-    private DriverSight sight;
-    private StandardDriverBehaviour behaviour;
 
     /**
      * @return the behaviour
@@ -88,7 +89,6 @@ public class ScenarioImpl implements Scenario {
     public StandardDriverBehaviour getBehaviour() {
         return behaviour;
     }
-
 
     /**
      * @return vehicles
@@ -128,6 +128,15 @@ public class ScenarioImpl implements Scenario {
      */
     public void setTrafficLights(final Set<TrafficLight> trafficLights) {
         this.trafficLights = trafficLights;
+    }
+
+    /**
+     * 
+     */
+    @Override
+    public void update(final double deltaTime) {
+        Log.getConsoleLogger().debug("{} time passed since the last update", deltaTime);
+        updateStrategy.update();
     }
 
 }
