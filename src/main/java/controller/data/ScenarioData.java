@@ -1,12 +1,13 @@
 package controller.data;
 
-import static model.ModelConstraints.Weather;
+
 
 import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
 
+import constraints.Weather;
 import model.observer.Observer;
 import model.observer.Subject;
 

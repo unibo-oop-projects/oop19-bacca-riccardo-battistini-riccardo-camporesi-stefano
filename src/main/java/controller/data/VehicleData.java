@@ -1,7 +1,7 @@
 package controller.data;
 
-import model.ModelConstraints.DirOfMovement;
-import model.ModelConstraints.GeneratorType;
+import constraints.DirOfMovement;
+import constraints.GeneratorType;
 
 /**
  * This class holds all the parameters needed to create a vehicle.

@@ -30,7 +30,7 @@ public class PhasedCounter<T> extends BoundedCounterDecorator {
      * @param phases s
      * @param boundedCounter s
      */
-    protected PhasedCounter(final List<Pair<T, Integer>> phases, final BoundedCounter boundedCounter) {
+    public PhasedCounter(final List<Pair<T, Integer>> phases, final BoundedCounter boundedCounter) {
         super(boundedCounter);
         this.boundedCounter = boundedCounter;
         this.phases = phases;

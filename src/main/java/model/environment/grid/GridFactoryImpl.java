@@ -16,7 +16,9 @@ import model.environment.cell.CellImpl;
 public final class GridFactoryImpl implements GridFactory {
 
     /**
-     * 
+     * @return new grid composed by cells
+     * @param rows
+     * @param cols
      */
     public Grid<Cell> createCellGrid(final int rows, final int cols) {
         Grid<Cell> grid = new GridImpl<Cell>(rows, cols);
@@ -33,6 +35,9 @@ public final class GridFactoryImpl implements GridFactory {
     }
 
     /**
+     * @return new Grid composed by cellView
+     * @param rows
+     * @param cols
      * 
      */
     public Grid<CellView> createCellViewGrid(final int rows, final int cols) {

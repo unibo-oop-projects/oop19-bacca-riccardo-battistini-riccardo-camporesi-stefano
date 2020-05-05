@@ -1,6 +1,6 @@
 package model.entities.vehicle;
 
-import model.ModelConstraints.DirOfMovement;
+import constraints.DirOfMovement;
 import model.environment.Point;
 
 /**
@@ -17,9 +17,9 @@ private DirOfMovement sense;
 /**
  * 
  * @param sense
- * @return
+ * @return new Vehicle
  */
-public final VehicleBuilder setSense(DirOfMovement sense) {
+public final VehicleBuilder setSense(final DirOfMovement sense) {
     this.sense = sense;
     return this;
 }

@@ -1,6 +1,6 @@
 package model.entities.vehicle;
 
-import model.ModelConstraints.DirOfMovement;
+import constraints.DirOfMovement;
 import model.environment.Point;
 
 /**
@@ -45,12 +45,13 @@ Point getDestination();
 
 /**
  * increase the vehicle velocity.
+ * @param velocity
  */
 void setVelocity(int velocity);
 
 /**
  * 
- * @return
+ * @return sense
  */
 DirOfMovement getSense();
 

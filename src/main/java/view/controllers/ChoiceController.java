@@ -2,7 +2,7 @@ package view.controllers;
 
 import java.net.URL;
 import java.util.ResourceBundle;
-
+import constraints.Weather;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.fxml.FXML;
@@ -11,8 +11,6 @@ import javafx.scene.control.Button;
 import javafx.scene.control.ComboBox;
 import javafx.stage.Stage;
 import view.mediator.ControllerMediator;
-
-import static model.ModelConstraints.Weather;
 
 public final class ChoiceController implements Initializable {
 

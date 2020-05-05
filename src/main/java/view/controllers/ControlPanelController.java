@@ -4,14 +4,12 @@ import java.io.IOException;
 import java.util.HashMap;
 import java.util.Map;
 
+import constraints.Weather;
 import javafx.fxml.FXML;
 import javafx.scene.control.CheckBox;
 import javafx.scene.control.Slider;
 import javafx.scene.layout.VBox;
 import view.utils.ViewParameters;
-
-import static model.ModelConstraints.Weather;
-
 import view.loader.scenefactory.SceneManager;
 import view.mediator.ControllerMediator;
 import view.utils.ControllerVariablesNames;

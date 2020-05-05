@@ -9,6 +9,7 @@ import java.util.Set;
 import org.jgrapht.graph.DefaultWeightedEdge;
 import org.jgrapht.graph.SimpleDirectedWeightedGraph;
 
+import static constraints.GridConstraints.*;
 import controller.data.ScenarioData;
 import model.rules.StandardDriverBehaviour;
 import model.rules.sight.DriverSight;
@@ -33,6 +34,9 @@ public class ScenarioImpl implements Scenario {
     private EntityFactory factory;
     private SimpleDirectedWeightedGraph<Cell, DefaultWeightedEdge> mergedLane;
     private Map<Set<Vehicle>, LinkedList<Point>> carPaths;
+    private DriverSight sight;
+    private StandardDriverBehaviour behaviour;
+    private ScenarioStatus status;
 
  
     public ScenarioImpl() {
@@ -46,18 +50,6 @@ public class ScenarioImpl implements Scenario {
     }
 
 
-    public final void createEntities() {
-        this.factory.check();
-        this.grid = this.factory.createGrid(ModelConstraints.GRID_WIDTH, ModelConstraints.GRID_HEIGTH);
-        this.roads = this.factory.createRoads(infoScenario.getRoads(), grid);
-        this.mergedLane = this.factory.createGraph(roads);
-        this.vehicles = this.factory.createVehicles(infoScenario.getVehicles(), roads);
-        this.vehicles.forEach(vehicle ->  this.factory.setVehiclesPath(vehicle, carPaths, mergedLane, grid));
-        this.setTrafficLights(this.factory.createTrafficLights(this.infoScenario.getRoads(), grid));
-        this.database.modifyScenarioInstance(this);
-    }
-
-
     public final void createRulesDatabase() {
         this.database = new RulesDatabase();
         this.sight = new DriverSight();
@@ -66,6 +58,19 @@ public class ScenarioImpl implements Scenario {
         this.database.modifyScenarioInstance(this);
 
     }
+
+
+    public final void createEntities() {
+        this.factory.check();
+        this.grid = this.factory.createGrid(GRID_WIDTH, GRID_HEIGTH);
+        this.roads = this.factory.createRoads(infoScenario.getRoads(), grid);
+        this.mergedLane = this.factory.createGraph(roads);
+        this.vehicles = this.factory.createVehicles(infoScenario.getVehicles(), roads);
+        this.vehicles.forEach(vehicle ->  this.factory.setVehiclesPath(vehicle, carPaths, mergedLane, grid));
+        this.setTrafficLights(this.factory.createTrafficLights(this.infoScenario.getRoads(), grid));
+        this.database.modifyScenarioInstance(this);
+    }
+
 
 
     public final void update(final Object object) {
@@ -79,8 +84,6 @@ public class ScenarioImpl implements Scenario {
         return database;
     }
 
-    private DriverSight sight;
-    private StandardDriverBehaviour behaviour;
 
     /**
      * @return the behaviour
@@ -128,6 +131,22 @@ public class ScenarioImpl implements Scenario {
      */
     public void setTrafficLights(final Set<TrafficLight> trafficLights) {
         this.trafficLights = trafficLights;
+    }
+
+
+    /**
+     * @return the status
+     */
+    public ScenarioStatus getStatus() {
+        return status;
+    }
+
+
+    /**
+     * @param status the status to set
+     */
+    public void setStatus(final ScenarioStatus status) {
+        this.status = status;
     }
 
 }
