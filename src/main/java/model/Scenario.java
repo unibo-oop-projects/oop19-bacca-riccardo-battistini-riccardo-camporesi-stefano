@@ -13,4 +13,6 @@ public interface Scenario extends Observer {
     StandardDriverBehaviour getBehaviour();
 
     RulesDatabase getDatabase();
+
+    void update(double deltaTime);
 }

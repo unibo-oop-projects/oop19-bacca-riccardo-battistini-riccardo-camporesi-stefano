@@ -7,8 +7,10 @@ import java.util.Map;
 import java.util.Optional;
 import java.util.ResourceBundle;
 
+import controller.Controller;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
+import view.View;
 import view.mediator.ControllerMediator;
 import view.utils.ControllerVariablesNames;
 import view.utils.ViewParameters;
@@ -31,6 +33,9 @@ public class UIController implements Initializable, ViewSubject {
     @FXML
     private SimTabController simTabController;
 
+    private Controller controller;
+    private View view;
+
     private List<Observer> observers;
 
     /**
@@ -38,7 +43,8 @@ public class UIController implements Initializable, ViewSubject {
      * @param resources
      * this method initialize this controller
     */
-    public final void initialize(final URL location, final ResourceBundle resources) {
+    @Override
+    public void initialize(final URL location, final ResourceBundle resources) {
         menuController.setViewParam(viewParam);
         controlController.setViewParam(viewParam);
         simTabController.setViewParam(viewParam);
@@ -47,12 +53,17 @@ public class UIController implements Initializable, ViewSubject {
         observers = new LinkedList<>();
     }
 
-
-    public final void createScenarioInstance() {
-        //ci sarà l'istanza di controller
-        //avviso controller tramite quell'istanza di creare basic scenario tramite questo metodo
+    public final void initUIController(final Controller controller, final View view) {
+        this.controller = controller;
+        this.view = view;
     }
 
+    /**
+     * 
+     */
+    public final void createScenarioInstance() {
+        controller.loadSimulation();
+    }
 
     /**
      * @param obj
@@ -84,6 +95,7 @@ public class UIController implements Initializable, ViewSubject {
     public final Map<ControllerVariablesNames, Double> getUpdate(final Observer obj) {
         return viewParam.getValues();
     }
+
 }
 
 
