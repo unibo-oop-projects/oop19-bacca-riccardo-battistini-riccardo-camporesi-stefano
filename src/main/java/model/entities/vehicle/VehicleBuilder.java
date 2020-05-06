@@ -1,6 +1,7 @@
 package model.entities.vehicle;
 
 import model.ModelConstraints.DirOfMovement;
+import model.entities.vehicle.Vehicle.Status;
 import model.environment.Point;
 
 /**
@@ -13,6 +14,7 @@ private Point departure;
 private Point destination;
 private int areaOfControl;
 private DirOfMovement sense;
+private Status status;
 
 /**
  * 
@@ -24,6 +26,15 @@ public final VehicleBuilder setSense(DirOfMovement sense) {
     return this;
 }
 
+/**
+ * 
+ * @param status
+ * @return
+ */
+public VehicleBuilder setStatus(final Status status) {
+    this.status = status;
+    return this;
+}
 /**
  * 
  * @param x coordinate x of the vehicle
@@ -71,7 +82,7 @@ public VehicleBuilder setAreaOfControl(final int areaOfC) {
  * @return a Vehicle
  */
 public Vehicle build() {
-    return new VehicleImpl(velocity, areaOfControl, departure, destination, sense);
+    return new VehicleImpl(velocity, areaOfControl, departure, destination, sense, status);
 }
 
 }
