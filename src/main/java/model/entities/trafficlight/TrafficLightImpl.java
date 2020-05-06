@@ -7,6 +7,7 @@ import model.environment.Point;
 import utils.counter.BoundedCounterImpl;
 import utils.counter.CounterImpl;
 import utils.counter.PhasedCounter;
+import utils.counter.PhasedCounterImpl;
 
 import static model.ModelConstraints.GREEN_DEFAULT_DURATION;
 import static model.ModelConstraints.YELLOW_DEFAULT_DURATION;
@@ -44,7 +45,7 @@ public final class TrafficLightImpl implements TrafficLight {
             Pair.of(Status.YELLOW, YELLOW_DEFAULT_DURATION), 
             Pair.of(Status.RED, RED_DEFAULT_DURATION));
 
-        return new TrafficLightImpl(new PhasedCounter<Status>(phases, new BoundedCounterImpl(GREEN_DEFAULT_DURATION, new CounterImpl(0))), position, sense);
+        return new TrafficLightImpl(new PhasedCounterImpl<Status>(phases, new BoundedCounterImpl(GREEN_DEFAULT_DURATION, new CounterImpl(0))), position, sense);
     }
 
     /**
