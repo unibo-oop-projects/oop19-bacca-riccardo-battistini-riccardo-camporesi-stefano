@@ -13,13 +13,13 @@ import java.util.List;
 
 public class TrafficLightImpl implements TrafficLight {
 
-    private final PhasedCounter<Status> timer;
-    private Status status;
+    private final PhasedCounter<Phase> timer;
+    private Phase phase;
     private Point position;
     private DirOfMovement sense;
 
-    private TrafficLightImpl(final PhasedCounter<Status> timer, final Point position, final DirOfMovement sense) {
-        this.status = Status.GREEN;
+    private TrafficLightImpl(final PhasedCounter<Phase> timer, final Point position, final DirOfMovement sense) {
+        this.phase = Phase.GREEN;
         this.position = position;
         this.sense = sense;
         this.timer = timer;
@@ -31,20 +31,20 @@ public class TrafficLightImpl implements TrafficLight {
      * @return a new {@link TrafficLight} which starting phase is Red.
      */
     public static TrafficLightImpl createTrafficLight(final Point position, final DirOfMovement sense) {
-        List<Pair<Status, Integer>> phases =  List.of(
-            Pair.of(Status.GREEN, GREEN_DEFAULT_DURATION),
-            Pair.of(Status.YELLOW, YELLOW_DEFAULT_DURATION), 
-            Pair.of(Status.RED, RED_DEFAULT_DURATION));
+        List<Pair<Phase, Integer>> phases =  List.of(
+            Pair.of(Phase.GREEN, GREEN_DEFAULT_DURATION),
+            Pair.of(Phase.YELLOW, YELLOW_DEFAULT_DURATION), 
+            Pair.of(Phase.RED, RED_DEFAULT_DURATION));
 
-        return new TrafficLightImpl(new PhasedCounter<Status>(phases, new BoundedCounterImpl(GREEN_DEFAULT_DURATION, new CounterImpl(0))), position, sense);
+        return new TrafficLightImpl(new PhasedCounter<Phase>(phases, new BoundedCounterImpl(GREEN_DEFAULT_DURATION, new CounterImpl(0))), position, sense);
     }
 
     /**
      *  {@inheritDoc}
      */
     @Override
-    public Status getStatus() {
-        return this.status;
+    public Phase getStatus() {
+        return this.phase;
     }
 
     /**
@@ -53,7 +53,7 @@ public class TrafficLightImpl implements TrafficLight {
     @Override
     public void updateStatus() {
         timer.increment();
-        if (timer.getCurrentPhase() != status) {
+        if (timer.getCurrentPhase() != phase) {
             setStatus();
         }
     }
@@ -63,13 +63,13 @@ public class TrafficLightImpl implements TrafficLight {
         switch (timer.getCurrentPhase()) {
 
             case GREEN:
-                this.status = Status.YELLOW;
+                this.phase = Phase.YELLOW;
                 break;
             case YELLOW:
-                this.status = Status.RED;
+                this.phase = Phase.RED;
                 break;
             case RED:
-                this.status = Status.GREEN;
+                this.phase = Phase.GREEN;
                 break;
             default:
                 break;
