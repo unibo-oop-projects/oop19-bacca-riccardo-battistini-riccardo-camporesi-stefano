@@ -1,4 +1,4 @@
-package model.entities.trafficlight;
+package utils.counter;
 
 /**
  * A simple counter.
@@ -18,6 +18,7 @@ public class CounterImpl implements Counter {
     /**
      * {@inheritDoc}
      */
+    @Override
     public void increment() {
         this.current++;
     }
@@ -25,6 +26,7 @@ public class CounterImpl implements Counter {
     /**
      * {@inheritDoc}
      */
+    @Override
     public void reset() {
         this.current = start;
     }
@@ -32,6 +34,7 @@ public class CounterImpl implements Counter {
     /**
      * {@inheritDoc}
      */
+    @Override
     public int getValue() {
         return this.current;
     }
