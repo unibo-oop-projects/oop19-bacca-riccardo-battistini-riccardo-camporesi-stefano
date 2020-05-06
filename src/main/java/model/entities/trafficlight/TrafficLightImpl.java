@@ -2,16 +2,14 @@ package model.entities.trafficlight;
 
 import org.apache.commons.lang3.tuple.Pair;
 
-import model.ModelConstraints.DirOfMovement;
+import constraints.DirOfMovement;
 import model.environment.Point;
 import utils.counter.BoundedCounterImpl;
 import utils.counter.CounterImpl;
-import utils.counter.PhasedCounter;
 import utils.counter.PhasedCounterImpl;
 
-import static model.ModelConstraints.GREEN_DEFAULT_DURATION;
-import static model.ModelConstraints.YELLOW_DEFAULT_DURATION;
-import static model.ModelConstraints.RED_DEFAULT_DURATION;
+import static constraints.TrafficLightConstraints.*;
+
 
 import java.util.List;
 
@@ -20,12 +18,12 @@ import java.util.List;
  */
 public final class TrafficLightImpl implements TrafficLight {
 
-    private final PhasedCounter<Status> timer;
+    private final PhasedCounterImpl<Status> timer;
     private Status status;
     private Point position;
     private DirOfMovement sense;
 
-    private TrafficLightImpl(final PhasedCounter<Status> timer, final Point position, final DirOfMovement sense) {
+    private TrafficLightImpl(final PhasedCounterImpl<Status> timer, final Point position, final DirOfMovement sense) {
         this.status = Status.GREEN;
         this.position = position;
         this.sense = sense;

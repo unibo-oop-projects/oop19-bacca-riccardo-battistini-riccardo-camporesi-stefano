@@ -50,6 +50,7 @@ public class UIController implements Initializable, ViewSubject {
         simTabController.setViewParam(viewParam);
         ControllerMediator.getInstance().registerMenuBarController(menuController);
         ControllerMediator.getInstance().registerControlPanelController(controlController);
+        ControllerMediator.getInstance().registerUIController(this);
         observers = new LinkedList<>();
     }
 
@@ -63,6 +64,7 @@ public class UIController implements Initializable, ViewSubject {
      */
     public final void createScenarioInstance() {
         controller.loadSimulation();
+        controlController.getControls().setDisable(false);
     }
 
     /**

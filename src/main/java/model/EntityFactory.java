@@ -1,7 +1,7 @@
 package model;
 
-import static model.ModelConstraints.AREA_OF_CONTROL;
-import static model.ModelConstraints.MIN_VELOCITY;
+import static constraints.VehicleConstraints.AREA_OF_CONTROL;
+import static constraints.VehicleConstraints.MIN_VELOCITY;
 
 import java.util.HashSet;
 import java.util.LinkedList;
@@ -17,9 +17,9 @@ import org.jgrapht.alg.DijkstraShortestPath;
 import org.jgrapht.graph.DefaultWeightedEdge;
 import org.jgrapht.graph.SimpleDirectedWeightedGraph;
 
+import constraints.DirOfMovement;
 import controller.data.RoadData;
 import controller.data.VehicleData;
-import model.ModelConstraints.DirOfMovement;
 import model.entities.road.OneWayRoad;
 import model.entities.road.Road;
 import model.entities.road.TwoWayRoad;
@@ -162,7 +162,6 @@ public class EntityFactory {
            vehiclesSet.add(new VehicleBuilder()
                       .setVelocity(MIN_VELOCITY + 1)
                       .setAreaOfControl(AREA_OF_CONTROL)
-                      .setSense(vehicles.getSense())
                       .setDeparture(departure.getX(), departure.getY())
                       .setDestination(destination.getX(), destination.getY())
                       .build());
@@ -172,54 +171,35 @@ public class EntityFactory {
 
     /**
      * 
-     * @param vehicle that have been set the Path
+     * @param vehicle that have been created the Path
      * @param carPath Map where there's a list of the Vehicle that have the same Path
      * @param mergedLane the final Graph Lane
      * @param grid
      */
-    public void setVehiclesPath(final Vehicle vehicle, final Map<List<Vehicle>, LinkedList<Point>> carPath, final SimpleDirectedWeightedGraph<Cell, DefaultWeightedEdge> mergedLane, final Grid<Cell> grid) {
-        List<Vehicle> list = new LinkedList<>();
+    public void setVehiclesPath(final Vehicle vehicle, final Map<Set<Vehicle>, LinkedList<Point>> carPath, final SimpleDirectedWeightedGraph<Cell, DefaultWeightedEdge> mergedLane, final Grid<Cell> grid) {
+        Set<Vehicle> list = new HashSet<>();
+        LinkedList<Point> vehiclePath = new LinkedList<>();
+        List<DefaultWeightedEdge> edges;
 
         if (this.checkVehicles) {
-               if (carPath.isEmpty()) {
-                   list.add(vehicle);
-                   carPath.put(list,  this.findNewPath(vehicle, mergedLane, grid));
-               }
-               else {
-                   for (Entry<List<Vehicle>, LinkedList<Point>> entry: carPath.entrySet()) {
-                       if (entry.getValue().getFirst().equals(vehicle.getDeparture()) && entry.getValue().getLast().equals(vehicle.getDestination())) {
-                           entry.getKey().add(vehicle);
-                       }
-                       else {
-                            list.add(vehicle);
-                            carPath.put(list,  this.findNewPath(vehicle, mergedLane, grid));
-                       }
-                   }
-               }
-        }
-        else {
 
+            for (Entry<Set<Vehicle>, LinkedList<Point>> entry: carPath.entrySet()) {
+                if (entry.getValue().getFirst().equals(vehicle.getDeparture()) && entry.getValue().getLast().equals(vehicle.getDestination())) {
+
+                    entry.getKey().add(vehicle);
+                } else {
+                     edges = DijkstraShortestPath.findPathBetween(mergedLane, grid.getElement(vehicle.getDeparture()), grid.getElement(vehicle.getDestination()));
+                     edges.stream().forEach(edge -> vehiclePath.add(mergedLane.getEdgeSource(edge).getPosition()));
+                     vehiclePath.add(vehicle.getDestination());
+                     list.add(vehicle);
+                     carPath.put(list, vehiclePath);
+                }
+            }
+       } else {
             throw new IllegalStateException("Vehicles haven't been created!");
         }
     }
 
-    /**
-     * 
-     * @param vehicle that have been set the Path
-     * @param carPath Map where there's a list of the Vehicle that have the same Path
-     * @param mergedLane the final Graph Lane
-     * @return the Path of the vehicle
-     */
-    private  LinkedList<Point> findNewPath(final Vehicle vehicle, final SimpleDirectedWeightedGraph<Cell, DefaultWeightedEdge> mergedLane, final Grid<Cell> grid) {
-        List<DefaultWeightedEdge> edges;
-        LinkedList<Point> vehiclePath = new LinkedList<>();
-
-        edges = DijkstraShortestPath.findPathBetween(mergedLane, grid.getElement(vehicle.getDeparture()), grid.getElement(vehicle.getDestination()));
-        edges.stream().forEach(edge -> vehiclePath.add(mergedLane.getEdgeSource(edge).getPosition()));
-        vehiclePath.add(vehicle.getDestination());
-
-        return vehiclePath;
-    }
 
 
     /**
@@ -289,19 +269,19 @@ public class EntityFactory {
         Set<TrafficLight> trafficLights = new HashSet<>();
         switch (r.getSense()) {
         case NORTH_SOUTH:
-            TrafficLight trafficLightNorth = new TrafficLightImpl(crossRoad.translateY(1), r.getSense());
+            TrafficLight trafficLightNorth = TrafficLightImpl.createTrafficLight(crossRoad.translateY(-1),  r.getSense());
             trafficLights.add(trafficLightNorth);
             break;
         case SOUTH_NORTH:
-            TrafficLight trafficLightSouth = new TrafficLightImpl(crossRoad.translateY(-1), r.getSense());
+            TrafficLight trafficLightSouth = TrafficLightImpl.createTrafficLight(crossRoad.translateY(-1), r.getSense());
             trafficLights.add(trafficLightSouth);
             break;
         case WEST_EAST:
-            TrafficLight trafficLightWest = new TrafficLightImpl(crossRoad.translateX(-1), r.getSense());
+            TrafficLight trafficLightWest = TrafficLightImpl.createTrafficLight(crossRoad.translateX(-1), r.getSense());
             trafficLights.add(trafficLightWest);
             break;
         case EAST_WEST:
-            TrafficLight trafficLightEast = new TrafficLightImpl(crossRoad.translateX(1), r.getSense());
+            TrafficLight trafficLightEast = TrafficLightImpl.createTrafficLight(crossRoad.translateX(1), r.getSense());
             trafficLights.add(trafficLightEast);
             break;
         default:
@@ -315,34 +295,34 @@ public class EntityFactory {
         Set<TrafficLight> trafficLights = new HashSet<>();
         switch (r.getSense()) {
         case NORTH_SOUTH:
-            TrafficLight trafficLightNorth = new TrafficLightImpl(crossRoad.translateY(1), r.getSense());
+            TrafficLight trafficLightNorth = TrafficLightImpl.createTrafficLight(crossRoad.translateY(1), r.getSense());
             trafficLights.add(trafficLightNorth);
 
-            TrafficLight trafficLightSouth = new TrafficLightImpl(crossRoad.translateY(-1), DirOfMovement.SOUTH_NORTH);
+            TrafficLight trafficLightSouth = TrafficLightImpl.createTrafficLight(crossRoad.translateY(-1), DirOfMovement.SOUTH_NORTH);
             trafficLights.add(trafficLightSouth);
             break;
 
         case SOUTH_NORTH:
-            TrafficLight trafficLightSouth2 = new TrafficLightImpl(crossRoad.translateY(-1), r.getSense());
+            TrafficLight trafficLightSouth2 = TrafficLightImpl.createTrafficLight(crossRoad.translateY(-1), r.getSense());
             trafficLights.add(trafficLightSouth2);
 
-            TrafficLight trafficLightNorth2 = new TrafficLightImpl(crossRoad.translateY(1), DirOfMovement.NORTH_SOUTH);
+            TrafficLight trafficLightNorth2 = TrafficLightImpl.createTrafficLight(crossRoad.translateY(1), DirOfMovement.NORTH_SOUTH);
             trafficLights.add(trafficLightNorth2);
             break;
 
         case WEST_EAST:
-            TrafficLight trafficLightWest = new TrafficLightImpl(crossRoad.translateX(-1), r.getSense());
+            TrafficLight trafficLightWest = TrafficLightImpl.createTrafficLight(crossRoad.translateX(-1), r.getSense());
             trafficLights.add(trafficLightWest);
 
-            TrafficLight trafficLightEast = new TrafficLightImpl(crossRoad.translateX(1), DirOfMovement.EAST_WEST);
+            TrafficLight trafficLightEast = TrafficLightImpl.createTrafficLight(crossRoad.translateX(1), DirOfMovement.EAST_WEST);
             trafficLights.add(trafficLightEast);
             break;
 
         case EAST_WEST:
-            TrafficLight trafficLightEast2 = new TrafficLightImpl(crossRoad.translateX(1), r.getSense());
+            TrafficLight trafficLightEast2 = TrafficLightImpl.createTrafficLight(crossRoad.translateX(1), r.getSense());
             trafficLights.add(trafficLightEast2);
 
-            TrafficLight trafficLightWest2 = new TrafficLightImpl(crossRoad.translateX(-1), DirOfMovement.WEST_EAST);
+            TrafficLight trafficLightWest2 = TrafficLightImpl.createTrafficLight(crossRoad.translateX(-1), DirOfMovement.WEST_EAST);
             trafficLights.add(trafficLightWest2);
             break;
 

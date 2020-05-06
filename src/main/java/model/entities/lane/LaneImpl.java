@@ -1,12 +1,12 @@
-package model.entities.road;
+package model.entities.lane;
 
 import java.util.stream.Stream;
 
 import org.jgrapht.graph.DefaultWeightedEdge;
 import org.jgrapht.graph.SimpleDirectedWeightedGraph;
 
-import model.ModelConstraints.DirOfMovement;
-import model.ModelConstraints.Weather;
+import constraints.DirOfMovement;
+import constraints.Weather;
 import model.environment.Point;
 import model.environment.cell.Cell;
 import model.environment.cell.Cell.Type;
