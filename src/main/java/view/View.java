@@ -1,6 +1,6 @@
 package view;
 
-import view.loader.scenefactory.SceneFactory;
+import view.loader.stagefactory.StageFactory;
 import view.utils.dialog.DialogFactory;
 
 /**
@@ -22,7 +22,7 @@ public interface View {
      * Loads new stages on request.
      * @return the sceneFactory
      */
-    SceneFactory getStageFactory();
+    StageFactory getStageFactory();
 
     /**
      * Loads new dialogs on request.

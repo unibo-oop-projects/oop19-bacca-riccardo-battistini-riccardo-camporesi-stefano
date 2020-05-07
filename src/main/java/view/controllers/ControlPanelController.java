@@ -10,7 +10,7 @@ import javafx.scene.control.CheckBox;
 import javafx.scene.control.Slider;
 import javafx.scene.layout.VBox;
 import view.utils.ViewParameters;
-import view.loader.scenefactory.SceneManager;
+import view.loader.stagefactory.StageManager;
 import view.mediator.ControllerMediator;
 import view.utils.ControllerVariablesNames;
 
@@ -162,7 +162,7 @@ public class ControlPanelController {
      * called by menuBarController, create a new scene for the wizard
      */
     public final void operateOn() throws IOException {
-        SceneManager manager = new SceneManager();
+        StageManager manager = new StageManager();
         manager.getScenefactory().wizardLoader().load();
     }
 

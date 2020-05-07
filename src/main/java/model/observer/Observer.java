@@ -2,6 +2,9 @@ package model.observer;
 
 public interface Observer {
 
-  //method to update the observer, used by subject
+    /**
+     * To take updates from the Subject.
+     * @param object
+     */
     void update(Object object);
 }

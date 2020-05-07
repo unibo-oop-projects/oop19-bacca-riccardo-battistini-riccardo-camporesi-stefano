@@ -28,6 +28,7 @@ public class StandardDriverBehaviour  extends AbstractDriverBehaviour implements
     private Set<TrafficLight> trafficLights;
     private Map<Set<Vehicle>, LinkedList<Point>> carPaths;
 
+
     public StandardDriverBehaviour(final DriverSight sight) {
         this.sight = sight;
         this.setUpdater = new Update();
