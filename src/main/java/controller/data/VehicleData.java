@@ -33,4 +33,18 @@ public final class VehicleData {
         return "VehicleData [sense=" + sense + ", number=" + number + "]";
     }
 
+    /**
+     * @return a new VehicleData instance
+     */
+    public static VehicleData getInstance() {
+        return VehicleDataHolder.INSTANCE;
+    }
+
+    /**
+     * @create a new RoadData instance
+     */
+    private static class VehicleDataHolder {
+        private static final VehicleData INSTANCE = new VehicleData();
+    }
+
 }
