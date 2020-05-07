@@ -1,20 +1,14 @@
 package model.environment.grid;
 
-import model.environment.cell.Cell;
-
 public interface GridFactory {
 
-         /**
-          * @param rows
-          * @param cols
-          * @return an empty grid with the specified size
-          */
-         Grid<Cell> createCellGrid(int rows, int cols);
+    /**
+     * 
+     * @param <T>
+     * @param rows
+     * @param columns
+     * @return new empty grid.
+     */
+    <T> Grid<T> create(int rows, int columns);
 
-         /**
-          * @param rows
-          * @param cols
-          * @return an empty grid with the specified size
-          */
-         Grid<CellView> createCellViewGrid(int rows, int cols);
 }
