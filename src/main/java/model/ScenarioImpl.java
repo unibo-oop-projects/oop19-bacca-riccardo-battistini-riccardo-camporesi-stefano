@@ -3,6 +3,7 @@ package model;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.LinkedList;
+import java.util.List;
 import java.util.Map;
 import java.util.Set;
 
@@ -56,7 +57,7 @@ public class ScenarioImpl implements Scenario {
         this.roads = this.factory.createRoads(infoScenario.getRoads(), grid);
         this.mergedLane = this.factory.createGraph(roads);
         this.vehicles = this.factory.createVehicles(infoScenario.getVehicles(), roads);
-        this.carPaths = this.factory.setVehiclesPath(vehicles, mergedLane, grid);
+        this.vehicles.forEach(vehicle -> this.factory.setVehiclesPath(vehicle, carPaths, mergedLane, grid));
         this.setTrafficLights(this.factory.createTrafficLights(this.infoScenario.getRoads(), grid));
         this.database.modifyScenarioInstance(this);
     }

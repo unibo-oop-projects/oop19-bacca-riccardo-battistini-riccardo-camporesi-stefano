@@ -27,6 +27,7 @@ import model.entities.road.TwoWayRoad;
 import model.entities.trafficlight.TrafficLight;
 import model.entities.trafficlight.TrafficLightImpl;
 import model.entities.vehicle.Vehicle;
+import model.entities.vehicle.Vehicle.Status;
 import model.entities.vehicle.VehicleBuilder;
 import model.environment.Point;
 import model.environment.cell.Cell;
@@ -164,6 +165,7 @@ public class EntityFactory {
                       .setVelocity(MIN_VELOCITY + 1)
                       .setAreaOfControl(AREA_OF_CONTROL)
                       .setSense(vehicles.getSense())
+                      .setStatus(Status.IDLE)
                       .setDeparture(departure.getX(), departure.getY())
                       .setDestination(destination.getX(), destination.getY())
                       .build());
@@ -178,41 +180,29 @@ public class EntityFactory {
      * @param vehicles
      * @return carPth
      */
-    public Map<Set<Vehicle>, LinkedList<Point>> setVehiclesPath(final Set<Vehicle> vehicles, final SimpleDirectedWeightedGraph<Cell, DefaultWeightedEdge> mergedLane, final Grid<Cell> grid) {
+    public void setVehiclesPath(final Vehicle vehicle, final Map<Set<Vehicle>, LinkedList<Point>> carPath, final SimpleDirectedWeightedGraph<Cell, DefaultWeightedEdge> mergedLane, final Grid<Cell> grid) {
         Set<Vehicle> list = new HashSet<>();
-        LinkedList<Point> vehiclePath = new LinkedList<>();
-        List<DefaultWeightedEdge> edges;
-        Map<Set<Vehicle>, LinkedList<Point>> carPath = new HashMap<>();
+        boolean added = false;
 
-        if  (this.checkVehicles) {
-            for (Vehicle vehicle: vehicles) {
-                vehiclePath.clear();
-                list.clear();
-                if (!carPath.isEmpty()) {
-                    for (Entry<Set<Vehicle>, LinkedList<Point>> entry: carPath.entrySet()) {
-                        if (entry.getValue().getFirst().equals(vehicle.getDeparture()) && entry.getValue().getLast().equals(vehicle.getDestination())) {
-                            entry.getKey().add(vehicle);
-                        } else {
-                             edges = DijkstraShortestPath.findPathBetween(mergedLane, grid.getElement(vehicle.getDeparture()), grid.getElement(vehicle.getDestination()));
-                             edges.stream().forEach(edge -> vehiclePath.add(mergedLane.getEdgeSource(edge).getPosition()));
-                             vehiclePath.add(vehicle.getDestination());
-                             list.add(vehicle);
-                             carPath.put(list, new LinkedList<Point>(vehiclePath));
-                        }
-                    }
-                } else {
-                    edges = DijkstraShortestPath.findPathBetween(mergedLane, grid.getElement(vehicle.getDeparture()), grid.getElement(vehicle.getDestination()));
-                    edges.stream().forEach(edge -> vehiclePath.add(mergedLane.getEdgeSource(edge).getPosition()));
-                    vehiclePath.add(vehicle.getDestination());
-                    list.add(vehicle);
-                    carPath.put(new HashSet<Vehicle>() {
-                       private static final long serialVersionUID = 1L;
-                       {
-                        add(vehicle);
-                       }}, new LinkedList<Point>(vehiclePath));
-                }
-            }
-       } else {
+        if (this.checkVehicles) {
+               if (carPath.isEmpty()) {
+                   list.add(vehicle);
+                   carPath.put(list,  this.findNewPath(vehicle, mergedLane, grid));
+               }
+               else {
+                   for (Entry<Set<Vehicle>, LinkedList<Point>> entry: carPath.entrySet()) {
+                       if (entry.getValue().getFirst().equals(vehicle.getDeparture()) && entry.getValue().getLast().equals(vehicle.getDestination())) {
+                           entry.getKey().add(vehicle);
+                           added = true;
+                       }
+                   }
+                   if (!added) {
+                       list.add(vehicle);
+                       carPath.put(list, new LinkedList<>(this.findNewPath(vehicle, mergedLane, grid)));
+                   }
+               }
+        }
+        else {
             throw new IllegalStateException("Vehicles haven't been created!");
        }
         return carPath;
