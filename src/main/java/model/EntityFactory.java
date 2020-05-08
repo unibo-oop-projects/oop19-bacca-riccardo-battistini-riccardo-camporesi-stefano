@@ -3,7 +3,6 @@ package model;
 import static constraints.VehicleConstraints.AREA_OF_CONTROL;
 import static constraints.VehicleConstraints.MIN_VELOCITY;
 
-import java.util.HashMap;
 import java.util.HashSet;
 import java.util.LinkedList;
 import java.util.List;
@@ -65,7 +64,7 @@ public class EntityFactory {
     public Grid<Cell> createGrid(final int gridWidth, final int gridHeight) {
         GridFactory factory = new GridFactoryImpl();
         this.checkGrid = true;
-        return factory.createCellGrid(gridWidth, gridHeight);
+        return factory.create(gridWidth, gridHeight);
     }
 
     /**
@@ -178,7 +177,7 @@ public class EntityFactory {
      * @param mergedLane the final Graph Lane
      * @param grid
      * @param vehicles
-     * @return carPth
+     * @return carPath
      */
     public void setVehiclesPath(final Vehicle vehicle, final Map<Set<Vehicle>, LinkedList<Point>> carPath, final SimpleDirectedWeightedGraph<Cell, DefaultWeightedEdge> mergedLane, final Grid<Cell> grid) {
         Set<Vehicle> list = new HashSet<>();
@@ -205,7 +204,6 @@ public class EntityFactory {
         else {
             throw new IllegalStateException("Vehicles haven't been created!");
        }
-        return carPath;
     }
 
     /**
@@ -233,7 +231,6 @@ public class EntityFactory {
      * @return
      */
     private List<Point> findEnd(final Set<Road> roads) {
-
         List<Point> endPoints = new LinkedList<>();
 
         roads.stream().flatMap(i -> i.getRoads().entrySet().stream())
