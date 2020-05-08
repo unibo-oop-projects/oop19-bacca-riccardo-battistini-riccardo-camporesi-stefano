@@ -2,9 +2,10 @@ package model.entities.trafficlight;
 
 
 import constraints.DirOfMovement;
+import model.Entity;
 import model.environment.Point;
 
-public interface TrafficLight {
+public interface TrafficLight extends Entity {
 
     /**
      * 
@@ -22,12 +23,6 @@ public interface TrafficLight {
      * switch the status of the traffic light following the sequence GREEN-YELLOW-RED.
      */
     void updateStatus();
-
-    /**
-     * 
-     * @return where vehicles should halt if phase is red.
-     */
-    Point getPosition();
 
     /**
      * 
