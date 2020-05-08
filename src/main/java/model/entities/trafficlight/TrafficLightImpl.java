@@ -4,14 +4,17 @@ import org.apache.commons.lang3.tuple.Pair;
 
 import constraints.DirOfMovement;
 import model.environment.Point;
+import utils.Log;
 import utils.counter.BoundedCounterImpl;
 import utils.counter.CounterImpl;
 import utils.counter.PhasedCounterImpl;
 
-import static constraints.TrafficLightConstraints.*;
-
+import static constraints.TrafficLightConstraints.GREEN_DEFAULT_DURATION;
+import static constraints.TrafficLightConstraints.RED_DEFAULT_DURATION;
+import static constraints.TrafficLightConstraints.YELLOW_DEFAULT_DURATION;
 
 import java.util.List;
+import java.util.function.Supplier;
 
 /**
  *
@@ -35,15 +38,34 @@ public final class TrafficLightImpl implements TrafficLight {
      * order in which they should succeed according to the constraints of the model.
      * @param position
      * @param sense
-     * @return a new {@link TrafficLight} which starting phase is Red.
+     * @param startingPhase
+     * @return a new {@link TrafficLight} which starting phase is Green.
      */
-    public static TrafficLightImpl createTrafficLight(final Point position, final DirOfMovement sense) {
-        List<Pair<Status, Integer>> phases =  List.of(
+    public static TrafficLightImpl createTrafficLight(final Point position, final DirOfMovement sense, final Status startingPhase) {
+        final List<Pair<Status, Integer>> phases =  List.of(
             Pair.of(Status.GREEN, GREEN_DEFAULT_DURATION),
             Pair.of(Status.YELLOW, YELLOW_DEFAULT_DURATION), 
             Pair.of(Status.RED, RED_DEFAULT_DURATION));
+        TrafficLight trLight = new TrafficLightImpl(new PhasedCounterImpl<Status>(phases,
+                new BoundedCounterImpl(GREEN_DEFAULT_DURATION, new CounterImpl(0))), position, sense);
+        trLight.updateStatus();
+        int phaseDuration;
+        switch (startingPhase) {
+            case GREEN:
+                phaseDuration = GREEN_DEFAULT_DURATION;
+                break;
+            case YELLOW:
+                phaseDuration = YELLOW_DEFAULT_DURATION;
+                break;
+            case RED:
+                phaseDuration = RED_DEFAULT_DURATION;
+                break;
+            default:
+                Log.getConsoleLogger().info("No valid phase found, switching to GREEN starting phase");
+                phaseDuration = GREEN_DEFAULT_DURATION;
+        }
 
-        return new TrafficLightImpl(new PhasedCounterImpl<Status>(phases, new BoundedCounterImpl(GREEN_DEFAULT_DURATION, new CounterImpl(0))), position, sense);
+        return new TrafficLightImpl(new PhasedCounterImpl<Status>(phases, new BoundedCounterImpl(phaseDuration, new CounterImpl(0))), position, sense);
     }
 
     /**
@@ -83,11 +105,12 @@ public final class TrafficLightImpl implements TrafficLight {
         }
     }
 
+    @Override
     public Point getPosition() {
         return this.position;
     }
 
-
+    @Override
     public void setPosition(final Point position) {
         this.position = position;
     }
@@ -95,6 +118,7 @@ public final class TrafficLightImpl implements TrafficLight {
     /**
      * @return the sense
      */
+    @Override
     public DirOfMovement getSense() {
         return sense;
     }
@@ -102,8 +126,15 @@ public final class TrafficLightImpl implements TrafficLight {
     /**
      * @param sense the sense to set
      */
+    @Override
     public void setSense(final DirOfMovement sense) {
         this.sense = sense;
+    }
+
+    @Override
+    public String toString() {
+        return "TrafficLightImpl [timer=" + timer + ", status=" + status + ", position=" + position + ", sense=" + sense
+                + "]";
     }
 
 }
