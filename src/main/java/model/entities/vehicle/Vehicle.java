@@ -10,6 +10,14 @@ import model.environment.Point;
 public interface Vehicle extends Entity {
 
 /**
+ * 
+ */
+enum Status {
+
+  RUNNING, IDLE
+}
+
+/**
  * @return the vehicle velocity. 
  */
 int getVelocity();
@@ -49,6 +57,19 @@ void setVelocity(int velocity);
  * @return sense
  */
 DirOfMovement getSense();
+
+/**
+ * 
+ * @return
+ */
+Status getStatus();
+
+/**
+ * 
+ * @param status
+ */
+void setStatus(final Status status);
+
 
 String toString();
 

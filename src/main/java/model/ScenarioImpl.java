@@ -3,27 +3,28 @@ package model;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.LinkedList;
+import java.util.List;
 import java.util.Map;
 import java.util.Set;
 
 import org.jgrapht.graph.DefaultWeightedEdge;
 import org.jgrapht.graph.SimpleDirectedWeightedGraph;
 
-import static constraints.GridConstraints.*;
 import controller.data.ScenarioData;
 import model.rules.StandardDriverBehaviour;
 import model.rules.sight.DriverSight;
 import model.rules.utils.RulesDatabase;
+import utils.Log;
 import model.entities.road.Road;
 import model.entities.trafficlight.TrafficLight;
 import model.entities.vehicle.Vehicle;
 import model.environment.Point;
 import model.environment.cell.Cell;
 import model.environment.grid.Grid;
+import static constraints.GridConstraints.*;
 
 
 public class ScenarioImpl implements Scenario {
-
 
     private RulesDatabase database;
     private ScenarioData infoScenario;
@@ -31,13 +32,12 @@ public class ScenarioImpl implements Scenario {
     private Set<Road> roads;
     private Set<TrafficLight> trafficLights;
     private Set<Vehicle> vehicles;
-    private EntityFactory factory;
+    private final EntityFactory factory;
     private SimpleDirectedWeightedGraph<Cell, DefaultWeightedEdge> mergedLane;
-    private Map<Set<Vehicle>, LinkedList<Point>> carPaths;
+    private final Map<Set<Vehicle>, LinkedList<Point>> carPaths;
     private DriverSight sight;
     private StandardDriverBehaviour behaviour;
-    private ScenarioStatus status;
-
+    private final UpdateStrategy updateStrategy;
  
     public ScenarioImpl() {
         this.carPaths = new HashMap<>();
@@ -47,9 +47,22 @@ public class ScenarioImpl implements Scenario {
         this.carPaths = new HashMap<>();
         this.factory = new EntityFactory();
         this.setTrafficLights(new HashSet<>());
+        this.updateStrategy = new UpdateStrategyImpl();
     }
 
+    @Override
+    public final void createEntities() {
+        this.factory.check();
+        this.grid = this.factory.createGrid(GRID_WIDTH, GRID_HEIGTH);
+        this.roads = this.factory.createRoads(infoScenario.getRoads(), grid);
+        this.mergedLane = this.factory.createGraph(roads);
+        this.vehicles = this.factory.createVehicles(infoScenario.getVehicles(), roads);
+        this.vehicles.forEach(vehicle -> this.factory.setVehiclesPath(vehicle, carPaths, mergedLane, grid));
+        this.setTrafficLights(this.factory.createTrafficLights(this.infoScenario.getRoads(), grid));
+        this.database.modifyScenarioInstance(this);
+    }
 
+    @Override
     public final void createRulesDatabase() {
         this.database = new RulesDatabase();
         this.sight = new DriverSight();
@@ -59,20 +72,7 @@ public class ScenarioImpl implements Scenario {
 
     }
 
-
-    public final void createEntities() {
-        this.factory.check();
-        this.grid = this.factory.createGrid(GRID_WIDTH, GRID_HEIGTH);
-        this.roads = this.factory.createRoads(infoScenario.getRoads(), grid);
-        this.mergedLane = this.factory.createGraph(roads);
-        this.vehicles = this.factory.createVehicles(infoScenario.getVehicles(), roads);
-        this.vehicles.forEach(vehicle ->  this.factory.setVehiclesPath(vehicle, carPaths, mergedLane, grid));
-        this.setTrafficLights(this.factory.createTrafficLights(this.infoScenario.getRoads(), grid));
-        this.database.modifyScenarioInstance(this);
-    }
-
-
-
+    @Override
     public final void update(final Object object) {
        this.infoScenario = (ScenarioData) object;
     }
@@ -80,10 +80,10 @@ public class ScenarioImpl implements Scenario {
     /**
      * @return the database
      */
+    @Override
     public RulesDatabase getDatabase() {
         return database;
     }
-
 
     /**
      * @return the behaviour
@@ -91,7 +91,6 @@ public class ScenarioImpl implements Scenario {
     public StandardDriverBehaviour getBehaviour() {
         return behaviour;
     }
-
 
     /**
      * @return vehicles
@@ -133,20 +132,13 @@ public class ScenarioImpl implements Scenario {
         this.trafficLights = trafficLights;
     }
 
-
     /**
-     * @return the status
+     * 
      */
-    public ScenarioStatus getStatus() {
-        return status;
-    }
-
-
-    /**
-     * @param status the status to set
-     */
-    public void setStatus(final ScenarioStatus status) {
-        this.status = status;
+    @Override
+    public void update(final double deltaTime) {
+        Log.getConsoleLogger().debug("{} time passed since the last update", deltaTime);
+        updateStrategy.update();
     }
 
 }

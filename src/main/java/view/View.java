@@ -1,7 +1,7 @@
 package view;
 
 import controller.Controller;
-import view.loader.scenefactory.SceneFactory;
+import view.loader.stagefactory.StageFactory;
 import view.utils.dialog.DialogFactory;
 import view.utils.observer.Observer;
 
@@ -39,7 +39,7 @@ public interface View extends Observer {
      * Loads new stages on request.
      * @return The sceneFactory
      */
-    SceneFactory getStageFactory();
+    StageFactory getStageFactory();
 
     /**
      * Loads new dialogs on request.

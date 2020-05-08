@@ -42,4 +42,18 @@ public final class RoadData {
         return "RoadData [name=" + name + ", lanesNumber=" + lanesNumber + ", sense=" + sense + "]";
     }
 
+    /**
+     * @return a new RoadData instance
+     */
+    public static RoadData getInstance() {
+        return RoadDataHolder.INSTANCE;
+    }
+
+    /**
+     * @create a new RoadData instance
+     */
+    private static class RoadDataHolder {
+        private static final RoadData INSTANCE = new RoadData();
+    }
+
 }

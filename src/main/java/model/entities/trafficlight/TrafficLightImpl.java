@@ -21,13 +21,14 @@ import java.util.function.Supplier;
  */
 public final class TrafficLightImpl implements TrafficLight {
 
-    private final PhasedCounterImpl<Status> timer;
-    private Status status;
+
+    private final PhasedCounter<Phase> timer;
+    private Phase phase;
     private Point position;
     private DirOfMovement sense;
 
-    private TrafficLightImpl(final PhasedCounterImpl<Status> timer, final Point position, final DirOfMovement sense) {
-        this.status = Status.GREEN;
+    private TrafficLightImpl(final PhasedCounter<Phase> timer, final Point position, final DirOfMovement sense) {
+        this.phase = Phase.GREEN;
         this.position = position;
         this.sense = sense;
         this.timer = timer;
@@ -72,8 +73,8 @@ public final class TrafficLightImpl implements TrafficLight {
      *  {@inheritDoc}
      */
     @Override
-    public Status getStatus() {
-        return this.status;
+    public Phase getStatus() {
+        return this.phase;
     }
 
     /**
@@ -82,7 +83,7 @@ public final class TrafficLightImpl implements TrafficLight {
     @Override
     public void updateStatus() {
         timer.increment();
-        if (timer.getCurrentPhase() != status) {
+        if (timer.getCurrentPhase() != phase) {
             setStatus();
         }
     }
@@ -92,13 +93,13 @@ public final class TrafficLightImpl implements TrafficLight {
         switch (timer.getCurrentPhase()) {
 
             case GREEN:
-                this.status = Status.YELLOW;
+                this.phase = Phase.YELLOW;
                 break;
             case YELLOW:
-                this.status = Status.RED;
+                this.phase = Phase.RED;
                 break;
             case RED:
-                this.status = Status.GREEN;
+                this.phase = Phase.GREEN;
                 break;
             default:
                 break;

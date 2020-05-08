@@ -6,7 +6,7 @@ import javafx.scene.Scene;
 import javafx.stage.Stage;
 import utils.Log;
 import view.controllers.UIController;
-import view.loader.scenefactory.SceneFactory;
+import view.loader.stagefactory.StageFactory;
 import view.utils.dialog.DialogFactory;
 import view.utils.images.ImageManager;
 
@@ -24,7 +24,7 @@ public class ViewImpl implements View {
 
     private Controller controller;
     private final Stage stage;
-    private final SceneFactory sceneFactory;
+    private final StageFactory sceneFactory;
     private final DialogFactory dialogFactory;
     private final ImageManager imageManager;
     private UIController mainController;
@@ -33,7 +33,7 @@ public class ViewImpl implements View {
     public ViewImpl(final Stage stageToLoad) {
         loader = new FXMLLoader(getClass().getResource(MAIN_SCENE_PATH));
         stage = stageToLoad;
-        sceneFactory = new SceneFactory();
+        sceneFactory = new StageFactory();
         dialogFactory = new DialogFactory();
         imageManager = ImageManager.getImageLoaderInstance();
 
@@ -92,7 +92,7 @@ public class ViewImpl implements View {
      * {@inheritDoc}
      */
     @Override
-    public SceneFactory getStageFactory() {
+    public StageFactory getStageFactory() {
         return sceneFactory;
     }
 
