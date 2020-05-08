@@ -1,10 +1,11 @@
 package application;
 
+import controller.Controller;
+import controller.ControllerImpl;
 import javafx.application.Application;
-import javafx.fxml.FXMLLoader;
-import javafx.scene.Parent;
-import javafx.scene.Scene;
 import javafx.stage.Stage;
+import view.View;
+import view.ViewImpl;
 
 /** 
  * This class represent the Main class of the JavaFX-based application.
@@ -14,12 +15,9 @@ public final class Main extends Application {
 
     @Override
     public void start(final Stage stage) throws Exception {
-        final Parent root = FXMLLoader.load(ClassLoader.getSystemResource("layouts/base.fxml"));
-        final Scene scene = new Scene(root);
-        // Stage configuration
-        stage.setTitle("JavaFX - Complete Example");
-        stage.setScene(scene);
-        stage.show();
+        final View view = new ViewImpl(stage);
+        final Controller controller = new ControllerImpl(view);
+        view.launch(controller);
     }
 
     /**
