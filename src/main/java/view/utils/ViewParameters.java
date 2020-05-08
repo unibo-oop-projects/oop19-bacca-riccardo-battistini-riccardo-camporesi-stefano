@@ -5,6 +5,9 @@ import java.util.Map;
 
 import view.controllers.UIController;
 
+/**
+ *
+ */
 public final class ViewParameters {
 
     private UIController controller;
@@ -32,6 +35,4 @@ public final class ViewParameters {
         this.values = values;
         controller.notifyObservers();
     }
-
-
 }

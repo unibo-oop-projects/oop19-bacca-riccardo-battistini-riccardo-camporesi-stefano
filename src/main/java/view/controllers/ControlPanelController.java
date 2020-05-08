@@ -6,7 +6,6 @@ import java.util.Map;
 
 import constraints.Weather;
 import javafx.fxml.FXML;
-import javafx.scene.control.CheckBox;
 import javafx.scene.control.Slider;
 import javafx.scene.layout.VBox;
 import view.utils.ViewParameters;
@@ -20,8 +19,6 @@ public class ControlPanelController {
     private ViewParameters viewParam;
 
     private int simulationStat = 0;
-    private int setDynamicLight = 0;
-
 
     @FXML 
     private VBox controls;
@@ -39,17 +36,26 @@ public class ControlPanelController {
     private Slider greenLight;
     @FXML
     private Slider redLight;
-    @FXML
-    private CheckBox dynamicTrafficLight;
 
     private Map<ControllerVariablesNames, Double> values = new HashMap<>();
+
 
     public final void start() {
         simulationStat = ((simulationStat == 1) ? (0) : (1));
         values.compute(ControllerVariablesNames.SIMULATIONSTAT, (key, val) -> val = (double) simulationStat);
         this.viewParam.setValues(values);
-        System.out.println(values);
-        controls.setDisable(false);
+        deActivateParameters(true);
+        ControllerMediator.getInstance().createScenarioInstance();
+    }
+
+    private void deActivateParameters(final boolean flag) {
+        this.north.setDisable(flag);
+        this.south.setDisable(flag);
+        this.west.setDisable(flag);
+        this.east.setDisable(flag);
+        this.maxVel.setDisable(flag);
+        this.greenLight.setDisable(flag);
+        this.redLight.setDisable(flag);
     }
 
 
@@ -106,21 +112,13 @@ public class ControlPanelController {
     }
 
     /**
-     * @sets activation or reactivation of statistics panel
-     */
-    public void enableDynamicTrafficLight() {
-        setDynamicLight = ((setDynamicLight == 1) ? (0) : (1));
-        values.compute(ControllerVariablesNames.DYNAMICLIGHT, (key, val) -> val = (double) setDynamicLight);
-
-        this.viewParam.setValues(values);
-    }
-
-    /**
      * @resets all the parameters about the simulation
      */
     public void resetParameters() {
         values.entrySet().stream().filter(x -> x.getKey().equals(ControllerVariablesNames.MAXVEL)).map(x -> x.setValue(4.0));
-        System.out.println(values);
+
+        deActivateParameters(false);
+
         north.setValue(0);
         south.setValue(0);
         east.setValue(0);
@@ -128,7 +126,6 @@ public class ControlPanelController {
         maxVel.setValue(0);
         greenLight.setValue(0);
         redLight.setValue(0);
-        dynamicTrafficLight.setSelected(false);
 
         this.viewParam.setValues(values);
     }
@@ -174,7 +171,6 @@ public class ControlPanelController {
                 ? 1 : controller.getWeather() == Weather.CLOUDY 
                 ? 2 : 3));
         this.viewParam.setValues(values);
-        ControllerMediator.getInstance().createScenarioInstance();
     }
 
     /**

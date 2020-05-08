@@ -21,7 +21,7 @@ import utils.Log;
 public class PhasedCounterImpl<T> implements PhasedCounter<T> {
 
     private final List<Pair<T, Integer>> phases;
-    private final Pair<T, Integer> currentPhase;
+    private Pair<T, Integer> currentPhase;
     private final BoundedCounter boundedCounter;
     private int phaseIndex;
 
@@ -87,9 +87,10 @@ public class PhasedCounterImpl<T> implements PhasedCounter<T> {
     @Override
     public void reset() {
         phaseIndex++;
-        if (phaseIndex > phases.size()) {
+        if (phaseIndex >= phases.size()) {
             phaseIndex = 0;
         }
+        currentPhase = phases.get(phaseIndex);
         boundedCounter.reset(phases.get(phaseIndex)
                                    .getValue());
     }

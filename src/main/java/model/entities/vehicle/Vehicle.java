@@ -1,17 +1,13 @@
 package model.entities.vehicle;
 
-<<<<<<< HEAD
-import model.ModelConstraints.DirOfMovement;
-import model.entities.vehicle.Vehicle.Status;
-=======
 import constraints.DirOfMovement;
->>>>>>> c46d0c02bdb46dd3a8509324ca2048523e2a58d4
+import model.Entity;
 import model.environment.Point;
 
 /**
  * 
  */
-public interface Vehicle {
+public interface Vehicle extends Entity {
 
 /**
  * 
@@ -31,12 +27,6 @@ int getVelocity();
  * @return the sight of the driver
  */
 int getAreaOfControl();
-
-/**
- * 
- * @return the position of the vehicle
- */
-Point getPosition();
 
 /**
  * 

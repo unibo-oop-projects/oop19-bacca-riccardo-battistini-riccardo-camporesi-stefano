@@ -72,15 +72,6 @@
            <VBox.margin>
               <Insets top="10.0" />
            </VBox.margin>
-        </Separator>
-        <CheckBox fx:id="dynamicTrafficLight" contentDisplay="CENTER" mnemonicParsing="false" onMouseReleased="#enableDynamicTrafficLight" prefHeight="25.0" prefWidth="322.0" text="ENABLE DYNAMIC TRAFFIC LIGHT">
-           <font>
-              <Font size="15.0" />
-           </font>
-           <VBox.margin>
-              <Insets bottom="5.0" left="10.0" top="5.0" />
-           </VBox.margin>
-        </CheckBox>
         <Separator prefWidth="200.0">
            <VBox.margin>
               <Insets />
