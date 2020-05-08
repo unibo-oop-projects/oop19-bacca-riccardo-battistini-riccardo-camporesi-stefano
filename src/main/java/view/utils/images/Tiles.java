@@ -14,17 +14,7 @@ public enum Tiles {
     /**
      * 
      */
-    ROAD_LEFT_BORDER("tiles/road_left_border.png"),
-
-    /**
-     * 
-     */
-    ROAD_RIGHT_BORDER("tiles/road_right_border.png"),
-
-    /**
-     * 
-     */
-    MID_ROAD("tiles/mid_road.png"),
+    ROAD_BORDER("tiles/road_border.png"),
 
     /**
      * 

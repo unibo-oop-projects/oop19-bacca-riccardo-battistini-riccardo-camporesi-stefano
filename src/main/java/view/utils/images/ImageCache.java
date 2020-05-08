@@ -18,8 +18,8 @@ public class ImageCache {
     /**
      * Return a cached {@link Image} from the given tile type. 
      * If the image was not yet cached caches it.
-     * @param tile the tile to be loaded
-     * @return an {@link Image} corresponding to the type of tile requested
+     * @param tile The tile to be loaded
+     * @return An {@link Image} corresponding to the type of tile requested
      */
     public Image getTileImage(final Tiles tile) {
         tileMap.computeIfAbsent(tile, k -> imageLoader.getTileImage(tile));

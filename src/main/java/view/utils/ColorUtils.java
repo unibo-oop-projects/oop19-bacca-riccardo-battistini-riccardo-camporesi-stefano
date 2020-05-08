@@ -1,6 +1,5 @@
 package view.utils;
 
-import java.util.EnumMap;
 import java.util.List;
 import java.util.Random;
 
@@ -14,41 +13,24 @@ import static javafx.scene.paint.Color.BLUE;
 import static javafx.scene.paint.Color.RED;
 import static javafx.scene.paint.Color.PURPLE;
 
-import model.environment.Point;
-import model.environment.cell.Cell.Type;
-
-import static view.utils.ViewConstraints.CELLHEIGHT;
-import static view.utils.ViewConstraints.CELLWIDTH;
-
 /**
  * Utility class for handling colours and images.
  */
-public final class ColorsUtils {
+public final class ColorUtils {
 
     /**
-     * A list of colours that will be used to represent entities. 
+     * A list of colours that will be used to represent vehicles. 
      */
-    public static final List<Color> COLOURS = List.of(ORANGE, RED, PURPLE, BLUE, YELLOW);
+    public static final List<Color> VEHICLE_COLOURS = 
+            List.of(ORANGE, RED, PURPLE, BLUE, YELLOW);
 
     /**
-     * A map to associate each type of cell to a colour.
+     * A list of colours that will be used to represent traffic lights. 
      */
-    public static final EnumMap<Type, Color> TYPE_TO_COLOR = new EnumMap<Type, Color>(Type.class) {
+    public static final List<Color> TRAFFIC_LIGHT_COLOURS = 
+            List.of(RED, YELLOW, GREEN, GREY);
 
-        /**
-         * 
-         */
-        private static final long serialVersionUID = -7063313937288153002L;
-
-    {
-            this.put(Type.CONNECTION, GREY);
-            this.put(Type.CROSSROAD, GREY);
-            this.put(Type.END, GREY);
-            this.put(Type.START, GREY);
-            this.put(Type.SIMPLE, GREEN);
-    }};
-
-    private ColorsUtils() { }
+    private ColorUtils() { }
 
     /**
      * Returns a random colour chosen from the given list.
@@ -58,27 +40,6 @@ public final class ColorsUtils {
     public static Color randomColorGenerator(final List<Color> colours) {
         final Random random = new Random();
         return colours.get(random.nextInt(colours.size()));
-    }
-
-    /**
-     * Returns the colour associated with the given type of cell.
-     * @param type of the cell to convert 
-     * @return the colour corresponding to the type chosen
-     */
-    public static Color typeToColor(final Type type) {
-        return TYPE_TO_COLOR.get(type);
-    }
-
-    /**
-     * Returns the point from which the drawing of a rectangle of pixels should start to represent a cell.
-     * @param point of the model grid in which is the cell to draw
-     * @return the upper-left point from which the drawing of a 8x8 cell of pixels should begin
-     */
-    public static Point cellToPixel(final Point point) {
-        return Point.of(
-                    point.getX() * CELLWIDTH,
-                    point.getY() * CELLHEIGHT
-                );
     }
 
 }
