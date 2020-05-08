@@ -1,6 +1,6 @@
 package controller.data;
 
-import model.ModelConstraints.DirOfMovement;
+import constraints.DirOfMovement;
 
 /**
  * This class holds all the parameters needed to create a road.
@@ -40,6 +40,20 @@ public final class RoadData {
     @Override
     public String toString() {
         return "RoadData [name=" + name + ", lanesNumber=" + lanesNumber + ", sense=" + sense + "]";
+    }
+
+    /**
+     * @return a new RoadData instance
+     */
+    public static RoadData getInstance() {
+        return RoadDataHolder.INSTANCE;
+    }
+
+    /**
+     * @create a new RoadData instance
+     */
+    private static class RoadDataHolder {
+        private static final RoadData INSTANCE = new RoadData();
     }
 
 }

@@ -1,4 +1,4 @@
-package model.entities.trafficlight;
+package utils.counter;
 
 import utils.Log;
 
@@ -27,6 +27,7 @@ public class BoundedCounterImpl implements BoundedCounter {
      * Increments the value maintained by the counter.
      * @throws IllegalAccessError if the counter has reached its upper bound
      */
+    @Override
     public void increment() {
         if (boundReached) {
             Log.getConsoleLogger().error("this boundedCounter has reached its limit", new IllegalAccessError()); 
@@ -43,6 +44,7 @@ public class BoundedCounterImpl implements BoundedCounter {
      * Reinitialize the counter with the given upper bound.
      * @param upperBound the new upper bound of the counter
      */
+    @Override
     public void reset(final int upperBound) {
         this.upperBound = upperBound;
         boundReached = false;
@@ -52,6 +54,7 @@ public class BoundedCounterImpl implements BoundedCounter {
     /**
      * @return if the counter reached its upper bound
      */
+    @Override
     public boolean isOver() {
         return boundReached;
     }

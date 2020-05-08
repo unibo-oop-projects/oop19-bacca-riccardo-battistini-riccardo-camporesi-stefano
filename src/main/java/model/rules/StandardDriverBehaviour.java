@@ -8,10 +8,11 @@ import java.util.Optional;
 import java.util.Set;
 import java.util.Map.Entry;
 
-
-import static model.ModelConstraints.*;
+import static constraints.VehicleConstraints.CONST_ACCELERATION;
+import static constraints.VehicleConstraints.MAX_VELOCITY;
 import model.ScenarioImpl;
 import model.entities.trafficlight.TrafficLight;
+import model.entities.trafficlight.TrafficLight.Status;
 import model.entities.vehicle.Vehicle;
 import model.environment.Point;
 import model.observer.Observer;
@@ -26,6 +27,7 @@ public class StandardDriverBehaviour  extends AbstractDriverBehaviour implements
     private Set<Vehicle> vehicles;
     private Set<TrafficLight> trafficLights;
     private Map<Set<Vehicle>, LinkedList<Point>> carPaths;
+
 
     public StandardDriverBehaviour(final DriverSight sight) {
         this.sight = sight;
@@ -57,16 +59,22 @@ public class StandardDriverBehaviour  extends AbstractDriverBehaviour implements
     private void setVelocity() {
         for (Vehicle v: vehicles) {
             Optional<Integer> distFromObstacle =  sight.getObstacle(v.getPosition(), v.getAreaOfControl(), v.getSense(), this.getVehicles());
-            Optional<Integer> distFromTrafficLight = sight.getTrafficLightObstacle(v.getPosition(), v.getAreaOfControl(), v.getSense(), this.trafficLights);
-            if (distFromObstacle.isPresent() && distFromTrafficLight.isEmpty() || distFromObstacle.isPresent() && distFromTrafficLight.isPresent()) {
+            Map<Status, Optional<Integer>> distFromTrafficLight = sight.getTrafficLightObstacle(v.getPosition(), v.getAreaOfControl(), v.getSense(), this.trafficLights);
+            if (distFromObstacle.isPresent() && !isPresent(distFromTrafficLight) || distFromObstacle.isPresent() && isPresent(distFromTrafficLight)) {
+                System.out.println("1");
                 v.setVelocity((distFromObstacle.get() < v.getVelocity()) 
                         ?  distFromObstacle.get() : Math.min(v.getVelocity() + CONST_ACCELERATION, MAX_VELOCITY));
 
-            } else if (distFromObstacle.isEmpty() && distFromTrafficLight.isPresent()) {
-                v.setVelocity((distFromTrafficLight.get() < v.getVelocity()) 
-                        ?  distFromTrafficLight.get() : Math.min(v.getVelocity() + CONST_ACCELERATION, MAX_VELOCITY));
-
+            } else if (distFromObstacle.isEmpty() && isPresent(distFromTrafficLight)) {
+                System.out.println("2");
+                if (getTrafficLightStatus(distFromTrafficLight).equals(Status.RED) || getTrafficLightStatus(distFromTrafficLight).equals(Status.YELLOW)) {
+                    v.setVelocity(getTrafficLightDistance(distFromTrafficLight).get() < v.getVelocity()
+                            ?  Math.max(getTrafficLightDistance(distFromTrafficLight).get(), 0) : Math.min(v.getVelocity() + CONST_ACCELERATION, MAX_VELOCITY));
+                } else {
+                    v.setVelocity(Math.min(v.getVelocity() + CONST_ACCELERATION, MAX_VELOCITY));
+                }
             } else {
+                System.out.println("3");
                 v.setVelocity(Math.min(v.getVelocity() + CONST_ACCELERATION, MAX_VELOCITY));
             }
         }
@@ -91,7 +99,7 @@ public class StandardDriverBehaviour  extends AbstractDriverBehaviour implements
                 if (entry.getKey().contains(v)) {
                     for (int i = 0; i < entry.getValue().size() - 1; i++) {
                         if (entry.getValue().get(i).equals(v.getPosition())) {
-                            v.setPosition(entry.getValue().get(i + v.getVelocity()));
+                            v.setPosition(entry.getValue().get(Math.min(entry.getValue().size() - 1, i + v.getVelocity())));
                             break;
                         }
                     }

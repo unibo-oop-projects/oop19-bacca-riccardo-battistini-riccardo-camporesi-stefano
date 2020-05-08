@@ -21,8 +21,6 @@
       <items>
               <MenuItem mnemonicParsing="false" onAction="#resetParameters" text="Reset Parameters" />
               <MenuItem mnemonicParsing="false" text="Reset Time" />
-              <SeparatorMenuItem mnemonicParsing="false" />
-              <MenuItem mnemonicParsing="false" onAction="#goOnce" text="Go-Once" />
       </items>
     </Menu>
     <Menu mnemonicParsing="false" text="Help">

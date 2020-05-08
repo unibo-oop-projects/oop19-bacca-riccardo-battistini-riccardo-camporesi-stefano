@@ -1,9 +1,9 @@
-package model.entities.road;
+package model.entities.lane;
 
 import org.jgrapht.graph.DefaultWeightedEdge;
 import org.jgrapht.graph.SimpleDirectedWeightedGraph;
 
-import model.ModelConstraints.DirOfMovement;
+import constraints.DirOfMovement;
 import model.environment.Point;
 import model.environment.cell.Cell;
 

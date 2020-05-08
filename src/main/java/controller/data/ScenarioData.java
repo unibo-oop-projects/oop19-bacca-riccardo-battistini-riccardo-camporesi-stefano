@@ -1,12 +1,11 @@
 package controller.data;
 
-import static model.ModelConstraints.Weather;
-
 import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
 
+import constraints.Weather;
 import model.observer.Observer;
 import model.observer.Subject;
 
@@ -68,5 +67,19 @@ public final class ScenarioData implements Subject {
     @Override
     public void notifyObservers() {
         this.observers.forEach(obs -> obs.update(this));
+    }
+
+    /**
+     * @return a new RoadData instance
+     */
+    public static ScenarioData getInstance() {
+        return ScenarioDataHolder.INSTANCE;
+    }
+
+    /**
+     * @create a new RoadData instance
+     */
+    private static class ScenarioDataHolder {
+        private static final ScenarioData INSTANCE = new ScenarioData();
     }
 }

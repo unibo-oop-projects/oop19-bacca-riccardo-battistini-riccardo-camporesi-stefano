@@ -1,6 +1,4 @@
-package view.loader.scenefactory;
-
-
+package view.loader.stagefactory;
 
 import java.io.IOException;
 
@@ -9,11 +7,10 @@ import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.stage.Stage;
 
-public class SceneFactory {
+public class StageFactory {
 
-
-    public final SceneLoader wizardLoader() throws IOException {
-        return new SceneLoader() {
+    public final StageLoader wizardLoader() throws IOException {
+        return new StageLoader() {
 
             public void load() throws IOException {
                 Parent root = FXMLLoader.load(ClassLoader.getSystemResource("layouts/choiceDialog.fxml"));

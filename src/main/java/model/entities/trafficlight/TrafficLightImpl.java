@@ -2,16 +2,22 @@ package model.entities.trafficlight;
 
 import org.apache.commons.lang3.tuple.Pair;
 
-import model.ModelConstraints.DirOfMovement;
+import constraints.DirOfMovement;
 import model.environment.Point;
+import utils.counter.BoundedCounterImpl;
+import utils.counter.CounterImpl;
+import utils.counter.PhasedCounterImpl;
 
-import static model.ModelConstraints.GREEN_DEFAULT_DURATION;
-import static model.ModelConstraints.YELLOW_DEFAULT_DURATION;
-import static model.ModelConstraints.RED_DEFAULT_DURATION;
+import static constraints.TrafficLightConstraints.*;
+
 
 import java.util.List;
 
-public class TrafficLightImpl implements TrafficLight {
+/**
+ *
+ */
+public final class TrafficLightImpl implements TrafficLight {
+
 
     private final PhasedCounter<Phase> timer;
     private Phase phase;
@@ -28,6 +34,8 @@ public class TrafficLightImpl implements TrafficLight {
     /**
      * Static factory to initialize the phases of the trafficLight in the
      * order in which they should succeed according to the constraints of the model.
+     * @param position
+     * @param sense
      * @return a new {@link TrafficLight} which starting phase is Red.
      */
     public static TrafficLightImpl createTrafficLight(final Point position, final DirOfMovement sense) {
@@ -76,12 +84,12 @@ public class TrafficLightImpl implements TrafficLight {
         }
     }
 
-    public final Point getPosition() {
+    public Point getPosition() {
         return this.position;
     }
 
 
-    public final void setPosition(final Point position) {
+    public void setPosition(final Point position) {
         this.position = position;
     }
 

@@ -10,8 +10,8 @@ import org.jgrapht.alg.DijkstraShortestPath;
 import org.jgrapht.graph.DefaultWeightedEdge;
 import org.jgrapht.graph.SimpleDirectedWeightedGraph;
 
-import model.entities.road.Lane;
-import model.entities.road.LaneImpl;
+import model.entities.lane.Lane;
+import model.entities.lane.LaneImpl;
 import model.environment.cell.Cell;
 import model.environment.cell.Cell.Type;
 import model.environment.grid.Grid;

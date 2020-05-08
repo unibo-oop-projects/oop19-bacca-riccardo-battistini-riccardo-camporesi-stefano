@@ -1,7 +1,11 @@
 package model.entities.vehicle;
 
+<<<<<<< HEAD
 import model.ModelConstraints.DirOfMovement;
 import model.entities.vehicle.Vehicle.Status;
+=======
+import constraints.DirOfMovement;
+>>>>>>> c46d0c02bdb46dd3a8509324ca2048523e2a58d4
 import model.environment.Point;
 
 /**
@@ -19,9 +23,9 @@ private Status status;
 /**
  * 
  * @param sense
- * @return
+ * @return new Vehicle
  */
-public final VehicleBuilder setSense(DirOfMovement sense) {
+public final VehicleBuilder setSense(final DirOfMovement sense) {
     this.sense = sense;
     return this;
 }

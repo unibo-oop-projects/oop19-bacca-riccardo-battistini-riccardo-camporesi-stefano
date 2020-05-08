@@ -1,6 +1,6 @@
 package model.entities.vehicle;
 
-import model.ModelConstraints.DirOfMovement;
+import constraints.DirOfMovement;
 import model.environment.Point;
 
 /**

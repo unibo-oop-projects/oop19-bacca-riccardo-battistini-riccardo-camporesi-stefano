@@ -1,7 +1,7 @@
 package model.entities.trafficlight;
 
 
-import model.ModelConstraints.DirOfMovement;
+import constraints.DirOfMovement;
 import model.environment.Point;
 
 public interface TrafficLight {
@@ -39,5 +39,6 @@ public interface TrafficLight {
      DirOfMovement getSense();
 
      void setSense(DirOfMovement sense);
+
  
 }
