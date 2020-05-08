@@ -26,6 +26,7 @@ import model.entities.road.TwoWayRoad;
 import model.entities.trafficlight.TrafficLight;
 import model.entities.trafficlight.TrafficLightImpl;
 import model.entities.vehicle.Vehicle;
+import model.entities.vehicle.Vehicle.Status;
 import model.entities.vehicle.VehicleBuilder;
 import model.environment.Point;
 import model.environment.cell.Cell;
@@ -163,6 +164,7 @@ public class EntityFactory {
                       .setVelocity(MIN_VELOCITY + 1)
                       .setAreaOfControl(AREA_OF_CONTROL)
                       .setSense(vehicles.getSense())
+                      .setStatus(Status.IDLE)
                       .setDeparture(departure.getX(), departure.getY())
                       .setDestination(destination.getX(), destination.getY())
                       .build());
@@ -177,8 +179,9 @@ public class EntityFactory {
      * @param mergedLane the final Graph Lane
      * @param grid
      */
-    public void setVehiclesPath(final Vehicle vehicle, final Map<List<Vehicle>, LinkedList<Point>> carPath, final SimpleDirectedWeightedGraph<Cell, DefaultWeightedEdge> mergedLane, final Grid<Cell> grid) {
-        List<Vehicle> list = new LinkedList<>();
+    public void setVehiclesPath(final Vehicle vehicle, final Map<Set<Vehicle>, LinkedList<Point>> carPath, final SimpleDirectedWeightedGraph<Cell, DefaultWeightedEdge> mergedLane, final Grid<Cell> grid) {
+        Set<Vehicle> list = new HashSet<>();
+        boolean added = false;
 
         if (this.checkVehicles) {
                if (carPath.isEmpty()) {
@@ -186,14 +189,15 @@ public class EntityFactory {
                    carPath.put(list,  this.findNewPath(vehicle, mergedLane, grid));
                }
                else {
-                   for (Entry<List<Vehicle>, LinkedList<Point>> entry: carPath.entrySet()) {
+                   for (Entry<Set<Vehicle>, LinkedList<Point>> entry: carPath.entrySet()) {
                        if (entry.getValue().getFirst().equals(vehicle.getDeparture()) && entry.getValue().getLast().equals(vehicle.getDestination())) {
                            entry.getKey().add(vehicle);
+                           added = true;
                        }
-                       else {
-                            list.add(vehicle);
-                            carPath.put(list,  this.findNewPath(vehicle, mergedLane, grid));
-                       }
+                   }
+                   if (!added) {
+                       list.add(vehicle);
+                       carPath.put(list, new LinkedList<>(this.findNewPath(vehicle, mergedLane, grid)));
                    }
                }
         }
