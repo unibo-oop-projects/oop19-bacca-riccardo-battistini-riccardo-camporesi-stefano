@@ -9,6 +9,7 @@ import javafx.fxml.FXML;
 import javafx.scene.control.CheckBox;
 import javafx.scene.control.Slider;
 import javafx.scene.layout.VBox;
+import utils.Log;
 import view.utils.ViewParameters;
 import view.loader.scenefactory.SceneManager;
 import view.mediator.ControllerMediator;
@@ -21,7 +22,6 @@ public class ControlPanelController {
 
     private int simulationStat = 0;
     private int setDynamicLight = 0;
-
 
     @FXML 
     private VBox controls;
@@ -48,7 +48,7 @@ public class ControlPanelController {
         simulationStat = ((simulationStat == 1) ? (0) : (1));
         values.compute(ControllerVariablesNames.SIMULATIONSTAT, (key, val) -> val = (double) simulationStat);
         this.viewParam.setValues(values);
-        System.out.println(values);
+        Log.getConsoleLogger().info("{}", values);
         controls.setDisable(false);
     }
 

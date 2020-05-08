@@ -4,10 +4,9 @@ import java.net.URL;
 import java.util.LinkedList;
 import java.util.List;
 import java.util.Map;
-import java.util.Optional;
+import java.util.Objects;
 import java.util.ResourceBundle;
 
-import controller.Controller;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
 import view.View;
@@ -18,14 +17,22 @@ import view.utils.observer.Observer;
 import view.utils.observer.ViewSubject;
 
 /**
- * The Controller related to the base.fxml GUI.
+ * The Controller of the main scene.
+ * It is connected to a set of subControllers, responsible of handling different areas
+ * of the GUI.
+ * 
+ * These are the {@link ControlPanelController}, the {@link SimTabController} and the
+ * {@link MenuBarController}.
+ * 
+ * The communication among these classes is possible thanks to the {@link ControllerMediator}.
+ * 
+ * This class has a reference to the view, by which it is observed and to which sends updates
+ * whenever a parameter in the GUI is changed.
  */
 public class UIController implements Initializable, ViewSubject {
 
-    private ViewParameters viewParam = new ViewParameters(this);
-
     @FXML
-    private ControlPanelController controlController;
+    private ControlPanelController settingsController;
 
     @FXML
     private MenuBarController menuController;
@@ -33,10 +40,8 @@ public class UIController implements Initializable, ViewSubject {
     @FXML
     private SimTabController simTabController;
 
-    private Controller controller;
+    private ViewParameters viewParam = new ViewParameters(this);
     private View view;
-
-    private List<Observer> observers;
 
     /**
      * @param location
@@ -45,34 +50,35 @@ public class UIController implements Initializable, ViewSubject {
     */
     @Override
     public void initialize(final URL location, final ResourceBundle resources) {
-        menuController.setViewParam(viewParam);
-        controlController.setViewParam(viewParam);
-        simTabController.setViewParam(viewParam);
+        this.menuController.setViewParam(viewParam);
+        this.settingsController.setViewParam(viewParam);
+        this.simTabController.setViewParam(viewParam);
         ControllerMediator.getInstance().registerMenuBarController(menuController);
-        ControllerMediator.getInstance().registerControlPanelController(controlController);
+        ControllerMediator.getInstance().registerControlPanelController(settingsController);
         ControllerMediator.getInstance().registerUIController(this);
-        observers = new LinkedList<>();
     }
 
-    public final void initUIController(final Controller controller, final View view) {
-        this.controller = controller;
+    public final void initUIController(final View view) {
         this.view = view;
+        this.register(view);
     }
 
     /**
-     * 
+     * Tells the main scene that the simulation can begin and allows the user to set parameters.
+     * This method is called by 
      */
     public final void createScenarioInstance() {
-        controller.loadSimulation();
-        controlController.getControls().setDisable(false);
+        view.loadScenario();
+        settingsController.getControls().setDisable(false);
     }
 
     /**
+     * Adds a new observer to the list of observers of this class.
      * @param obj
-     * new observer to register
      */
     public final void register(final Observer obj) {
-        this.observers.add(Optional.of(obj).orElseThrow());
+        Objects.requireNonNull(obj);
+        this.observers.add(obj);
     }
 
     /**
@@ -89,7 +95,6 @@ public class UIController implements Initializable, ViewSubject {
         this.observers.forEach(x -> x.update());
     }
 
-
     /**
      * @return values instance
      * @param obj
@@ -98,13 +103,20 @@ public class UIController implements Initializable, ViewSubject {
         return viewParam.getValues();
     }
 
+    /**
+     * Tells the SimTab to render the current status of the simulation,
+     * called by View.
+     */
+    public final void render() {
+        // TODO
+    }
+
+    /**
+     * Tells the SimTab to render the current status of the simulation,
+     * called by View.
+     */
+    public final void render() {
+        // TODO
+    }
+
 }
-
-
-
-
-
-
-
-
-
