@@ -34,8 +34,6 @@ public class ControlPanelController {
     private Slider maxVel;
     @FXML
     private Slider greenLight;
-    @FXML
-    private Slider redLight;
 
     private Map<ControllerVariablesNames, Double> values = new HashMap<>();
 
@@ -55,7 +53,6 @@ public class ControlPanelController {
         this.east.setDisable(flag);
         this.maxVel.setDisable(flag);
         this.greenLight.setDisable(flag);
-        this.redLight.setDisable(flag);
     }
 
 
@@ -104,13 +101,6 @@ public class ControlPanelController {
         this.viewParam.setValues(values);
     }
 
-    @FXML
-    public final void setRedLight() {
-        values.compute(ControllerVariablesNames.REDLIGHT, (key, val) -> val = redLight.getValue());
-
-        this.viewParam.setValues(values);
-    }
-
     /**
      * @resets all the parameters about the simulation
      */
@@ -125,7 +115,6 @@ public class ControlPanelController {
         west.setValue(0);
         maxVel.setValue(0);
         greenLight.setValue(0);
-        redLight.setValue(0);
 
         this.viewParam.setValues(values);
     }
