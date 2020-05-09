@@ -1,0 +1,88 @@
+package controller;
+
+import java.util.HashSet;
+import java.util.Map;
+import java.util.Map.Entry;
+import java.util.Set;
+
+import constraints.DirOfMovement;
+import controller.data.RoadData;
+import controller.data.ScenarioData;
+import controller.data.VehicleGroupData;
+import view.utils.ControllerVariablesNames;
+
+/**
+ * 
+ * riceve in input la mappa coi parametri da cui poi devo creare le classi scenario data ecc.. 
+ *
+ */
+public class ParametersHolder {
+
+   private Map<ControllerVariablesNames, Double> parameters;
+   private ScenarioData scenario;
+
+   public ParametersHolder(final Map<ControllerVariablesNames, Double> parameters) {
+        this.parameters = parameters;
+        this.scenario = new ScenarioData();
+   }
+
+   /**
+    * create the date of the scenario.
+    */
+   public void createScenario() {
+    Set<VehicleGroupData> vehicleGroup = new HashSet<>();
+    Set<RoadData> roadsData = new HashSet<>();
+
+       for (Entry<ControllerVariablesNames, Double> entry : parameters.entrySet()) {
+
+           switch (entry.getKey()) {
+
+           case NORTH : vehicleGroup.add(new VehicleGroupData(DirOfMovement.NORTH_SOUTH, entry.getValue().intValue()));
+                        break;
+
+           case SOUTH : vehicleGroup.add(new VehicleGroupData(DirOfMovement.SOUTH_NORTH, entry.getValue().intValue()));
+                        break;
+
+           case EAST : vehicleGroup.add(new VehicleGroupData(DirOfMovement.EAST_WEST, entry.getValue().intValue()));
+                       break;
+
+           case WEST : vehicleGroup.add(new VehicleGroupData(DirOfMovement.WEST_EAST, entry.getValue().intValue()));
+                       break;
+
+           case NLANES : roadsData = this.createRoadData(entry.getValue().intValue());
+                         break;
+
+           default :
+               break;
+           }
+       }
+       this.scenario.setVehicles(vehicleGroup);
+       this.scenario.setRoads(roadsData);
+   }
+
+   private Set<RoadData> createRoadData(final int nlanes) {
+    Set<RoadData> roadsData = new HashSet<>();
+    roadsData.add(new RoadData("WEST_EAST", nlanes, DirOfMovement.WEST_EAST));
+    roadsData.add(new RoadData("SOUTH_NORTH", nlanes, DirOfMovement.SOUTH_NORTH));
+
+    if (nlanes == 2) {
+        roadsData.add(new RoadData("EAST_WEST", nlanes, DirOfMovement.EAST_WEST));
+        roadsData.add(new RoadData("NORTH_SOUTH", nlanes, DirOfMovement.NORTH_SOUTH));
+    }
+    return roadsData;
+  }
+
+   /**
+    * @return the scenario
+    */
+   public ScenarioData getScenarioData() {
+        return scenario;
+   }
+
+   /**
+   * @param scenario the scenario to set
+   */
+   public void setScenarioData(final ScenarioData scenario) {
+        this.scenario = scenario;
+   }
+}
