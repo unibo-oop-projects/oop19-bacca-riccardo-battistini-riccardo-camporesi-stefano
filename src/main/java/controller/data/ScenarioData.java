@@ -11,10 +11,10 @@ import constraints.Weather;
 public final class ScenarioData {
 
     private Weather weather;
-    private Set<VehicleData> vehicles;
+    private Set<VehicleGroupData> vehicles;
     private Set<RoadData> roads;
 
-    private ScenarioData() {
+    public ScenarioData() {
         this.vehicles = new HashSet<>();
         this.roads = new HashSet<>();
     }
@@ -23,7 +23,7 @@ public final class ScenarioData {
             return weather;
     }
 
-    public Set<VehicleData> getVehicles() {
+    public Set<VehicleGroupData> getVehicles() {
             return vehicles;
     }
 
@@ -35,7 +35,7 @@ public final class ScenarioData {
             this.weather = weather;
     }
 
-    public void setVehicles(final Set<VehicleData> vehicles) {
+    public void setVehicles(final Set<VehicleGroupData> vehicles) {
             this.vehicles = vehicles;
     }
 
@@ -46,19 +46,5 @@ public final class ScenarioData {
     @Override
     public String toString() {
         return "ScenarioData [weather=" + weather + ", vehicles=" + vehicles + ", roads=" + roads + "]";
-    }
- 
-    /**
-     * @return a new RoadData instance
-     */
-    public static ScenarioData getInstance() {
-        return ScenarioDataHolder.INSTANCE;
-    }
-
-    /**
-     * @create a new RoadData instance
-     */
-    private static class ScenarioDataHolder {
-        private static final ScenarioData INSTANCE = new ScenarioData();
     }
 }
