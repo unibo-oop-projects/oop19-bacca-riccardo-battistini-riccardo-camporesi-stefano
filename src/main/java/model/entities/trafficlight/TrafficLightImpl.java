@@ -7,6 +7,7 @@ import model.environment.Point;
 import utils.Log;
 import utils.counter.BoundedCounterImpl;
 import utils.counter.CounterImpl;
+import utils.counter.PhasedCounter;
 import utils.counter.PhasedCounterImpl;
 
 import static constraints.TrafficLightConstraints.GREEN_DEFAULT_DURATION;
@@ -27,8 +28,8 @@ public final class TrafficLightImpl implements TrafficLight {
     private Point position;
     private DirOfMovement sense;
 
-    private TrafficLightImpl(final PhasedCounter<Phase> timer, final Point position, final DirOfMovement sense) {
-        this.phase = Phase.GREEN;
+    private TrafficLightImpl(final PhasedCounter<Phase> timer, final Point position, final DirOfMovement sense, final Phase phase) {
+        this.phase = phase;
         this.position = position;
         this.sense = sense;
         this.timer = timer;

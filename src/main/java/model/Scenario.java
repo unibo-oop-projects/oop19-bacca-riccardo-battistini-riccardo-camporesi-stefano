@@ -41,5 +41,7 @@ public interface Scenario {
 
     void setStatus(ScenarioStatus status);
 
+    Point getCrossRoad();
+
     void initializeScenario();
 }
