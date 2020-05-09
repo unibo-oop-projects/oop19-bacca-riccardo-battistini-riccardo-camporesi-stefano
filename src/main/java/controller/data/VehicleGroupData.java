@@ -10,8 +10,10 @@ public final class VehicleGroupData {
     private DirOfMovement sense;
     private int number;
 
-    public  VehicleGroupData() { }
-
+    public VehicleGroupData(final DirOfMovement sense, final int number) { 
+        this.sense = sense;
+        this.number = number;
+    }
     public DirOfMovement getSense() {
             return sense;
     }
@@ -32,5 +34,4 @@ public final class VehicleGroupData {
     public String toString() {
         return "VehicleData [sense=" + sense + ", number=" + number + "]";
     }
-
 }

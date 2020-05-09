@@ -9,6 +9,7 @@ import java.util.Set;
  */
 public final class ScenarioData {
 
+
     private Set<VehicleGroupData> vehicles;
     private Set<RoadData> roads;
 
@@ -39,5 +40,4 @@ public final class ScenarioData {
     public String toString() {
         return "vehicles=" + vehicles + ", roads=" + roads + "]";
     }
- 
 }

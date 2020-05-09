@@ -11,7 +11,11 @@ public final class RoadData {
     private int lanesNumber;
     private DirOfMovement sense;
 
-    public RoadData() { }
+    public RoadData(final String name, final int lanesNumber, final DirOfMovement sense) { 
+        this.name = name;
+        this.lanesNumber = lanesNumber;
+        this.sense = sense;
+    }
 
     public String getName() {
             return name;
@@ -41,5 +45,4 @@ public final class RoadData {
     public String toString() {
         return "RoadData [name=" + name + ", lanesNumber=" + lanesNumber + ", sense=" + sense + "]";
     }
-
 }
