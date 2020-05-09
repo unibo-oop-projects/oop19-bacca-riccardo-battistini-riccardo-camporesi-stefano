@@ -18,7 +18,7 @@ import org.jgrapht.graph.DefaultWeightedEdge;
 import org.jgrapht.graph.SimpleDirectedWeightedGraph;
 
 import constraints.DirOfMovement;
-import model.parameters.RoadData;
+import controller.data.RoadData;
 import model.parameters.VehicleGroupData;
 import model.entities.road.OneWayRoad;
 import model.entities.road.Road;
@@ -164,7 +164,7 @@ public class EntityFactory {
                       .setVelocity(MIN_VELOCITY + 1)
                       .setAreaOfControl(AREA_OF_CONTROL)
                       .setSense(vehicles.getSense())
-                      .setStatus(Status.IDLE)
+                      .setStatus(Status.ENTERING)
                       .setDeparture(departure.getX(), departure.getY())
                       .setDestination(destination.getX(), destination.getY())
                       .build());
@@ -249,9 +249,9 @@ public class EntityFactory {
     private Point findStart(final VehicleGroupData vehicles, final Set<Road> roads) {
        Queue<Point> startPoint = new LinkedList<>();
        roads.stream().flatMap(i -> i.getRoads().entrySet().stream())
-                     .flatMap(j -> j.getValue().stream())
-                     .filter(k -> k.getSense().equals(vehicles.getSense()))
-                     .forEach(l -> startPoint.add(l.getStart()));
+                     .flatMap(road -> road.getValue().stream())
+                     .filter(lanes -> lanes.getSense().equals(vehicles.getSense()))
+                     .forEach(lane -> startPoint.add(lane.getStart()));
  
       return startPoint.poll();
     }
