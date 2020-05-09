@@ -4,13 +4,20 @@ import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.stage.Stage;
+import model.entities.trafficlight.TrafficLight;
+import model.entities.vehicle.Vehicle;
+import model.environment.cell.Cell;
+import model.environment.grid.Grid;
 import utils.Log;
 import view.controllers.UIController;
 import view.loader.stagefactory.StageFactory;
+import view.utils.ControllerVariablesNames;
 import view.utils.dialog.DialogFactory;
 import view.utils.images.ImageManager;
 
 import java.io.IOException;
+import java.util.Map;
+import java.util.Set;
 
 import controller.Controller;
 
@@ -76,16 +83,16 @@ public class ViewImpl implements View {
      * {@inheritDoc}
      */
     @Override
-    public void initView() {
-        mainController.initUIController(this);
+    public void loadBackground(final Grid<Cell> grid) {
+        mainController.loadBackground(grid);
     }
 
     /**
      * {@inheritDoc} 
      */
     @Override
-    public void render() {
-        mainController.render();
+    public void render(final Set<Vehicle> vehicles, final Set<TrafficLight> trafficLights) {
+        mainController.render(vehicles, trafficLights);
     }
 
     /**
@@ -109,8 +116,8 @@ public class ViewImpl implements View {
      * the user changes some parameters.
      */
     @Override
-    public void update() {
-        mainController.getUpdate(this); //! TODO Why "this" is necessary?
+    public Map<ControllerVariablesNames, Double> getParameters() {
+        return mainController.getUpdate();
     }
 
     /**
@@ -118,6 +125,7 @@ public class ViewImpl implements View {
      */
     @Override
     public void loadScenario() {
+        mainController.initUIController(this);
         controller.loadSimulation();
     }
 

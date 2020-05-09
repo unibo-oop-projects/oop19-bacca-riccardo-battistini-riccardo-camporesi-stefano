@@ -27,7 +27,7 @@ public class ControllerImpl implements Controller {
     public void loadSimulation() {
         this.scenario.createEntities();
         this.scenario.createRulesDatabase();
-        this.view.initView();
+        this.view.loadBackground(scenario.getGrid());
     }
 
     /**
