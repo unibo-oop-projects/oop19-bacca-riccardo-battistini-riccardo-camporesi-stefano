@@ -161,4 +161,11 @@ public class ScenarioImpl implements Scenario {
         this.setStatus(ScenarioStatus.SETUP);
     }
 
+    /**
+     * @return the factory
+     */
+    public EntityFactory getFactory() {
+        return factory;
+    }
+
 }

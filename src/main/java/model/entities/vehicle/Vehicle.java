@@ -1,12 +1,7 @@
 package model.entities.vehicle;
 
-<<<<<<< HEAD
-import model.entities.vehicle.Vehicle.Status;
-import constraints.DirOfMovement;
-=======
 import constraints.DirOfMovement;
 import model.Entity;
->>>>>>> 405d80dfecd5def32245c02780742d731218647b
 import model.environment.Point;
 
 /**
@@ -18,7 +13,6 @@ public interface Vehicle extends Entity {
  * 
  */
 enum Status {
-
   RUNNING, IDLE
 }
 
