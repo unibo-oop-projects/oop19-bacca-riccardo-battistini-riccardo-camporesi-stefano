@@ -2,7 +2,6 @@ package model.environment.grid;
 
 public final class GridFactoryImpl implements GridFactory {
 
-
     /**
      * {@inheritDoc}
      */

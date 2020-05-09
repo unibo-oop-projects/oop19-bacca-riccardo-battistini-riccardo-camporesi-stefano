@@ -19,7 +19,7 @@ import org.jgrapht.graph.SimpleDirectedWeightedGraph;
 
 import constraints.DirOfMovement;
 import controller.data.RoadData;
-import model.parameters.VehicleGroupData;
+import controller.data.VehicleGroupData;
 import model.entities.road.OneWayRoad;
 import model.entities.road.Road;
 import model.entities.road.TwoWayRoad;
@@ -45,6 +45,7 @@ public class EntityFactory {
     private boolean checkRoads;
     private boolean checkGraph;
     private boolean checkVehicles;
+    private VehicleQueue queue;
 
     /**
      * this fields are used to verify that the creation is done in the right order.
@@ -136,11 +137,13 @@ public class EntityFactory {
          List<Point> endPoints = this.findEnd(roads);
          Point start;
          Random r = new Random();
+         queue = new VehicleQueueImpl();
 
         if (this.checkGraph) {
             for (VehicleGroupData v : vehicles) {
               start = this.findStart(v, roads);
               totalVehicles.addAll(this.createSetVehicles(v, start, endPoints.get(r.nextInt(endPoints.size()))));
+              queue.attachToLane(totalVehicles, roads);
             }
             this.checkVehicles = true;
         } else {
@@ -354,6 +357,13 @@ public class EntityFactory {
         }
 
         return trafficLights;
+    }
+
+    /**
+     * @return the queue
+     */
+    public VehicleQueue getQueue() {
+        return queue;
     }
 
 }

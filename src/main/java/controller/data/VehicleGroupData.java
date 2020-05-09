@@ -14,7 +14,6 @@ public final class VehicleGroupData {
         this.sense = sense;
         this.number = number;
     }
-
     public DirOfMovement getSense() {
             return sense;
     }

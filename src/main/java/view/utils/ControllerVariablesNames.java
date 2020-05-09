@@ -45,11 +45,6 @@ public enum ControllerVariablesNames {
     /**
      * 
      */
-    NROADS,
-
-    /**
-     * 
-     */
     NLANES,
 
     /**

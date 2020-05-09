@@ -1,9 +1,16 @@
 package view;
 
+import java.util.Map;
+import java.util.Set;
+
 import controller.Controller;
+import model.entities.trafficlight.TrafficLight;
+import model.entities.vehicle.Vehicle;
+import model.environment.cell.Cell;
+import model.environment.grid.Grid;
 import view.loader.stagefactory.StageFactory;
+import view.utils.ControllerVariablesNames;
 import view.utils.dialog.DialogFactory;
-import view.utils.observer.Observer;
 
 /**
  * Interface describing the View of the application.
@@ -11,7 +18,7 @@ import view.utils.observer.Observer;
  * Tells the {@link Controller} about changes in the parameters
  * and is told by the controller to render the simulation.
  */
-public interface View extends Observer {
+public interface View {
 
     /**
      * Loads the main scene.
@@ -20,20 +27,28 @@ public interface View extends Observer {
     void launch(Controller controller);
 
     /**
-     * Tells the view to tell the controller to load the scenario
-     * from the current available parameters.
+     * Tells the controller to load the scenario from the current 
+     * available parameters.
      */
     void loadScenario();
 
     /**
      * Tells the view to create the background.
+     * @param cellGrid
      */
-    void initView();
+    void loadBackground(Grid<Cell> cellGrid);
 
     /**
      * Tells the view to draw the current state of the game.
+     * @param vehicles
+     * @param trafficLights
      */
-    void render();
+    void render(Set<Vehicle> vehicles, Set<TrafficLight> trafficLights);
+
+    /**
+     * @return the list of the View's parameters
+     */
+    Map<ControllerVariablesNames, Double> getParameters();
 
     /**
      * Loads new stages on request.

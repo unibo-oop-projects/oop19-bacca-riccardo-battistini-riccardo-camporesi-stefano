@@ -3,14 +3,13 @@ package controller.data;
 import java.util.HashSet;
 import java.util.Set;
 
-import constraints.Weather;
 
 /**
  * This class holds all the parameters needed to configure the scenario that will be loaded.
  */
 public final class ScenarioData {
 
-    private Weather weather;
+
     private Set<VehicleGroupData> vehicles;
     private Set<RoadData> roads;
 
@@ -19,9 +18,6 @@ public final class ScenarioData {
         this.roads = new HashSet<>();
     }
 
-    public Weather getWeather() {
-            return weather;
-    }
 
     public Set<VehicleGroupData> getVehicles() {
             return vehicles;
@@ -31,9 +27,6 @@ public final class ScenarioData {
             return roads;
     }
 
-    public void setWeather(final Weather weather) {
-            this.weather = weather;
-    }
 
     public void setVehicles(final Set<VehicleGroupData> vehicles) {
             this.vehicles = vehicles;
@@ -45,6 +38,6 @@ public final class ScenarioData {
 
     @Override
     public String toString() {
-        return "ScenarioData [weather=" + weather + ", vehicles=" + vehicles + ", roads=" + roads + "]";
+        return "vehicles=" + vehicles + ", roads=" + roads + "]";
     }
 }

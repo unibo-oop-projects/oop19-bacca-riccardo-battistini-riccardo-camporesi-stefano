@@ -4,7 +4,6 @@ import java.io.IOException;
 import java.util.HashMap;
 import java.util.Map;
 
-import constraints.Weather;
 import javafx.fxml.FXML;
 import javafx.scene.control.Slider;
 import javafx.scene.layout.VBox;
@@ -123,7 +122,6 @@ public class ControlPanelController {
      * @resets wizard parameters
      */
     private void resetWizard() {
-        values.compute(ControllerVariablesNames.NROADS, (key, val) -> val = (double) 0);
         values.compute(ControllerVariablesNames.NLANES, (key, val) -> val = (double) 0);
         values.compute(ControllerVariablesNames.WEATHERCONDITIONS, (key, val) -> val = (double) 0);
     }
@@ -154,11 +152,7 @@ public class ControlPanelController {
 
     public final void confirmWizardParameters(final ChoiceController controller) {
         sliderActivation(controller);
-        values.compute(ControllerVariablesNames.NROADS, (key, val) -> val = (double) controller.getNroads());
         values.compute(ControllerVariablesNames.NLANES, (key, val) -> val = (double) controller.getNlanes());
-        values.compute(ControllerVariablesNames.WEATHERCONDITIONS, (key, val) -> val = (double) (controller.getWeather() == Weather.SUNNY 
-                ? 1 : controller.getWeather() == Weather.CLOUDY 
-                ? 2 : 3));
         this.viewParam.setValues(values);
     }
 

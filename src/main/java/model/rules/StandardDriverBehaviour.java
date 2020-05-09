@@ -10,6 +10,7 @@ import java.util.Map.Entry;
 
 import static constraints.VehicleConstraints.CONST_ACCELERATION;
 import static constraints.VehicleConstraints.MAX_VELOCITY;
+import static model.entities.vehicle.Vehicle.Status;
 import model.ScenarioImpl;
 import model.entities.trafficlight.TrafficLight;
 import model.entities.trafficlight.TrafficLight.Phase;
@@ -31,7 +32,6 @@ public class StandardDriverBehaviour  extends AbstractDriverBehaviour implements
     private Map<Set<Vehicle>, LinkedList<Point>> carPaths;
     private TurningLeft turn;
 
-
     public StandardDriverBehaviour(final DriverSight sight) {
         this.sight = sight;
         this.setUpdater = new Update();
@@ -40,7 +40,6 @@ public class StandardDriverBehaviour  extends AbstractDriverBehaviour implements
         this.carPaths = new HashMap<>();
         this.turn = new TurningLeft();
     }
-
 
     public final void update(final Object object) {
         this.scenario =  (ScenarioImpl) object;
@@ -98,20 +97,20 @@ public class StandardDriverBehaviour  extends AbstractDriverBehaviour implements
     }
 
     private void move() { 
-        System.out.println("\n\n\nMovimento:");
         for (Vehicle v: vehicles) {
-            System.out.println("prima dell'azione: \n" + v.toString());
             for (Entry<Set<Vehicle>, LinkedList<Point>> entry: carPaths.entrySet()) {
                 if (entry.getKey().contains(v)) {
                     for (int i = 0; i < entry.getValue().size() - 1; i++) {
                         if (entry.getValue().get(i).equals(v.getPosition())) {
                             v.setPosition(entry.getValue().get(Math.min(entry.getValue().size() - 1, i + v.getVelocity())));
+                            if (v.getPosition().equals(entry.getValue().get(entry.getValue().size() - 1))) {
+                                v.setStatus(Status.EXITING);
+                            }
                             break;
                         }
                     }
                 }
             }
-            System.out.println("dopo azione:\n" + v.toString());
         }
 
         setUpdater.accept(getVehicles());

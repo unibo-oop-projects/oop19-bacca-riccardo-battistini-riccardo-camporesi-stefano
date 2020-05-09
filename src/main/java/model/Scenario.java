@@ -8,6 +8,8 @@ import controller.data.ScenarioData;
 import model.entities.trafficlight.TrafficLight;
 import model.entities.vehicle.Vehicle;
 import model.environment.Point;
+import model.environment.cell.Cell;
+import model.environment.grid.Grid;
 import model.observer.Observer;
 import model.rules.StandardDriverBehaviour;
 import model.rules.utils.RulesDatabase;
@@ -44,4 +46,6 @@ public interface Scenario {
     Point getCrossRoad();
 
     void initializeScenario();
+
+    Grid<Cell> getGrid();
 }

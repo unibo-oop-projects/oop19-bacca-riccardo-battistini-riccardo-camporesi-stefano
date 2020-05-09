@@ -1,6 +1,6 @@
 package model.rules.sight;
 
-import static constraints.GridConstraints.GRID_HEIGTH;
+import static constraints.GridConstraints.GRID_HEIGHT;
 import static constraints.GridConstraints.GRID_WIDTH;
 
 import java.util.HashSet;
@@ -44,25 +44,25 @@ public final class TurningLeft {
     public boolean turnLeft(final DirOfMovement sense, final Point destination) {
         switch (sense) {
         case NORTH_SOUTH:
-            if  (destination.equals(Point.of(GRID_WIDTH, GRID_HEIGTH))) {
+            if  (destination.equals(Point.of(GRID_WIDTH, GRID_HEIGHT))) {
                 return true;
             }
             return false;
 
         case SOUTH_NORTH:
-            if  (destination.equals(Point.of(0, (GRID_HEIGTH / 2) + 1))) {
+            if  (destination.equals(Point.of(0, (GRID_HEIGHT / 2) + 1))) {
                 return true;
             }
             return false;
 
         case EAST_WEST:
-            if  (destination.equals(Point.of(GRID_HEIGTH / 2, 0))) {
+            if  (destination.equals(Point.of(GRID_HEIGHT / 2, 0))) {
                 return true;
             }
             return false;
 
         case WEST_EAST:
-            if  (destination.equals(Point.of((GRID_WIDTH / 2) + 1, GRID_HEIGTH))) {
+            if  (destination.equals(Point.of((GRID_WIDTH / 2) + 1, GRID_HEIGHT))) {
                 return true;
             }
             return false;
@@ -87,16 +87,16 @@ public final class TurningLeft {
                     oppositeSense = set.stream()
                     .filter(x -> x.getSense().equals(findOpposite(vehicle.getSense())) 
                             &&  !x.getPosition().equals(vehicle.getPosition()) 
-                            && x.getPosition().getY() >= GRID_HEIGTH / 2
-                            && x.getPosition().getY() <= GRID_HEIGTH / 2 + 2)
+                            && x.getPosition().getY() >= GRID_HEIGHT / 2
+                            && x.getPosition().getY() <= GRID_HEIGHT / 2 + 2)
                     .collect(Collectors.toSet());
 
                 case SOUTH_NORTH:
                     oppositeSense = set.stream()
                     .filter(x -> x.getSense().equals(findOpposite(vehicle.getSense())) 
                             && !x.getPosition().equals(vehicle.getPosition()) 
-                            && x.getPosition().getY() <= GRID_HEIGTH / 2
-                            && x.getPosition().getX() >= GRID_HEIGTH / 2 - 2)
+                            && x.getPosition().getY() <= GRID_HEIGHT / 2
+                            && x.getPosition().getX() >= GRID_HEIGHT / 2 - 2)
                     .collect(Collectors.toSet());
 
                 case WEST_EAST:
