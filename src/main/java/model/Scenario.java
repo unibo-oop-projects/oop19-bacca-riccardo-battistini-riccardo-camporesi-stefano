@@ -22,7 +22,7 @@ public interface Scenario extends Observer {
     RulesDatabase getDatabase();
 
     void update(double deltaTime);
-    
+
     StandardDriverBehaviour getBehaviour();
 
     Set<Vehicle> getVehicles();
@@ -38,4 +38,6 @@ public interface Scenario extends Observer {
     ScenarioStatus getStatus();
 
     void setStatus(ScenarioStatus status);
+
+    Point getCrossRoad();
 }

@@ -6,6 +6,7 @@ import constraints.DirOfMovement;
 import model.environment.Point;
 import utils.counter.BoundedCounterImpl;
 import utils.counter.CounterImpl;
+import utils.counter.PhasedCounter;
 import utils.counter.PhasedCounterImpl;
 
 import static constraints.TrafficLightConstraints.*;
@@ -24,8 +25,8 @@ public final class TrafficLightImpl implements TrafficLight {
     private Point position;
     private DirOfMovement sense;
 
-    private TrafficLightImpl(final PhasedCounter<Phase> timer, final Point position, final DirOfMovement sense) {
-        this.phase = Phase.GREEN;
+    private TrafficLightImpl(final PhasedCounter<Phase> timer, final Point position, final DirOfMovement sense, final Phase phase) {
+        this.phase = phase;
         this.position = position;
         this.sense = sense;
         this.timer = timer;
@@ -36,15 +37,16 @@ public final class TrafficLightImpl implements TrafficLight {
      * order in which they should succeed according to the constraints of the model.
      * @param position
      * @param sense
+     * @param phase
      * @return a new {@link TrafficLight} which starting phase is Red.
      */
-    public static TrafficLightImpl createTrafficLight(final Point position, final DirOfMovement sense) {
+    public static TrafficLightImpl createTrafficLight(final Point position, final DirOfMovement sense, final Phase phase) {
         List<Pair<Phase, Integer>> phases =  List.of(
             Pair.of(Phase.GREEN, GREEN_DEFAULT_DURATION),
             Pair.of(Phase.YELLOW, YELLOW_DEFAULT_DURATION), 
             Pair.of(Phase.RED, RED_DEFAULT_DURATION));
 
-        return new TrafficLightImpl(new PhasedCounter<Phase>(phases, new BoundedCounterImpl(GREEN_DEFAULT_DURATION, new CounterImpl(0))), position, sense);
+        return new TrafficLightImpl(new PhasedCounterImpl<Phase>(phases, new BoundedCounterImpl(GREEN_DEFAULT_DURATION, new CounterImpl(0))), position, sense, phase);
     }
 
     /**

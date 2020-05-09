@@ -141,4 +141,9 @@ public class ScenarioImpl implements Scenario {
         updateStrategy.update();
     }
 
+    public final Point getCrossRoad() {
+        return this.factory.findCrossRoad(this.grid);
+    }
+
+
 }
