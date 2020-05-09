@@ -2,10 +2,10 @@ package model.entities.trafficlight;
 
 
 import constraints.DirOfMovement;
-import model.Entity;
 import model.environment.Point;
 
-public interface TrafficLight extends Entity {
+
+public interface TrafficLight extends TrafficLightObserver {
 
     /**
      * 
@@ -20,20 +20,16 @@ public interface TrafficLight extends Entity {
     Phase getStatus();
 
     /**
-     * switch the status of the traffic light following the sequence GREEN-YELLOW-RED.
-     */
-    void updateStatus();
-
-    /**
      * 
      * @param position where the stop line is located.
      */
     void setPosition(Point position);
 
+    Point getPosition();
 
-     DirOfMovement getSense();
+    DirOfMovement getSense();
 
-     void setSense(DirOfMovement sense);
+    void setSense(DirOfMovement sense);
 
  
 }
