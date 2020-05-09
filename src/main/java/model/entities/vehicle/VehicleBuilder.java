@@ -29,7 +29,7 @@ public final VehicleBuilder setSense(final DirOfMovement sense) {
 /**
  * 
  * @param status
- * @return
+ * @return new Vehicle
  */
 public VehicleBuilder setStatus(final Status status) {
     this.status = status;

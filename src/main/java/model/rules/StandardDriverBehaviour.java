@@ -10,23 +10,27 @@ import java.util.Map.Entry;
 
 import static constraints.VehicleConstraints.CONST_ACCELERATION;
 import static constraints.VehicleConstraints.MAX_VELOCITY;
+import static model.entities.vehicle.Vehicle.Status;
 import model.ScenarioImpl;
 import model.entities.trafficlight.TrafficLight;
-import model.entities.trafficlight.TrafficLight.Status;
+import model.entities.trafficlight.TrafficLight.Phase;
 import model.entities.vehicle.Vehicle;
 import model.environment.Point;
 import model.observer.Observer;
 import model.rules.sight.DriverSight;
+import model.rules.sight.TurningLeft;
 import model.rules.utils.Update;
 
 public class StandardDriverBehaviour  extends AbstractDriverBehaviour implements Observer {
 
     private DriverSight sight;
+
     private Update setUpdater;
     private ScenarioImpl scenario;
     private Set<Vehicle> vehicles;
     private Set<TrafficLight> trafficLights;
     private Map<Set<Vehicle>, LinkedList<Point>> carPaths;
+    private TurningLeft turn;
 
     public StandardDriverBehaviour(final DriverSight sight) {
         this.sight = sight;
@@ -34,6 +38,7 @@ public class StandardDriverBehaviour  extends AbstractDriverBehaviour implements
         this.vehicles = new HashSet<>();
         this.trafficLights = new HashSet<>();
         this.carPaths = new HashMap<>();
+        this.turn = new TurningLeft();
     }
 
     public final void update(final Object object) {
@@ -42,6 +47,7 @@ public class StandardDriverBehaviour  extends AbstractDriverBehaviour implements
         this.carPaths = scenario.getCarPaths();
         this.trafficLights = scenario.getTrafficLights();
         setUpdater.setScenario(this.scenario);
+        this.turn.setCarPaths(carPaths);
     }
 
 
@@ -56,8 +62,9 @@ public class StandardDriverBehaviour  extends AbstractDriverBehaviour implements
      */
     private void setVelocity() {
         for (Vehicle v: vehicles) {
-            Optional<Integer> distFromObstacle =  sight.getObstacle(v.getPosition(), v.getAreaOfControl(), v.getSense(), this.getVehicles());
-            Map<Status, Optional<Integer>> distFromTrafficLight = sight.getTrafficLightObstacle(v.getPosition(), v.getAreaOfControl(), v.getSense(), this.trafficLights);
+            Optional<Integer> distFromObstacle =  sight.getObstacle(v, this.getVehicles(), scenario.getCrossRoad(), turn);
+            Map<Phase, Optional<Integer>> distFromTrafficLight = sight.getTrafficLightObstacle(v.getPosition(), v.getAreaOfControl(), v.getSense(), this.trafficLights);
+
             if (distFromObstacle.isPresent() && !isPresent(distFromTrafficLight) || distFromObstacle.isPresent() && isPresent(distFromTrafficLight)) {
                 System.out.println("1");
                 v.setVelocity((distFromObstacle.get() < v.getVelocity()) 
@@ -65,7 +72,7 @@ public class StandardDriverBehaviour  extends AbstractDriverBehaviour implements
 
             } else if (distFromObstacle.isEmpty() && isPresent(distFromTrafficLight)) {
                 System.out.println("2");
-                if (getTrafficLightStatus(distFromTrafficLight).equals(Status.RED) || getTrafficLightStatus(distFromTrafficLight).equals(Status.YELLOW)) {
+                if (getTrafficLightStatus(distFromTrafficLight).equals(Phase.RED) || getTrafficLightStatus(distFromTrafficLight).equals(Phase.YELLOW)) {
                     v.setVelocity(getTrafficLightDistance(distFromTrafficLight).get() < v.getVelocity()
                             ?  Math.max(getTrafficLightDistance(distFromTrafficLight).get(), 0) : Math.min(v.getVelocity() + CONST_ACCELERATION, MAX_VELOCITY));
                 } else {
@@ -90,20 +97,20 @@ public class StandardDriverBehaviour  extends AbstractDriverBehaviour implements
     }
 
     private void move() { 
-        System.out.println("\n\n\nMovimento:");
         for (Vehicle v: vehicles) {
-            System.out.println("prima dell'azione: \n" + v.toString());
             for (Entry<Set<Vehicle>, LinkedList<Point>> entry: carPaths.entrySet()) {
                 if (entry.getKey().contains(v)) {
                     for (int i = 0; i < entry.getValue().size() - 1; i++) {
                         if (entry.getValue().get(i).equals(v.getPosition())) {
                             v.setPosition(entry.getValue().get(Math.min(entry.getValue().size() - 1, i + v.getVelocity())));
+                            if (v.getPosition().equals(entry.getValue().get(entry.getValue().size() - 1))) {
+                                v.setStatus(Status.EXITING);
+                            }
                             break;
                         }
                     }
                 }
             }
-            System.out.println("dopo azione:\n" + v.toString());
         }
 
         setUpdater.accept(getVehicles());

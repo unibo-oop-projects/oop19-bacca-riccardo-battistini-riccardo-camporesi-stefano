@@ -11,7 +11,11 @@ public final class RoadData {
     private int lanesNumber;
     private DirOfMovement sense;
 
-    private RoadData() { }
+    public RoadData(final String name, final int lanesNumber, final DirOfMovement sense) { 
+        this.name = name;
+        this.lanesNumber = lanesNumber;
+        this.sense = sense;
+    }
 
     public String getName() {
             return name;
@@ -41,19 +45,4 @@ public final class RoadData {
     public String toString() {
         return "RoadData [name=" + name + ", lanesNumber=" + lanesNumber + ", sense=" + sense + "]";
     }
-
-    /**
-     * @return a new RoadData instance
-     */
-    public static RoadData getInstance() {
-        return RoadDataHolder.INSTANCE;
-    }
-
-    /**
-     * @create a new RoadData instance
-     */
-    private static class RoadDataHolder {
-        private static final RoadData INSTANCE = new RoadData();
-    }
-
 }

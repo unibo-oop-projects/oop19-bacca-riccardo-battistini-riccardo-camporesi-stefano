@@ -6,7 +6,6 @@ import org.jgrapht.graph.DefaultWeightedEdge;
 import org.jgrapht.graph.SimpleDirectedWeightedGraph;
 
 import constraints.DirOfMovement;
-import constraints.Weather;
 import model.environment.Point;
 import model.environment.cell.Cell;
 import model.environment.cell.Cell.Type;
@@ -18,7 +17,7 @@ import model.environment.grid.Grid;
  */
 public class LaneImpl implements Lane {
 
-    private static final int WEIGHT = Weather.CLOUDY.getWeight();
+    private static final int WEIGHT = 1;
     private Point start;
     private Point end;
     private DirOfMovement sense;

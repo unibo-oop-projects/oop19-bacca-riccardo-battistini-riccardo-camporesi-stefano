@@ -13,8 +13,7 @@ public interface Vehicle {
  * 
  */
 enum Status {
-
-  RUNNING, IDLE
+  RUNNING, IDLE, ENTERING, EXTERTING
 }
 
 /**

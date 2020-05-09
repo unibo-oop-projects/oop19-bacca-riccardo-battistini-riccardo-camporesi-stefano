@@ -13,6 +13,7 @@ import model.environment.grid.Grid;
 import model.observer.Observer;
 import model.rules.StandardDriverBehaviour;
 import model.rules.utils.RulesDatabase;
+import view.utils.ControllerVariablesNames;
 
 public interface Scenario {
 
@@ -24,7 +25,7 @@ public interface Scenario {
 
     RulesDatabase getDatabase();
 
-    void update(double deltaTime);
+    void update(double deltaTime, Map<ControllerVariablesNames, Double> parameters);
 
     StandardDriverBehaviour getBehaviour();
 
@@ -41,6 +42,8 @@ public interface Scenario {
     ScenarioStatus getStatus();
 
     void setStatus(ScenarioStatus status);
+
+    Point getCrossRoad();
 
     void initializeScenario();
 

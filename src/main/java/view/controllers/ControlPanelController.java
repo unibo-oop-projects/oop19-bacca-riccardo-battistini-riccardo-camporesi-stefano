@@ -4,7 +4,6 @@ import java.io.IOException;
 import java.util.HashMap;
 import java.util.Map;
 
-import constraints.Weather;
 import javafx.fxml.FXML;
 import javafx.scene.control.Slider;
 import javafx.scene.layout.VBox;
@@ -34,8 +33,6 @@ public class ControlPanelController {
     private Slider maxVel;
     @FXML
     private Slider greenLight;
-    @FXML
-    private Slider redLight;
 
     private Map<ControllerVariablesNames, Double> values = new HashMap<>();
 
@@ -55,7 +52,6 @@ public class ControlPanelController {
         this.east.setDisable(flag);
         this.maxVel.setDisable(flag);
         this.greenLight.setDisable(flag);
-        this.redLight.setDisable(flag);
     }
 
 
@@ -104,13 +100,6 @@ public class ControlPanelController {
         this.viewParam.setValues(values);
     }
 
-    @FXML
-    public final void setRedLight() {
-        values.compute(ControllerVariablesNames.REDLIGHT, (key, val) -> val = redLight.getValue());
-
-        this.viewParam.setValues(values);
-    }
-
     /**
      * @resets all the parameters about the simulation
      */
@@ -125,7 +114,6 @@ public class ControlPanelController {
         west.setValue(0);
         maxVel.setValue(0);
         greenLight.setValue(0);
-        redLight.setValue(0);
 
         this.viewParam.setValues(values);
     }
@@ -134,7 +122,6 @@ public class ControlPanelController {
      * @resets wizard parameters
      */
     private void resetWizard() {
-        values.compute(ControllerVariablesNames.NROADS, (key, val) -> val = (double) 0);
         values.compute(ControllerVariablesNames.NLANES, (key, val) -> val = (double) 0);
         values.compute(ControllerVariablesNames.WEATHERCONDITIONS, (key, val) -> val = (double) 0);
     }
@@ -165,11 +152,7 @@ public class ControlPanelController {
 
     public final void confirmWizardParameters(final ChoiceController controller) {
         sliderActivation(controller);
-        values.compute(ControllerVariablesNames.NROADS, (key, val) -> val = (double) controller.getNroads());
         values.compute(ControllerVariablesNames.NLANES, (key, val) -> val = (double) controller.getNlanes());
-        values.compute(ControllerVariablesNames.WEATHERCONDITIONS, (key, val) -> val = (double) (controller.getWeather() == Weather.SUNNY 
-                ? 1 : controller.getWeather() == Weather.CLOUDY 
-                ? 2 : 3));
         this.viewParam.setValues(values);
     }
 

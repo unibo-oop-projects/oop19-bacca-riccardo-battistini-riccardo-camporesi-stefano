@@ -15,6 +15,8 @@ import model.rules.StandardDriverBehaviour;
 import model.rules.sight.DriverSight;
 import model.rules.utils.RulesDatabase;
 import utils.Log;
+import view.View;
+import view.utils.ControllerVariablesNames;
 import model.entities.road.Road;
 import model.entities.trafficlight.TrafficLight;
 import model.entities.vehicle.Vehicle;
@@ -54,7 +56,7 @@ public class ScenarioImpl implements Scenario {
     @Override
     public final void createEntities() {
         this.factory.check();
-        this.grid = this.factory.createGrid(GRID_WIDTH, GRID_HEIGTH);
+        this.grid = this.factory.createGrid(GRID_WIDTH, GRID_HEIGHT);
         this.roads = this.factory.createRoads(infoScenario.getRoads(), grid);
         this.mergedLane = this.factory.createGraph(roads);
         this.vehicles = this.factory.createVehicles(infoScenario.getVehicles(), roads);
@@ -137,9 +139,13 @@ public class ScenarioImpl implements Scenario {
      * 
      */
     @Override
-    public void update(final double deltaTime) {
+    public void update(final double deltaTime, final Map<ControllerVariablesNames, Double> parameters) {
         Log.getConsoleLogger().debug("{} time passed since the last update", deltaTime);
         updateStrategy.update();
+    }
+
+    public final Point getCrossRoad() {
+        return this.factory.findCrossRoad(this.grid);
     }
 
     @Override
@@ -160,6 +166,13 @@ public class ScenarioImpl implements Scenario {
     @Override
     public Grid<Cell> getGrid() {
         return grid;
+    }
+    
+    /**
+     * @return the factory
+     */
+    public EntityFactory getFactory() {
+        return factory;
     }
 
 }
