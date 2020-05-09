@@ -7,7 +7,7 @@ import model.environment.Point;
 /**
  * 
  */
-public interface Vehicle extends Entity {
+public interface Vehicle {
 
 /**
  * 
@@ -33,6 +33,8 @@ int getAreaOfControl();
  * @param pos
  */
 void setPosition(Point pos);
+
+Point getPosition();
 
 /**
  * 

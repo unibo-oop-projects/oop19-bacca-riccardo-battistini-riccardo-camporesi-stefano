@@ -1,20 +1,20 @@
 package view.controllers;
 
 import java.net.URL;
-import java.util.LinkedList;
-import java.util.List;
 import java.util.Map;
-import java.util.Objects;
 import java.util.ResourceBundle;
+import java.util.Set;
 
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
+import model.entities.trafficlight.TrafficLight;
+import model.entities.vehicle.Vehicle;
+import model.environment.cell.Cell;
+import model.environment.grid.Grid;
 import view.View;
 import view.mediator.ControllerMediator;
 import view.utils.ControllerVariablesNames;
 import view.utils.ViewParameters;
-import view.utils.observer.Observer;
-import view.utils.observer.ViewSubject;
 
 /**
  * The Controller of the main scene.
@@ -29,7 +29,7 @@ import view.utils.observer.ViewSubject;
  * This class has a reference to the view, by which it is observed and to which sends updates
  * whenever a parameter in the GUI is changed.
  */
-public class UIController implements Initializable, ViewSubject {
+public class UIController implements Initializable {
 
     @FXML
     private ControlPanelController settingsController;
@@ -40,7 +40,7 @@ public class UIController implements Initializable, ViewSubject {
     @FXML
     private SimTabController simTabController;
 
-    private ViewParameters viewParam = new ViewParameters(this);
+    private final ViewParameters viewParam = new ViewParameters(this);
     private View view;
 
     /**
@@ -52,7 +52,7 @@ public class UIController implements Initializable, ViewSubject {
     public void initialize(final URL location, final ResourceBundle resources) {
         this.menuController.setViewParam(viewParam);
         this.settingsController.setViewParam(viewParam);
-        this.simTabController.setViewParam(viewParam);
+        //this.simTabController.setViewParam(viewParam);
         ControllerMediator.getInstance().registerMenuBarController(menuController);
         ControllerMediator.getInstance().registerControlPanelController(settingsController);
         ControllerMediator.getInstance().registerUIController(this);
@@ -60,7 +60,6 @@ public class UIController implements Initializable, ViewSubject {
 
     public final void initUIController(final View view) {
         this.view = view;
-        this.register(view);
     }
 
     /**
@@ -72,51 +71,25 @@ public class UIController implements Initializable, ViewSubject {
         settingsController.getControls().setDisable(false);
     }
 
-    /**
-     * Adds a new observer to the list of observers of this class.
-     * @param obj
-     */
-    public final void register(final Observer obj) {
-        Objects.requireNonNull(obj);
-        this.observers.add(obj);
-    }
-
-    /**
-     * @param obj
-     */
-    public final void unregister(final Observer obj) {
-        observers.remove(obj);
-    }
-
-    /**
-     * this method notify observers to update.
-     */
-    public final void notifyObservers() {
-        this.observers.forEach(x -> x.update());
+    public final void loadBackground(final Grid<Cell> grid) {
+        simTabController.renderBackground(grid);
     }
 
     /**
      * @return values instance
-     * @param obj
      */
-    public final Map<ControllerVariablesNames, Double> getUpdate(final Observer obj) {
+    public final Map<ControllerVariablesNames, Double> getUpdate() {
         return viewParam.getValues();
     }
 
     /**
      * Tells the SimTab to render the current status of the simulation,
      * called by View.
+     * @param vehicles
+     * @param trafficLights
      */
-    public final void render() {
-        // TODO
-    }
-
-    /**
-     * Tells the SimTab to render the current status of the simulation,
-     * called by View.
-     */
-    public final void render() {
-        // TODO
+    public final void render(final Set<Vehicle> vehicles, final Set<TrafficLight> trafficLights) {
+        simTabController.updateFrame(vehicles, trafficLights);
     }
 
 }

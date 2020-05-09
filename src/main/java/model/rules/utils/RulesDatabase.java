@@ -30,7 +30,6 @@ public class RulesDatabase implements Subject {
         observers.remove(obj);
     }
 
-
     public final void notifyObservers() {
         observers.forEach(x -> x.update(this.scenario));
     }
