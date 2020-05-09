@@ -1,21 +1,12 @@
 package model.entities.road;
 
-import java.util.HashMap;
-import java.util.HashSet;
 import java.util.LinkedList;
 import java.util.List;
-import java.util.Map;
-import java.util.Set;
-import java.util.stream.IntStream;
 
 import constraints.DirOfMovement;
 import controller.data.RoadData;
-import model.entities.lane.Lane;
-import model.entities.lane.LaneImpl;
 import model.environment.Point;
 import model.environment.cell.Cell;
-import model.environment.cell.CellImpl;
-import model.environment.cell.Cell.Type;
 import model.environment.grid.Grid;
 
 /**
@@ -23,11 +14,10 @@ import model.environment.grid.Grid;
  */
 public class OneWayRoad extends NWayRoad {
 
-    private RoadData info;
-    private List<Point> startPoint;
-    private List<Point> endPoint;
-    private Grid<Cell> grid;
-  
+    private final RoadData info;
+    private final List<Point> startPoint;
+    private final List<Point> endPoint;
+    private final Grid<Cell> grid;
 
     /**
      *
@@ -51,19 +41,23 @@ public class OneWayRoad extends NWayRoad {
 
         switch (sense) {
 
-        case WEST_EAST : this.startPoint.add(Point.of(0, this.distanceRow()));
-        break;
+        case WEST_EAST:
+            this.startPoint.add(Point.of(0, this.distanceRow()));
+            break;
 
-        case EAST_WEST : this.startPoint.add(Point.of(grid.getNumberColumns() - 1, this.distanceRow())); 
-        break;
+        case EAST_WEST:
+            this.startPoint.add(Point.of(this.grid.getNumberColumns() - 1, this.distanceRow()));
+            break;
 
-        case NORTH_SOUTH : this.startPoint.add(Point.of(this.distanceCol(), grid.getNumberRows() - 1));
-        break;
+        case NORTH_SOUTH:
+            this.startPoint.add(Point.of(this.distanceCol(), this.grid.getNumberRows() - 1));
+            break;
 
-        case SOUTH_NORTH : this.startPoint.add(Point.of(this.distanceCol(), 0));
+        case SOUTH_NORTH:
+            this.startPoint.add(Point.of(this.distanceCol(), 0));
 
         default:
-        break;
+            break;
         }
         return this.startPoint;
     }
@@ -76,18 +70,22 @@ public class OneWayRoad extends NWayRoad {
 
         switch (sense) {
 
-            case WEST_EAST : this.endPoint.add(Point.of(grid.getNumberColumns() - 1, this.distanceRow()));
+        case WEST_EAST:
+            this.endPoint.add(Point.of(this.grid.getNumberColumns() - 1, this.distanceRow()));
             break;
 
-            case EAST_WEST : this.endPoint.add(Point.of(0, this.distanceRow())); 
-            break;
- 
-            case NORTH_SOUTH : this.endPoint.add(Point.of(this.distanceCol(), 0));
+        case EAST_WEST:
+            this.endPoint.add(Point.of(0, this.distanceRow()));
             break;
 
-            case SOUTH_NORTH : this.endPoint.add(Point.of(this.distanceCol(), grid.getNumberRows() - 1));
+        case NORTH_SOUTH:
+            this.endPoint.add(Point.of(this.distanceCol(), 0));
+            break;
 
-            default:
+        case SOUTH_NORTH:
+            this.endPoint.add(Point.of(this.distanceCol(), this.grid.getNumberRows() - 1));
+
+        default:
             break;
         }
         return this.endPoint;
