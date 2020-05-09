@@ -3,7 +3,7 @@ package view.utils.images;
 import static view.utils.ViewConstraints.IMAGE_PATH;
 
 /**
- *  This enumeration lists the type of icons that the application will recognize.
+ * This enumeration lists the type of icons that the application will recognize.
  */
 public enum Icons {
     /**
@@ -27,8 +27,9 @@ public enum Icons {
         this.path = path;
     }
 
-     /**
+    /**
      * Returns the path for the icon stored on the disk.
+     * 
      * @return the path.
      */
     public String getPath() {

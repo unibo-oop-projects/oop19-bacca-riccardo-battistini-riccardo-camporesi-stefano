@@ -1,13 +1,12 @@
 package model.entities.trafficlight;
 
-import model.observer.Subject;
-
-public interface PhaseManager<T> extends Subject {
+public interface PhaseManager<T> extends TrafficLightSubject {
 
     /**
-     * Tells the phaseManager that a slice of time is passed.
-     * Eventually the phase manager will update the phase of each
-     * TrafficLight that is currently observing. 
+     * Tells the phaseManager that a slice of time is passed. Eventually the phase
+     * manager will update the phase of each TrafficLight that is currently
+     * observing.
      */
     void update();
+
 }

@@ -3,21 +3,22 @@ package view.utils.images;
 import static view.utils.ViewConstraints.IMAGE_PATH;
 
 /**
- * This enum lists the type of tiles, available to create the background, that the application will recognize.
+ * This enum lists the type of tiles, available to create the background, that
+ * the application will recognize.
  */
 public enum Tiles {
     /**
-     * 
+     *
      */
     ROAD("tiles/road.png"),
 
     /**
-     * 
+     *
      */
     ROAD_BORDER("tiles/road_border.png"),
 
     /**
-     * 
+     *
      */
     GRASS("tiles/grass.png");
 
@@ -27,8 +28,9 @@ public enum Tiles {
         this.path = path;
     }
 
-     /**
+    /**
      * Returns the path for the tile stored on the disk.
+     * 
      * @return the path.
      */
     public String getPath() {

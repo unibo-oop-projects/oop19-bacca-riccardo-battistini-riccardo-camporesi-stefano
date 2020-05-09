@@ -12,9 +12,10 @@ public class StageFactory {
     public final StageLoader wizardLoader() throws IOException {
         return new StageLoader() {
 
+            @Override
             public void load() throws IOException {
-                Parent root = FXMLLoader.load(ClassLoader.getSystemResource("layouts/choiceDialog.fxml"));
-                Stage choiceStage = new Stage();
+                final Parent root = FXMLLoader.load(ClassLoader.getSystemResource("layouts/choiceDialog.fxml"));
+                final Stage choiceStage = new Stage();
                 choiceStage.setTitle("Please select those parameters");
                 choiceStage.setScene(new Scene(root, choiceStage.getHeight(), choiceStage.getWidth()));
                 choiceStage.setResizable(false);
@@ -24,12 +25,3 @@ public class StageFactory {
     }
 
 }
-
-
-
-
-
-
-
-
-

@@ -3,47 +3,47 @@ package view.utils;
 public enum ControllerVariablesNames {
 
     /**
-     * 
+     *
      */
     NORTH,
 
     /**
-     * 
+     *
      */
     SOUTH,
 
     /**
-     * 
+     *
      */
     EAST,
 
     /**
-     * 
+     *
      */
     WEST,
 
     /**
-     * 
+     *
      */
     MAXVEL,
 
     /**
-     * 
+     *
      */
     GREENLIGHT,
 
     /**
-     * 
+     *
      */
     REDLIGHT,
 
     /**
-     * 
+     *
      */
     DYNAMICLIGHT,
 
     /**
-     * 
+     *
      */
     NLANES,
 
@@ -53,7 +53,7 @@ public enum ControllerVariablesNames {
     WEATHERCONDITIONS,
 
     /**
-     * 
+     *
      */
     SIMULATIONSTAT;
 }

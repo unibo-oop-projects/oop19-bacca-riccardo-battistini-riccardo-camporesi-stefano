@@ -42,5 +42,6 @@ public final class ScenarioConstraints {
      */
     public static final int MAX_LANES_PER_ROAD = 2;
 
-    private ScenarioConstraints() { }
+    private ScenarioConstraints() {
+    }
 }

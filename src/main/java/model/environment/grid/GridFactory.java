@@ -3,7 +3,7 @@ package model.environment.grid;
 public interface GridFactory {
 
     /**
-     * 
+     *
      * @param <T>
      * @param rows
      * @param columns

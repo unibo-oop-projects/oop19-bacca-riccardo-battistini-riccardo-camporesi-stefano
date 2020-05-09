@@ -17,18 +17,18 @@ import model.environment.cell.Cell.Type;
 import model.environment.grid.Grid;
 
 /**
- * 
+ *
  */
-public class OneWayRoad extends NWayRoad  {
+public class OneWayRoad extends NWayRoad {
 
-    private RoadData info;
+    private final RoadData info;
     private Point startPoint;
     private Point endPoint;
-    private Grid<Cell> grid;
-    private Map<String, Set<Lane>> road;
+    private final Grid<Cell> grid;
+    private final Map<String, Set<Lane>> road;
 
     /**
-     * 
+     *
      * @param sd1
      * @param grid
      */
@@ -38,52 +38,60 @@ public class OneWayRoad extends NWayRoad  {
         this.grid = grid;
         this.road = new HashMap<>();
     }
- 
+
     /**
-     * 
+     *
      * @param sense: the sense of the lane
      */
     private void findStart(final DirOfMovement sense) {
 
         switch (sense) {
 
-        case WEST_EAST : this.startPoint = Point.of(0, this.distanceRow());
-        break;
+        case WEST_EAST:
+            this.startPoint = Point.of(0, this.distanceRow());
+            break;
 
-        case EAST_WEST : this.startPoint = Point.of(grid.getNumberColumns() - 1, this.distanceRow()); 
-        break;
+        case EAST_WEST:
+            this.startPoint = Point.of(this.grid.getNumberColumns() - 1, this.distanceRow());
+            break;
 
-        case NORTH_SOUTH : this.startPoint = Point.of(this.distanceCol(), grid.getNumberRows() - 1);
-        break;
+        case NORTH_SOUTH:
+            this.startPoint = Point.of(this.distanceCol(), this.grid.getNumberRows() - 1);
+            break;
 
-        case SOUTH_NORTH : this.startPoint = Point.of(this.distanceCol(), 0);
+        case SOUTH_NORTH:
+            this.startPoint = Point.of(this.distanceCol(), 0);
 
         default:
             this.startPoint = null;
-        break;
+            break;
         }
     }
 
     /**
-     * @param sense: the sense of the lane 
+     * @param sense: the sense of the lane
      */
     private void findEnd(final DirOfMovement sense) {
 
         switch (sense) {
 
-            case WEST_EAST : this.endPoint = Point.of(grid.getNumberColumns() - 1, this.distanceRow());
-            break;
-    
-            case EAST_WEST : this.endPoint = Point.of(0, this.distanceRow()); 
-            break;
- 
-            case NORTH_SOUTH : this.endPoint = Point.of(this.distanceCol(), 0);
+        case WEST_EAST:
+            this.endPoint = Point.of(this.grid.getNumberColumns() - 1, this.distanceRow());
             break;
 
-            case SOUTH_NORTH : this.endPoint = Point.of(this.distanceCol(), grid.getNumberRows() - 1);
+        case EAST_WEST:
+            this.endPoint = Point.of(0, this.distanceRow());
+            break;
 
-            default:
-                this.endPoint = null;
+        case NORTH_SOUTH:
+            this.endPoint = Point.of(this.distanceCol(), 0);
+            break;
+
+        case SOUTH_NORTH:
+            this.endPoint = Point.of(this.distanceCol(), this.grid.getNumberRows() - 1);
+
+        default:
+            this.endPoint = null;
             break;
         }
 
@@ -92,15 +100,16 @@ public class OneWayRoad extends NWayRoad  {
     /**
      * Method to create a road with 1 lane.
      */
+    @Override
     public void createRoad() {
-        Set<Lane> lanes = new HashSet<>();
+        final Set<Lane> lanes = new HashSet<>();
 
-        this.findStart(info.getSense());
-        this.findEnd(info.getSense());
+        this.findStart(this.info.getSense());
+        this.findEnd(this.info.getSense());
         this.setCell();
-        Lane lane = new LaneImpl(startPoint, endPoint, grid);
+        final Lane lane = new LaneImpl(this.startPoint, this.endPoint, this.grid);
         lanes.add(lane);
-        this.road.put(info.getName(), lanes);
+        this.road.put(this.info.getName(), lanes);
 
     }
 
@@ -109,23 +118,22 @@ public class OneWayRoad extends NWayRoad  {
      */
     private void setCell() {
 
-        if (info.getSense().equals(DirOfMovement.EAST_WEST) || info.getSense().equals(DirOfMovement.WEST_EAST)) {
-            grid.setRow(startPoint.getY(), new CellImpl(Type.SIMPLE));
-            IntStream.range(0, grid.getNumberColumns()).boxed().forEach(x -> {
-               grid.getElement(Point.of(x, startPoint.getY())).setPosition(Point.of(x, startPoint.getY()));
+        if (this.info.getSense().equals(DirOfMovement.EAST_WEST) || this.info.getSense().equals(DirOfMovement.WEST_EAST)) {
+            this.grid.setRow(this.startPoint.getY(), new CellImpl(Type.SIMPLE));
+            IntStream.range(0, this.grid.getNumberColumns()).boxed().forEach(x -> {
+                this.grid.getElement(Point.of(x, this.startPoint.getY())).setPosition(Point.of(x, this.startPoint.getY()));
             });
-        }
-        else {
-            grid.setColumn(startPoint.getX(), new CellImpl(Type.SIMPLE));
-            IntStream.range(0, grid.getNumberRows()).boxed().forEach(y -> {
-                grid.getElement(Point.of(startPoint.getX(), y)).setPosition(Point.of(startPoint.getX(), y));
-             });
+        } else {
+            this.grid.setColumn(this.startPoint.getX(), new CellImpl(Type.SIMPLE));
+            IntStream.range(0, this.grid.getNumberRows()).boxed().forEach(y -> {
+                this.grid.getElement(Point.of(this.startPoint.getX(), y)).setPosition(Point.of(this.startPoint.getX(), y));
+            });
         }
     }
 
     /**
-    *  {@inheritDoc}
-    */
+     * {@inheritDoc}
+     */
     @Override
     public Map<String, Set<Lane>> getRoads() {
         return this.road;

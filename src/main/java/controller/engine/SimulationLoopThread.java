@@ -24,8 +24,10 @@ public final class SimulationLoopThread extends Thread implements SimulationLoop
     }
 
     /**
-     * Static factory to create the simulation loop, cannot be instantiated outside package controller.
-     * @param view the view of the application
+     * Static factory to create the simulation loop, cannot be instantiated outside
+     * package controller.
+     * 
+     * @param view     the view of the application
      * @param scenario the current loaded scenario
      * @return the new thread that performs the loop
      */
@@ -49,7 +51,8 @@ public final class SimulationLoopThread extends Thread implements SimulationLoop
         if (dt < MS_BETWEEN_FRAMES) {
             try {
                 Thread.sleep(MS_BETWEEN_FRAMES - dt);
-            } catch (InterruptedException ex) { }
+            } catch (InterruptedException ex) {
+            }
         }
     }
 
@@ -62,7 +65,8 @@ public final class SimulationLoopThread extends Thread implements SimulationLoop
         while (this.paused) {
             try {
                 this.wait();
-            } catch (InterruptedException e) { }
+            } catch (InterruptedException e) {
+            }
         }
     }
 

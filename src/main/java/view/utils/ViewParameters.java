@@ -3,8 +3,6 @@ package view.utils;
 import java.util.HashMap;
 import java.util.Map;
 
-import view.controllers.UIController;
-
 /**
  * Forse questa classe potrebbe essere osservata da UIController?
  */
@@ -14,9 +12,9 @@ public final class ViewParameters {
     private Map<ControllerVariablesNames, Double> values;
 
     /**
-     * @param controller
+     *
      */
-    public ViewParameters(final UIController controller) {
+    public ViewParameters() {
         // this.controller = controller;
         this.values = new HashMap<>();
     }
@@ -25,7 +23,7 @@ public final class ViewParameters {
      * @return the values
      */
     public Map<ControllerVariablesNames, Double> getValues() {
-        return values;
+        return this.values;
     }
 
     /**

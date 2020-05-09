@@ -1,6 +1,5 @@
 package model.rules;
 
-
 public interface DriverBehaviour {
 
     /**

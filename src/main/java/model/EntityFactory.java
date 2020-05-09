@@ -16,6 +16,8 @@ import org.jgrapht.Graphs;
 import org.jgrapht.alg.DijkstraShortestPath;
 import org.jgrapht.graph.DefaultWeightedEdge;
 import org.jgrapht.graph.SimpleDirectedWeightedGraph;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 import constraints.DirOfMovement;
 import controller.data.RoadData;
@@ -35,12 +37,15 @@ import model.environment.cell.Cell.Type;
 import model.environment.grid.Grid;
 import model.environment.grid.GridFactory;
 import model.environment.grid.GridFactoryImpl;
-import utils.Log;
 
 /**
- * This class's purpose is to create the entities necessary for the creation of a BasicScenario.
+ * This class's purpose is to create the entities necessary for the creation of
+ * a BasicScenario.
  */
 public class EntityFactory {
+
+    private static final Logger LOGGER = LoggerFactory.getLogger(EntityFactory.class);
+
     private boolean checkGrid;
     private boolean checkRoads;
     private boolean checkGraph;
@@ -57,229 +62,226 @@ public class EntityFactory {
         this.checkVehicles = false;
     }
 
-   /**
-    * 
-    * @param gridWidth the width of the grid
-    * @param gridHeight the height of the grid
-    * @return the grid
-    */
+    /**
+     *
+     * @param gridWidth  the width of the grid
+     * @param gridHeight the height of the grid
+     * @return the grid
+     */
     public Grid<Cell> createGrid(final int gridWidth, final int gridHeight) {
-        GridFactory factory = new GridFactoryImpl();
+        final GridFactory factory = new GridFactoryImpl();
         this.checkGrid = true;
         return factory.create(gridWidth, gridHeight);
     }
 
     /**
-     * 
+     *
      * @param allRoads all the info of the roads
-     * @param grid grid where road are created
+     * @param grid     grid where road are created
      * @return create all the Roads
      */
     public Set<Road> createRoads(final Set<RoadData> allRoads, final Grid<Cell> grid) {
-         Set<Road> roads = new HashSet<>();
+        final Set<Road> roads = new HashSet<>();
 
-         if (this.checkGrid) {
- 
-              for (RoadData road : allRoads) {
-                 switch (road.getLanesNumber()) {
+        if (this.checkGrid) {
 
-                 case 1 : Road r1 = new OneWayRoad(road, grid);
-                          r1.createRoad(); 
-                          roads.add(r1);
-                 break;
+            for (final RoadData road : allRoads) {
+                switch (road.getLanesNumber()) {
 
-                 case 2 : Road r2 = new TwoWayRoad(road, grid);
-                          r2.createRoad();
-                          roads.add(r2);
-                 break;
+                case 1:
+                    final Road r1 = new OneWayRoad(road, grid);
+                    r1.createRoad();
+                    roads.add(r1);
+                    break;
+
+                case 2:
+                    final Road r2 = new TwoWayRoad(road, grid);
+                    r2.createRoad();
+                    roads.add(r2);
+                    break;
 
                 default:
                     break;
-                 }
-              }
-              this.checkRoads = true;
-         } else {
-             throw new IllegalStateException("Grid has not yet been created!");
-         }
-              return roads;
+                }
+            }
+            this.checkRoads = true;
+        } else {
+            throw new IllegalStateException("Grid has not yet been created!");
+        }
+        return roads;
     }
 
     /**
-     * 
-     * @param roads a set of all roads 
+     *
+     * @param roads a set of all roads
      * @return merge all lanes in one graphs
      */
     public SimpleDirectedWeightedGraph<Cell, DefaultWeightedEdge> createGraph(final Set<Road> roads) {
-        SimpleDirectedWeightedGraph<Cell, DefaultWeightedEdge> lanes = new SimpleDirectedWeightedGraph<Cell, DefaultWeightedEdge>(DefaultWeightedEdge.class);
+        final SimpleDirectedWeightedGraph<Cell, DefaultWeightedEdge> lanes = new SimpleDirectedWeightedGraph<Cell, DefaultWeightedEdge>(
+                DefaultWeightedEdge.class);
 
         if (this.checkRoads) {
 
-            roads.stream().flatMap(i -> i.getRoads().entrySet().stream())
-                          .flatMap(j -> j.getValue().stream())
-                          .forEach(k -> Graphs.addGraph(lanes, k.getLane()));
+            roads.stream().flatMap(i -> i.getRoads().entrySet().stream()).flatMap(j -> j.getValue().stream())
+                    .forEach(k -> Graphs.addGraph(lanes, k.getLane()));
 
             this.checkGraph = true;
         } else {
-            Log.getConsoleLogger().error("Roads have not yet been created!", new IllegalStateException());
+            LOGGER.error("Roads have not yet been created!", new IllegalStateException());
         }
 
         return lanes;
     }
 
-   /**
-    * 
-    * @param vehicles all the info of the vehicles
-    * @param roads all roads built
-    * @return create all vehicles
-    */
+    /**
+     *
+     * @param vehicles all the info of the vehicles
+     * @param roads    all roads built
+     * @return create all vehicles
+     */
     public Set<Vehicle> createVehicles(final Set<VehicleGroupData> vehicles, final Set<Road> roads) {
-         Set<Vehicle> totalVehicles = new HashSet<>();
-         List<Point> endPoints = this.findEnd(roads);
-         Point start;
-         Random r = new Random();
-         queue = new VehicleQueueImpl();
+        final Set<Vehicle> totalVehicles = new HashSet<>();
+        final List<Point> endPoints = this.findEnd(roads);
+        Point start;
+        final Random r = new Random();
+        this.queue = new VehicleQueueImpl();
 
         if (this.checkGraph) {
-            for (VehicleGroupData v : vehicles) {
-              start = this.findStart(v, roads);
-              totalVehicles.addAll(this.createSetVehicles(v, start, endPoints.get(r.nextInt(endPoints.size()))));
-              queue.attachToLane(totalVehicles, roads);
+            for (final VehicleGroupData v : vehicles) {
+                start = this.findStart(v, roads);
+                totalVehicles.addAll(this.createSetVehicles(v, start, endPoints.get(r.nextInt(endPoints.size()))));
+                this.queue.attachToLane(totalVehicles, roads);
             }
             this.checkVehicles = true;
         } else {
-           throw new IllegalStateException("Lanes haven't yet been merged!");
-       }
-       return totalVehicles;
+            throw new IllegalStateException("Lanes haven't yet been merged!");
+        }
+        return totalVehicles;
     }
 
     /**
-     * 
+     *
      * @param vehicles info of a group of vehicles
-     * @param roads all roads built
+     * @param roads    all roads built
      * @return a set of vehicle built
      */
     private Set<Vehicle> createSetVehicles(final VehicleGroupData vehicles, final Point start, final Point end) {
-        Set<Vehicle> vehiclesSet = new HashSet<>();
-        Point departure = start;
-        Point destination = end;
+        final Set<Vehicle> vehiclesSet = new HashSet<>();
+        final Point departure = start;
+        final Point destination = end;
 
-       for (int i = 0; i < vehicles.getNumber(); i++) { 
-           vehiclesSet.add(new VehicleBuilder()
-                      .setVelocity(MIN_VELOCITY + 1)
-                      .setAreaOfControl(AREA_OF_CONTROL)
-                      .setSense(vehicles.getSense())
-                      .setStatus(Status.ENTERING)
-                      .setDeparture(departure.getX(), departure.getY())
-                      .setDestination(destination.getX(), destination.getY())
-                      .build());
-            }
+        for (int i = 0; i < vehicles.getNumber(); i++) {
+            vehiclesSet.add(new VehicleBuilder().setVelocity(MIN_VELOCITY + 1).setAreaOfControl(AREA_OF_CONTROL)
+                    .setSense(vehicles.getSense()).setStatus(Status.ENTERING)
+                    .setDeparture(departure.getX(), departure.getY())
+                    .setDestination(destination.getX(), destination.getY()).build());
+        }
         return vehiclesSet;
     }
 
     /**
-     * 
+     *
      * @param mergedLane the final Graph Lane
      * @param grid
      * @param vehicle
      * @param carPath
      */
-    public void setVehiclesPath(final Vehicle vehicle, final Map<Set<Vehicle>, LinkedList<Point>> carPath, final SimpleDirectedWeightedGraph<Cell, DefaultWeightedEdge> mergedLane, final Grid<Cell> grid) {
-        Set<Vehicle> list = new HashSet<>();
+    public void setVehiclesPath(final Vehicle vehicle, final Map<Set<Vehicle>, LinkedList<Point>> carPath,
+            final SimpleDirectedWeightedGraph<Cell, DefaultWeightedEdge> mergedLane, final Grid<Cell> grid) {
+        final Set<Vehicle> list = new HashSet<>();
         boolean added = false;
 
         if (this.checkVehicles) {
-               if (carPath.isEmpty()) {
-                   list.add(vehicle);
-                   carPath.put(list,  this.findNewPath(vehicle, mergedLane, grid));
-               }
-               else {
-                   for (Entry<Set<Vehicle>, LinkedList<Point>> entry: carPath.entrySet()) {
-                       if (entry.getValue().getFirst().equals(vehicle.getDeparture()) && entry.getValue().getLast().equals(vehicle.getDestination())) {
-                           entry.getKey().add(vehicle);
-                           added = true;
-                       }
-                   }
-                   if (!added) {
-                       list.add(vehicle);
-                       carPath.put(list, new LinkedList<>(this.findNewPath(vehicle, mergedLane, grid)));
-                   }
-               }
-        }
-        else {
+            if (carPath.isEmpty()) {
+                list.add(vehicle);
+                carPath.put(list, this.findNewPath(vehicle, mergedLane, grid));
+            } else {
+                for (final Entry<Set<Vehicle>, LinkedList<Point>> entry : carPath.entrySet()) {
+                    if (entry.getValue().getFirst().equals(vehicle.getDeparture())
+                            && entry.getValue().getLast().equals(vehicle.getDestination())) {
+                        entry.getKey().add(vehicle);
+                        added = true;
+                    }
+                }
+                if (!added) {
+                    list.add(vehicle);
+                    carPath.put(list, new LinkedList<>(this.findNewPath(vehicle, mergedLane, grid)));
+                }
+            }
+        } else {
             throw new IllegalStateException("Vehicles haven't been created!");
-       }
+        }
     }
 
     /**
-     * 
-     * @param vehicle that have been set the Path
-     * @param carPath Map where there's a list of the Vehicle that have the same Path
+     *
+     * @param vehicle    that have been set the Path
+     * @param carPath    Map where there's a list of the Vehicle that have the same
+     *                   Path
      * @param mergedLane the final Graph Lane
      * @return the Path of the vehicle
      */
-    private  LinkedList<Point> findNewPath(final Vehicle vehicle, final SimpleDirectedWeightedGraph<Cell, DefaultWeightedEdge> mergedLane, final Grid<Cell> grid) {
+    private LinkedList<Point> findNewPath(final Vehicle vehicle,
+            final SimpleDirectedWeightedGraph<Cell, DefaultWeightedEdge> mergedLane, final Grid<Cell> grid) {
         List<DefaultWeightedEdge> edges;
-        LinkedList<Point> vehiclePath = new LinkedList<>();
+        final LinkedList<Point> vehiclePath = new LinkedList<>();
 
-        edges = DijkstraShortestPath.findPathBetween(mergedLane, grid.getElement(vehicle.getDeparture()), grid.getElement(vehicle.getDestination()));
+        edges = DijkstraShortestPath.findPathBetween(mergedLane, grid.getElement(vehicle.getDeparture()),
+                grid.getElement(vehicle.getDestination()));
         edges.stream().forEach(edge -> vehiclePath.add(mergedLane.getEdgeSource(edge).getPosition()));
         vehiclePath.add(vehicle.getDestination());
 
         return vehiclePath;
     }
 
-
     /**
-     * 
+     *
      * @param roads
      * @return
      */
     private List<Point> findEnd(final Set<Road> roads) {
-        List<Point> endPoints = new LinkedList<>();
+        final List<Point> endPoints = new LinkedList<>();
 
-        roads.stream().flatMap(i -> i.getRoads().entrySet().stream())
-                      .flatMap(j -> j.getValue().stream())
-                      .forEach(k -> endPoints.add(k.getEnd()));
+        roads.stream().flatMap(i -> i.getRoads().entrySet().stream()).flatMap(j -> j.getValue().stream())
+                .forEach(k -> endPoints.add(k.getEnd()));
 
         return endPoints;
     }
 
     /**
-     * 
+     *
      * @param vehicles
      * @param roads
      * @return
      */
     private Point findStart(final VehicleGroupData vehicles, final Set<Road> roads) {
-       Queue<Point> startPoint = new LinkedList<>();
-       roads.stream().flatMap(i -> i.getRoads().entrySet().stream())
-                     .flatMap(road -> road.getValue().stream())
-                     .filter(lanes -> lanes.getSense().equals(vehicles.getSense()))
-                     .forEach(lane -> startPoint.add(lane.getStart()));
- 
-      return startPoint.poll();
+        final Queue<Point> startPoint = new LinkedList<>();
+        roads.stream().flatMap(i -> i.getRoads().entrySet().stream()).flatMap(road -> road.getValue().stream())
+                .filter(lanes -> lanes.getSense().equals(vehicles.getSense()))
+                .forEach(lane -> startPoint.add(lane.getStart()));
+
+        return startPoint.poll();
     }
 
-
     public final Point findCrossRoad(final Grid<Cell> grid) {
-        Map<Point, Cell> map = grid.getGenericMap();
-       return map.entrySet().stream().filter(x -> x.getValue().getType().equals(Type.CROSSROAD)).findFirst().get().getKey();
-     }
-
+        final Map<Point, Cell> map = grid.getGenericMap();
+        return map.entrySet().stream().filter(x -> x.getValue().getType().equals(Type.CROSSROAD)).findFirst().get()
+                .getKey();
+    }
 
     public final Set<TrafficLight> createTrafficLights(final Set<RoadData> roads, final Grid<Cell> grid) {
         if (this.checkVehicles) {
-            Set<TrafficLight> trafficLights = new HashSet<>();
-            Point crossRoad = findCrossRoad(grid);
+            final Set<TrafficLight> trafficLights = new HashSet<>();
+            final Point crossRoad = this.findCrossRoad(grid);
 
-            for (RoadData r : roads) {
+            for (final RoadData r : roads) {
                 switch (r.getLanesNumber()) {
                 case 1:
-                    trafficLights.addAll(oneLaneRoadsForTrafficLights(r, crossRoad));
+                    trafficLights.addAll(this.oneLaneRoadsForTrafficLights(r, crossRoad));
                     break;
 
                 case 2:
-                    trafficLights.addAll(twoLaneRoadsForTrafficLights(r, crossRoad));
+                    trafficLights.addAll(this.twoLaneRoadsForTrafficLights(r, crossRoad));
                     break;
                 default:
                     break;
@@ -292,22 +294,26 @@ public class EntityFactory {
     }
 
     private Set<TrafficLight> oneLaneRoadsForTrafficLights(final RoadData r, final Point crossRoad) {
-        Set<TrafficLight> trafficLights = new HashSet<>();
+        final Set<TrafficLight> trafficLights = new HashSet<>();
         switch (r.getSense()) {
         case NORTH_SOUTH:
-            TrafficLight trafficLightNorth = TrafficLightImpl.createTrafficLight(crossRoad.translateY(-1),  r.getSense(), Phase.GREEN);
+            final TrafficLight trafficLightNorth = TrafficLightImpl.createTrafficLight(crossRoad.translateY(-1), r.getSense(),
+                    Phase.GREEN);
             trafficLights.add(trafficLightNorth);
             break;
         case SOUTH_NORTH:
-            TrafficLight trafficLightSouth = TrafficLightImpl.createTrafficLight(crossRoad.translateY(-1), r.getSense(), Phase.GREEN);
+            final TrafficLight trafficLightSouth = TrafficLightImpl.createTrafficLight(crossRoad.translateY(-1), r.getSense(),
+                    Phase.GREEN);
             trafficLights.add(trafficLightSouth);
             break;
         case WEST_EAST:
-            TrafficLight trafficLightWest = TrafficLightImpl.createTrafficLight(crossRoad.translateX(-1), r.getSense(), Phase.RED);
+            final TrafficLight trafficLightWest = TrafficLightImpl.createTrafficLight(crossRoad.translateX(-1), r.getSense(),
+                    Phase.RED);
             trafficLights.add(trafficLightWest);
             break;
         case EAST_WEST:
-            TrafficLight trafficLightEast = TrafficLightImpl.createTrafficLight(crossRoad.translateX(1), r.getSense(), Phase.RED);
+            final TrafficLight trafficLightEast = TrafficLightImpl.createTrafficLight(crossRoad.translateX(1), r.getSense(),
+                    Phase.RED);
             trafficLights.add(trafficLightEast);
             break;
         default:
@@ -318,37 +324,45 @@ public class EntityFactory {
     }
 
     private Set<TrafficLight> twoLaneRoadsForTrafficLights(final RoadData r, final Point crossRoad) {
-        Set<TrafficLight> trafficLights = new HashSet<>();
+        final Set<TrafficLight> trafficLights = new HashSet<>();
         switch (r.getSense()) {
         case NORTH_SOUTH:
-            TrafficLight trafficLightNorth = TrafficLightImpl.createTrafficLight(crossRoad.translateY(1), r.getSense(), Phase.GREEN);
+            final TrafficLight trafficLightNorth = TrafficLightImpl.createTrafficLight(crossRoad.translateY(1), r.getSense(),
+                    Phase.GREEN);
             trafficLights.add(trafficLightNorth);
 
-            TrafficLight trafficLightSouth = TrafficLightImpl.createTrafficLight(crossRoad.translateY(-1), DirOfMovement.SOUTH_NORTH, Phase.GREEN);
+            final TrafficLight trafficLightSouth = TrafficLightImpl.createTrafficLight(crossRoad.translateY(-1),
+                    DirOfMovement.SOUTH_NORTH, Phase.GREEN);
             trafficLights.add(trafficLightSouth);
             break;
 
         case SOUTH_NORTH:
-            TrafficLight trafficLightSouth2 = TrafficLightImpl.createTrafficLight(crossRoad.translateY(-1), r.getSense(), Phase.GREEN);
+            final TrafficLight trafficLightSouth2 = TrafficLightImpl.createTrafficLight(crossRoad.translateY(-1),
+                    r.getSense(), Phase.GREEN);
             trafficLights.add(trafficLightSouth2);
 
-            TrafficLight trafficLightNorth2 = TrafficLightImpl.createTrafficLight(crossRoad.translateY(1), DirOfMovement.NORTH_SOUTH, Phase.GREEN);
+            final TrafficLight trafficLightNorth2 = TrafficLightImpl.createTrafficLight(crossRoad.translateY(1),
+                    DirOfMovement.NORTH_SOUTH, Phase.GREEN);
             trafficLights.add(trafficLightNorth2);
             break;
 
         case WEST_EAST:
-            TrafficLight trafficLightWest = TrafficLightImpl.createTrafficLight(crossRoad.translateX(-1), r.getSense(), Phase.RED);
+            final TrafficLight trafficLightWest = TrafficLightImpl.createTrafficLight(crossRoad.translateX(-1), r.getSense(),
+                    Phase.RED);
             trafficLights.add(trafficLightWest);
 
-            TrafficLight trafficLightEast = TrafficLightImpl.createTrafficLight(crossRoad.translateX(1), DirOfMovement.EAST_WEST, Phase.RED);
+            final TrafficLight trafficLightEast = TrafficLightImpl.createTrafficLight(crossRoad.translateX(1),
+                    DirOfMovement.EAST_WEST, Phase.RED);
             trafficLights.add(trafficLightEast);
             break;
 
         case EAST_WEST:
-            TrafficLight trafficLightEast2 = TrafficLightImpl.createTrafficLight(crossRoad.translateX(1), r.getSense(), Phase.RED);
+            final TrafficLight trafficLightEast2 = TrafficLightImpl.createTrafficLight(crossRoad.translateX(1), r.getSense(),
+                    Phase.RED);
             trafficLights.add(trafficLightEast2);
 
-            TrafficLight trafficLightWest2 = TrafficLightImpl.createTrafficLight(crossRoad.translateX(-1), DirOfMovement.WEST_EAST, Phase.RED);
+            final TrafficLight trafficLightWest2 = TrafficLightImpl.createTrafficLight(crossRoad.translateX(-1),
+                    DirOfMovement.WEST_EAST, Phase.RED);
             trafficLights.add(trafficLightWest2);
             break;
 
@@ -363,7 +377,7 @@ public class EntityFactory {
      * @return the queue
      */
     public VehicleQueue getQueue() {
-        return queue;
+        return this.queue;
     }
 
 }

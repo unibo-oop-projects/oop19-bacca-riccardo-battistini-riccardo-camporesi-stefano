@@ -22,12 +22,12 @@ public interface Lane {
     SimpleDirectedWeightedGraph<Cell, DefaultWeightedEdge> getLane();
 
     /**
-     * @return the start  point of the lane
+     * @return the start point of the lane
      */
     Point getStart();
 
     /**
-    * @return the end point of the lane
-    */
+     * @return the end point of the lane
+     */
     Point getEnd();
 }

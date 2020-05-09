@@ -22,6 +22,7 @@ public final class VehicleConstraints {
      */
     public static final int MAX_VELOCITY = 10;
 
-    private VehicleConstraints() { }
+    private VehicleConstraints() {
+    }
 
 }

@@ -12,17 +12,18 @@ public class ImageCache {
 
     public ImageCache(final ImageLoader imageLoader) {
         this.imageLoader = imageLoader;
-        tileMap = new EnumMap<>(Tiles.class);
+        this.tileMap = new EnumMap<>(Tiles.class);
     }
 
     /**
-     * Return a cached {@link Image} from the given tile type. 
-     * If the image was not yet cached caches it.
+     * Return a cached {@link Image} from the given tile type. If the image was not
+     * yet cached caches it.
+     * 
      * @param tile The tile to be loaded
      * @return An {@link Image} corresponding to the type of tile requested
      */
     public Image getTileImage(final Tiles tile) {
-        tileMap.computeIfAbsent(tile, k -> imageLoader.getTileImage(tile));
-        return tileMap.get(tile);
+        this.tileMap.computeIfAbsent(tile, k -> this.imageLoader.getTileImage(tile));
+        return this.tileMap.get(tile);
     }
 }

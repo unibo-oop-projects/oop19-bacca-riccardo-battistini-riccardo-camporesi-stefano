@@ -11,23 +11,15 @@ public class DialogFactory {
 
             @Override
             public void show() {
-                alert.setTitle("WARNING");
-                alert.setHeaderText("The simulation has ended !");
-                alert.setContentText("if you click the button below you will be redirected to the home screen of the simulation");
+                this.alert.setTitle("WARNING");
+                this.alert.setHeaderText("The simulation has ended !");
+                this.alert.setContentText(
+                        "if you click the button below you will be redirected to the home screen of the simulation");
 
-                alert.showAndWait();
-                //after this dialog, the simulation will be completely resetted
+                this.alert.showAndWait();
+                // after this dialog, the simulation will be completely resetted
             }
         };
     }
 
 }
-
-
-
-
-
-
-
-
-

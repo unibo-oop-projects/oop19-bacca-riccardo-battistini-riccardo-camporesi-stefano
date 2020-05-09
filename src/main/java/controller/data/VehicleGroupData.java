@@ -10,24 +10,25 @@ public final class VehicleGroupData {
     private DirOfMovement sense;
     private int number;
 
-    public VehicleGroupData(final DirOfMovement sense, final int number) { 
+    public VehicleGroupData(final DirOfMovement sense, final int number) {
         this.sense = sense;
         this.number = number;
     }
+
     public DirOfMovement getSense() {
-            return sense;
+        return sense;
     }
 
     public void setSense(final DirOfMovement sense) {
-            this.sense = sense;
+        this.sense = sense;
     }
 
     public int getNumber() {
-            return number;
+        return number;
     }
 
     public void setNumber(final int number) {
-            this.number = number;
+        this.number = number;
     }
 
     @Override
