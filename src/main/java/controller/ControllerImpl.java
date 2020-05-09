@@ -13,11 +13,13 @@ public class ControllerImpl implements Controller {
     private final Scenario scenario;
     private final View view;
     private final SimulationLoop simLoop;
+    private final ParametersHolder paramHolder;
 
     public ControllerImpl(final View view, final Scenario scenario) {
         this.scenario = scenario;
         this.view = view;
         this.simLoop = SimulationLoopThread.createMainLoop(view, scenario);
+        this.paramHolder = new ParametersHolder(view.getParameters());
     }
 
     /**
@@ -25,6 +27,7 @@ public class ControllerImpl implements Controller {
      */
     @Override
     public void loadSimulation() {
+        this.scenario.setInfo(paramHolder.getScenariodata());
         this.scenario.createEntities();
         this.scenario.createRulesDatabase();
         this.view.initView();
