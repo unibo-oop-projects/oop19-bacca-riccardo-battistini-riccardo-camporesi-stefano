@@ -14,7 +14,7 @@ public interface Vehicle extends Entity {
  */
 enum Status {
 
-  RUNNING, IDLE
+  RUNNING, IDLE, ENTERING, EXTERTING
 }
 
 /**
