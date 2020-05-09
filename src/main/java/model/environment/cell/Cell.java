@@ -20,6 +20,11 @@ public interface Cell {
     * @return the position of the cell
     */
     Point getPosition();
+   /**
+    * 
+    * @param point position of the cell
+    */
+    void setPosition(Point point);
 
   /**
     * 

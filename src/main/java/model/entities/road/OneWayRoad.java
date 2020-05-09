@@ -4,6 +4,7 @@ import java.util.HashMap;
 import java.util.HashSet;
 import java.util.Map;
 import java.util.Set;
+import java.util.stream.IntStream;
 
 import constraints.DirOfMovement;
 import controller.data.RoadData;
@@ -11,6 +12,8 @@ import model.entities.lane.Lane;
 import model.entities.lane.LaneImpl;
 import model.environment.Point;
 import model.environment.cell.Cell;
+import model.environment.cell.CellImpl;
+import model.environment.cell.Cell.Type;
 import model.environment.grid.Grid;
 
 /**
@@ -73,12 +76,12 @@ public class OneWayRoad extends NWayRoad  {
     
             case EAST_WEST : this.endPoint = Point.of(0, this.distanceRow()); 
             break;
-    
+ 
             case NORTH_SOUTH : this.endPoint = Point.of(this.distanceCol(), 0);
             break;
-    
+
             case SOUTH_NORTH : this.endPoint = Point.of(this.distanceCol(), grid.getNumberRows() - 1);
-    
+
             default:
                 this.endPoint = null;
             break;
@@ -94,12 +97,30 @@ public class OneWayRoad extends NWayRoad  {
 
         this.findStart(info.getSense());
         this.findEnd(info.getSense());
-
+        this.setCell();
         Lane lane = new LaneImpl(startPoint, endPoint, grid);
-
         lanes.add(lane);
         this.road.put(info.getName(), lanes);
 
+    }
+
+    /**
+     * set all cells that need to create the lane.
+     */
+    private void setCell() {
+
+        if (info.getSense().equals(DirOfMovement.EAST_WEST) || info.getSense().equals(DirOfMovement.WEST_EAST)) {
+            grid.setRow(startPoint.getY(), new CellImpl(Type.SIMPLE));
+            IntStream.range(0, grid.getNumberColumns()).boxed().forEach(x -> {
+               grid.getElement(Point.of(x, startPoint.getY())).setPosition(Point.of(x, startPoint.getY()));
+            });
+        }
+        else {
+            grid.setColumn(startPoint.getX(), new CellImpl(Type.SIMPLE));
+            IntStream.range(0, grid.getNumberRows()).boxed().forEach(y -> {
+                grid.getElement(Point.of(startPoint.getX(), y)).setPosition(Point.of(startPoint.getX(), y));
+             });
+        }
     }
 
     /**

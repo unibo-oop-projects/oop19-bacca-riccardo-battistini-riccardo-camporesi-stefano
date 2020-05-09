@@ -1,17 +1,14 @@
 package controller;
 
-import model.Scenario;
-
 /**
  * Interface describing the Controller of the application.
  */
 public interface Controller {
 
     /**
-     * Loads the simulation from the given scenario and executes a set of initialisation tasks.
-     * @param scenario the scenario that should be loaded
+     * Loads the simulation taking parameters from {@link ViewParameters} and *Data classes.
      */
-    void loadSimulation(Scenario scenario);
+    void loadSimulation();
 
     /**
      * Starts the simulation, thus beginning tasks' submission.

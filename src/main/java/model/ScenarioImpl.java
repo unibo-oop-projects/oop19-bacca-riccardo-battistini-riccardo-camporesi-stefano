@@ -38,6 +38,7 @@ public class ScenarioImpl implements Scenario {
     private DriverSight sight;
     private StandardDriverBehaviour behaviour;
     private final UpdateStrategy updateStrategy;
+    private ScenarioStatus status;
  
     public ScenarioImpl() {
         this.carPaths = new HashMap<>();
@@ -73,8 +74,8 @@ public class ScenarioImpl implements Scenario {
     }
 
     @Override
-    public final void update(final Object object) {
-       this.infoScenario = (ScenarioData) object;
+    public void setInfo(final ScenarioData infoScenario) {
+       this.infoScenario = infoScenario;
     }
 
     /**
@@ -145,5 +146,19 @@ public class ScenarioImpl implements Scenario {
         return this.factory.findCrossRoad(this.grid);
     }
 
+    @Override
+    public ScenarioStatus getStatus() {
+
+        return this.status;
+    }
+
+    @Override
+    public void setStatus(final ScenarioStatus status) {
+        this.status = status;
+    }
+
+    public void initializeScenario() {
+        this.setStatus(ScenarioStatus.SETUP);
+    }
 
 }

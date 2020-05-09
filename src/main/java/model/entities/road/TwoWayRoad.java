@@ -4,6 +4,8 @@ import model.entities.lane.Lane;
 import model.entities.lane.LaneImpl;
 import model.environment.Point;
 import model.environment.cell.Cell;
+import model.environment.cell.Cell.Type;
+import model.environment.cell.CellImpl;
 import model.environment.grid.Grid;
 
 import java.util.HashMap;
@@ -12,6 +14,7 @@ import java.util.LinkedList;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
+import java.util.stream.IntStream;
 
 import constraints.DirOfMovement;
 import controller.data.RoadData;
@@ -79,15 +82,34 @@ public class TwoWayRoad extends NWayRoad {
 
           this.findStart(info.getSense());
           this.findEnd(info.getSense());
-
+          this.setCell();
           Lane lane1 = new LaneImpl(startPoints.get(0), endPoints.get(0), this.grid);
           Lane lane2 = new LaneImpl(startPoints.get(1), endPoints.get(1), this.grid);
-
           lanes.add(lane1);
           lanes.add(lane2);
 
           this.road.put(info.getName(), lanes);
     }
+
+     /**
+      * set all cells that need to create the lane.
+      */
+     private void setCell() {
+         for (Point i : startPoints) {
+             if (info.getSense().equals(DirOfMovement.EAST_WEST) || info.getSense().equals(DirOfMovement.WEST_EAST)) {
+                 grid.setRow(i.getY(), new CellImpl(Type.SIMPLE));
+                 IntStream.range(0, grid.getNumberColumns()).boxed().forEach(x -> {
+                    grid.getElement(Point.of(x, i.getY())).setPosition(Point.of(x, i.getY()));
+                 });
+             }
+             else {
+                 grid.setColumn(i.getX(), new CellImpl(Type.SIMPLE));
+                 IntStream.range(0, grid.getNumberRows()).boxed().forEach(y -> {
+                     grid.getElement(Point.of(i.getX(), y)).setPosition(Point.of(i.getX(), y));
+                  });
+             }
+          }
+     }
 
     /**
      * {@inheritDoc}

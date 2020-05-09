@@ -18,8 +18,8 @@ import org.jgrapht.graph.DefaultWeightedEdge;
 import org.jgrapht.graph.SimpleDirectedWeightedGraph;
 
 import constraints.DirOfMovement;
-import controller.data.RoadData;
-import controller.data.VehicleData;
+import model.parameters.RoadData;
+import model.parameters.VehicleGroupData;
 import model.entities.road.OneWayRoad;
 import model.entities.road.Road;
 import model.entities.road.TwoWayRoad;
@@ -131,14 +131,14 @@ public class EntityFactory {
     * @param roads all roads built
     * @return create all vehicles
     */
-    public Set<Vehicle> createVehicles(final Set<VehicleData> vehicles, final Set<Road> roads) {
+    public Set<Vehicle> createVehicles(final Set<VehicleGroupData> vehicles, final Set<Road> roads) {
          Set<Vehicle> totalVehicles = new HashSet<>();
          List<Point> endPoints = this.findEnd(roads);
          Point start;
          Random r = new Random();
 
         if (this.checkGraph) {
-            for (VehicleData v : vehicles) {
+            for (VehicleGroupData v : vehicles) {
               start = this.findStart(v, roads);
               totalVehicles.addAll(this.createSetVehicles(v, start, endPoints.get(r.nextInt(endPoints.size()))));
             }
@@ -155,7 +155,7 @@ public class EntityFactory {
      * @param roads all roads built
      * @return a set of vehicle built
      */
-    private Set<Vehicle> createSetVehicles(final VehicleData vehicles, final Point start, final Point end) {
+    private Set<Vehicle> createSetVehicles(final VehicleGroupData vehicles, final Point start, final Point end) {
         Set<Vehicle> vehiclesSet = new HashSet<>();
         Point departure = start;
         Point destination = end;
@@ -232,7 +232,6 @@ public class EntityFactory {
      * @return
      */
     private List<Point> findEnd(final Set<Road> roads) {
-
         List<Point> endPoints = new LinkedList<>();
 
         roads.stream().flatMap(i -> i.getRoads().entrySet().stream())
@@ -248,7 +247,7 @@ public class EntityFactory {
      * @param roads
      * @return
      */
-    private Point findStart(final VehicleData vehicles, final Set<Road> roads) {
+    private Point findStart(final VehicleGroupData vehicles, final Set<Road> roads) {
        Queue<Point> startPoint = new LinkedList<>();
        roads.stream().flatMap(i -> i.getRoads().entrySet().stream())
                      .flatMap(j -> j.getValue().stream())

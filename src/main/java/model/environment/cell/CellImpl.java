@@ -15,9 +15,8 @@ public class CellImpl implements Cell {
      * @param type
      * @param pos
      */
-    public CellImpl(final Type type, final Point pos) {
+    public CellImpl(final Type type) {
         this.typecell = type;
-        this.position = pos;
     }
 
     /**
@@ -27,6 +26,14 @@ public class CellImpl implements Cell {
     public Point getPosition() {
 
     return this.position;
+    }
+
+    /**
+     *  {@inheritDoc}
+     */
+    @Override
+    public void setPosition(final Point point) {
+        this.position = point;
     }
 
     /**

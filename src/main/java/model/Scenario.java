@@ -4,6 +4,7 @@ import java.util.LinkedList;
 import java.util.Map;
 import java.util.Set;
 
+import controller.data.ScenarioData;
 import model.entities.trafficlight.TrafficLight;
 import model.entities.vehicle.Vehicle;
 import model.environment.Point;
@@ -11,13 +12,13 @@ import model.observer.Observer;
 import model.rules.StandardDriverBehaviour;
 import model.rules.utils.RulesDatabase;
 
-public interface Scenario extends Observer {
+public interface Scenario {
 
     void createEntities();
 
     void createRulesDatabase();
 
-    void update(Object object);
+    void setInfo(ScenarioData infoScenario);
 
     RulesDatabase getDatabase();
 
@@ -40,4 +41,6 @@ public interface Scenario extends Observer {
     void setStatus(ScenarioStatus status);
 
     Point getCrossRoad();
+
+    void initializeScenario();
 }
