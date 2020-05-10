@@ -13,7 +13,7 @@ import model.entities.lane.LaneImpl;
 import model.environment.Point;
 import model.environment.cell.Cell;
 import model.environment.cell.CellImpl;
-import model.environment.cell.Cell.Type;
+import constraints.CellConstraints;
 import model.environment.grid.Grid;
 
 /**
@@ -110,13 +110,13 @@ public class OneWayRoad extends NWayRoad  {
     private void setCell() {
 
         if (info.getSense().equals(DirOfMovement.EAST_WEST) || info.getSense().equals(DirOfMovement.WEST_EAST)) {
-            grid.setRow(startPoint.getY(), new CellImpl(Type.SIMPLE));
+            grid.setRow(startPoint.getY(), new CellImpl(CellConstraints.SIMPLE));
             IntStream.range(0, grid.getNumberColumns()).boxed().forEach(x -> {
                grid.getElement(Point.of(x, startPoint.getY())).setPosition(Point.of(x, startPoint.getY()));
             });
         }
         else {
-            grid.setColumn(startPoint.getX(), new CellImpl(Type.SIMPLE));
+            grid.setColumn(startPoint.getX(), new CellImpl(CellConstraints.SIMPLE));
             IntStream.range(0, grid.getNumberRows()).boxed().forEach(y -> {
                 grid.getElement(Point.of(startPoint.getX(), y)).setPosition(Point.of(startPoint.getX(), y));
              });

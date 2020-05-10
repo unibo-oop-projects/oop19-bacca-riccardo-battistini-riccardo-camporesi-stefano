@@ -8,7 +8,7 @@ import org.jgrapht.graph.SimpleDirectedWeightedGraph;
 import constraints.DirOfMovement;
 import model.environment.Point;
 import model.environment.cell.Cell;
-import model.environment.cell.Cell.Type;
+import constraints.CellConstraints;
 import model.environment.grid.Grid;
 
 /**
@@ -59,8 +59,8 @@ private void findSense() {
  */
 private Lane setStartEnd() {
 
-  this.grid.getElement(start).setType(Type.START);
-  this.grid.getElement(end).setType(Type.END);
+  this.grid.getElement(start).setType(CellConstraints.START);
+  this.grid.getElement(end).setType(CellConstraints.END);
   return this;
 }
 
@@ -72,7 +72,7 @@ private Lane setConnectCrossroad() {
 this.refinedSet().filter(p -> p != start)
                  .filter(p -> p != end)
                  .map(p -> grid.getElement(p))
-                 .forEach(p -> p.setType(p.getType() == Type.CONNECTION ? Type.CROSSROAD : Type.CONNECTION));
+                 .forEach(p -> p.setType(p.getType() == CellConstraints.CONNECTION ? CellConstraints.CROSSROAD : CellConstraints.CONNECTION));
  return this;
 }
 

@@ -4,7 +4,7 @@ import model.entities.lane.Lane;
 import model.entities.lane.LaneImpl;
 import model.environment.Point;
 import model.environment.cell.Cell;
-import model.environment.cell.Cell.Type;
+import constraints.CellConstraints;
 import model.environment.cell.CellImpl;
 import model.environment.grid.Grid;
 
@@ -97,13 +97,13 @@ public class TwoWayRoad extends NWayRoad {
      private void setCell() {
          for (Point i : startPoints) {
              if (info.getSense().equals(DirOfMovement.EAST_WEST) || info.getSense().equals(DirOfMovement.WEST_EAST)) {
-                 grid.setRow(i.getY(), new CellImpl(Type.SIMPLE));
+                 grid.setRow(i.getY(), new CellImpl(CellConstraints.SIMPLE));
                  IntStream.range(0, grid.getNumberColumns()).boxed().forEach(x -> {
                     grid.getElement(Point.of(x, i.getY())).setPosition(Point.of(x, i.getY()));
                  });
              }
              else {
-                 grid.setColumn(i.getX(), new CellImpl(Type.SIMPLE));
+                 grid.setColumn(i.getX(), new CellImpl(CellConstraints.SIMPLE));
                  IntStream.range(0, grid.getNumberRows()).boxed().forEach(y -> {
                      grid.getElement(Point.of(i.getX(), y)).setPosition(Point.of(i.getX(), y));
                   });

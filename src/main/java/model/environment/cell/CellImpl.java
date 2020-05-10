@@ -1,6 +1,7 @@
 package model.environment.cell;
 
 import model.environment.Point;
+import constraints.CellConstraints;
 
 /**
  * 
@@ -8,14 +9,14 @@ import model.environment.Point;
 public class CellImpl implements Cell {
  
     private Point position;
-    private Type typecell;
+    private CellConstraints typecell;
 
     /**
      * 
      * @param type
      * @param pos
      */
-    public CellImpl(final Type type) {
+    public CellImpl(final CellConstraints type) {
         this.typecell = type;
     }
 
@@ -40,7 +41,7 @@ public class CellImpl implements Cell {
      *  {@inheritDoc}
      */
     @Override
-    public Type getType() {
+    public CellConstraints getType() {
 
     return this.typecell;
     }
@@ -84,7 +85,7 @@ public class CellImpl implements Cell {
         return "CellImpl [position=" + position + ", typecell=" + typecell + "]";
     }
 
-    public final void setType(final Type type) {
+    public final void setType(final CellConstraints type) {
         this.typecell = type;
     }
 

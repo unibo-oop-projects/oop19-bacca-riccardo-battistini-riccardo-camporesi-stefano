@@ -1,19 +1,12 @@
 package model.environment.cell;
 
 import model.environment.Point;
+import constraints.CellConstraints;
 
 /**
  * 
  */
 public interface Cell {
-
-  /**
-   * 
-   */
-  enum Type {
-
-    SIMPLE, START, END, CROSSROAD, CONNECTION
-  }
  
   /**
     * 
@@ -30,12 +23,12 @@ public interface Cell {
     * 
     * @return the type of the cell
     */
-  Type getType();
+  CellConstraints getType();
 
   /**
     * 
     * @param type set the type of the cell
     */
-  void setType(Type type);
+  void setType(CellConstraints type);
  
 }
