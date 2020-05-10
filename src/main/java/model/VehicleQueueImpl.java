@@ -8,7 +8,7 @@ import model.entities.road.Road;
 import model.entities.vehicle.Vehicle;
 import model.environment.Point;
 
-import static model.entities.vehicle.Vehicle.Status;
+import static constraints.VehicleConstraints.Status;
 
 public final class VehicleQueueImpl implements VehicleQueue {
 
