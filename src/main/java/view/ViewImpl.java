@@ -72,7 +72,7 @@ public class ViewImpl implements View {
             root = this.loader.load();
             scene = new Scene(root);
             this.stage.setScene(scene);
-        } catch (IOException e) {
+        } catch (final IOException e) {
             LOGGER.error("Failed loading main scene from {}", MAIN_SCENE_PATH, e);
         }
         this.stage.show();
