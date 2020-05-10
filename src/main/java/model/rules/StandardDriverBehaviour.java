@@ -10,7 +10,7 @@ import java.util.Map.Entry;
 
 import static constraints.VehicleConstraints.CONST_ACCELERATION;
 import static constraints.VehicleConstraints.MAX_VELOCITY;
-import static model.entities.vehicle.Vehicle.Status;
+import static constraints.VehicleConstraints.Status;
 import model.ScenarioImpl;
 import model.entities.trafficlight.TrafficLight;
 import model.entities.trafficlight.TrafficLight.Phase;

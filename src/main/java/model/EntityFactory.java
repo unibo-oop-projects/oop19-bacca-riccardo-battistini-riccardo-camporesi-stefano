@@ -27,11 +27,11 @@ import model.entities.trafficlight.TrafficLight;
 import model.entities.trafficlight.TrafficLight.Phase;
 import model.entities.trafficlight.TrafficLightImpl;
 import model.entities.vehicle.Vehicle;
-import model.entities.vehicle.Vehicle.Status;
+import constraints.VehicleConstraints.Status;
 import model.entities.vehicle.VehicleBuilder;
 import model.environment.Point;
 import model.environment.cell.Cell;
-import model.environment.cell.Cell.Type;
+import constraints.CellConstraints;
 import model.environment.grid.Grid;
 import model.environment.grid.GridFactory;
 import model.environment.grid.GridFactoryImpl;
@@ -263,7 +263,7 @@ public class EntityFactory {
 
     public final Point findCrossRoad(final Grid<Cell> grid) {
         Map<Point, Cell> map = grid.getGenericMap();
-       return map.entrySet().stream().filter(x -> x.getValue().getType().equals(Type.CROSSROAD)).findFirst().get().getKey();
+       return map.entrySet().stream().filter(x -> x.getValue().getType().equals(CellConstraints.CROSSROAD)).findFirst().get().getKey();
      }
 
 

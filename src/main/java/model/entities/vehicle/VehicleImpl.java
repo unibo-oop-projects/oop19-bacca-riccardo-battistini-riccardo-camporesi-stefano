@@ -2,6 +2,7 @@ package model.entities.vehicle;
 
 import constraints.DirOfMovement;
 import model.environment.Point;
+import static constraints.VehicleConstraints.Status;
 
 /**
  * 
