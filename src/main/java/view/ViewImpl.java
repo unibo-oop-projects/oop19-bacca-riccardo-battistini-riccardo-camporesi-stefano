@@ -8,7 +8,6 @@ import model.entities.trafficlight.TrafficLight;
 import model.entities.vehicle.Vehicle;
 import model.environment.cell.Cell;
 import model.environment.grid.Grid;
-import utils.Log;
 import view.controllers.UIController;
 import view.loader.stagefactory.StageFactory;
 import view.utils.ControllerVariablesNames;
@@ -18,6 +17,9 @@ import view.utils.images.ImageManager;
 import java.io.IOException;
 import java.util.Map;
 import java.util.Set;
+
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 import controller.Controller;
 
@@ -29,6 +31,8 @@ import static view.utils.ViewConstraints.MAIN_SCENE_PATH;
  */
 public class ViewImpl implements View {
 
+    private static final Logger LOGGER = LoggerFactory.getLogger(ViewImpl.class);
+
     private Controller controller;
     private final Stage stage;
     private final StageFactory sceneFactory;
@@ -38,16 +42,16 @@ public class ViewImpl implements View {
     private final FXMLLoader loader;
 
     public ViewImpl(final Stage stageToLoad) {
-        loader = new FXMLLoader(getClass().getResource(MAIN_SCENE_PATH));
-        stage = stageToLoad;
-        sceneFactory = new StageFactory();
-        dialogFactory = new DialogFactory();
-        imageManager = ImageManager.getImageLoaderInstance();
+        this.loader = new FXMLLoader(this.getClass().getResource(MAIN_SCENE_PATH));
+        this.stage = stageToLoad;
+        this.sceneFactory = new StageFactory();
+        this.dialogFactory = new DialogFactory();
+        this.imageManager = ImageManager.getImageLoaderInstance();
 
     }
 
     /**
-     * {@inheritDoc} 
+     * {@inheritDoc}
      */
     @Override
     public void launch(final Controller controller) {
@@ -58,25 +62,24 @@ public class ViewImpl implements View {
 
     private void loadMainScene() {
         final Parent root;
-        final Scene scene; 
+        final Scene scene;
 
-        stage.setResizable(false);
-        stage.setTitle(TITLE);
-        stage.getIcons().addAll(imageManager.getIconsList());
+        this.stage.setResizable(false);
+        this.stage.setTitle(TITLE);
+        this.stage.getIcons().addAll(this.imageManager.getIconsList());
 
         try {
-            root = loader.load();
+            root = this.loader.load();
             scene = new Scene(root);
-            stage.setScene(scene);
-        } catch (IOException e) {
-            Log.getConsoleLogger().error("Failed loading main scene from {}",
-                    MAIN_SCENE_PATH, e);
+            this.stage.setScene(scene);
+        } catch (final IOException e) {
+            LOGGER.error("Failed loading main scene from {}", MAIN_SCENE_PATH, e);
         }
-        stage.show();
+        this.stage.show();
     }
 
     private void setMainController() {
-        mainController = (UIController) loader.getController();
+        this.mainController = (UIController) this.loader.getController();
     }
 
     /**
@@ -84,15 +87,15 @@ public class ViewImpl implements View {
      */
     @Override
     public void loadBackground(final Grid<Cell> grid) {
-        mainController.loadBackground(grid);
+        this.mainController.loadBackground(grid);
     }
 
     /**
-     * {@inheritDoc} 
+     * {@inheritDoc}
      */
     @Override
     public void render(final Set<Vehicle> vehicles, final Set<TrafficLight> trafficLights) {
-        mainController.render(vehicles, trafficLights);
+        this.mainController.render(vehicles, trafficLights);
     }
 
     /**
@@ -100,24 +103,24 @@ public class ViewImpl implements View {
      */
     @Override
     public StageFactory getStageFactory() {
-        return sceneFactory;
+        return this.sceneFactory;
     }
 
     /**
-     * {@inheritDoc} 
+     * {@inheritDoc}
      */
     @Override
     public DialogFactory getDialogFactory() {
-        return dialogFactory;
+        return this.dialogFactory;
     }
 
     /**
-     * This method is called by {@link UIController} when
-     * the user changes some parameters.
+     * This method is called by {@link UIController} when the user changes some
+     * parameters.
      */
     @Override
     public Map<ControllerVariablesNames, Double> getParameters() {
-        return mainController.getUpdate();
+        return this.mainController.getUpdate();
     }
 
     /**
@@ -125,8 +128,8 @@ public class ViewImpl implements View {
      */
     @Override
     public void loadScenario() {
-        mainController.initUIController(this);
-        controller.loadSimulation();
+        this.mainController.initUIController(this);
+        this.controller.loadSimulation();
     }
 
 }

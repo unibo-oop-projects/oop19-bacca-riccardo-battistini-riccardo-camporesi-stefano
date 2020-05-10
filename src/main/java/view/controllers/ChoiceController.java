@@ -14,17 +14,20 @@ import view.mediator.ControllerMediator;
 public final class ChoiceController implements Initializable {
 
     @FXML
+    private ComboBox<Integer> nroads;
+
+    @FXML
     private ComboBox<Integer> nlanes;
     @FXML
     private Button closeButton;
 
     public void confirmParameters() {
         ControllerMediator.getInstance().controlPanelControllerConfirmedWizardParameters(this);
-        closeWizard();
+        this.closeWizard();
     }
 
     public void closeWizard() {
-        Stage stage = (Stage) closeButton.getScene().getWindow();
+        final Stage stage = (Stage) this.closeButton.getScene().getWindow();
         stage.close();
     }
 
@@ -32,17 +35,25 @@ public final class ChoiceController implements Initializable {
      * @param location
      * @param resources
      */
+    @Override
     public void initialize(final URL location, final ResourceBundle resources) {
-        ObservableList<Integer> list = FXCollections.observableArrayList(1, 2);
-        nlanes.setItems(list);
+        final ObservableList<Integer> list = FXCollections.observableArrayList(1, 2);
+        this.nroads.setItems(list);
+        this.nlanes.setItems(list);
+    }
+
+    /**
+     * @return the nroads
+     */
+    public Integer getNroads() {
+        return this.nroads.getValue();
     }
 
     /**
      * @return the nlanes
      */
     public Integer getNlanes() {
-        return nlanes.getValue();
+        return this.nlanes.getValue();
     }
 
 }
-

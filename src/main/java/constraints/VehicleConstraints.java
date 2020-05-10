@@ -22,6 +22,29 @@ public final class VehicleConstraints {
      */
     public static final int MAX_VELOCITY = 10;
 
+
+    public enum Status {
+        /**
+         * 
+         */
+        RUNNING, 
+
+        /**
+         * 
+         */
+        IDLE, 
+
+        /**
+         * 
+         */
+        ENTERING, 
+
+        /**
+         * 
+         */
+        EXITING
+      }
+
     private VehicleConstraints() { }
 
 }

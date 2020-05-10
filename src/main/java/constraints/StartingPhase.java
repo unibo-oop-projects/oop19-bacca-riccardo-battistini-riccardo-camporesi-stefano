@@ -5,7 +5,7 @@ public enum StartingPhase {
     /**
      * 
      */
-    GREEN, 
+    GREEN,
 
     /**
      * 

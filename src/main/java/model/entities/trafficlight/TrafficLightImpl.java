@@ -11,54 +11,61 @@ import model.environment.Point;
  */
 public final class TrafficLightImpl implements TrafficLight {
 
-    private Queue<Phase> phases;
+    private final Queue<Phase> phases;
     private Point position;
     private DirOfMovement sense;
     private Phase currentPhase;
+
+    public Queue<Phase> getPhases() {
+        return this.phases;
+    }
 
     private TrafficLightImpl(final Point position, final DirOfMovement sense, final Phase startingPhase) {
         this.phases = new LinkedList<>();
         this.position = position;
         this.sense = sense;
-        initializeQueue(startingPhase);
+        this.initializeQueue(startingPhase);
         this.updateQueue();
     }
 
     /**
-     * Static factory to initialize the phases of the trafficLight in the
-     * order in which they should succeed according to the constraints of the model.
+     * Static factory to initialize the phases of the trafficLight in the order in
+     * which they should succeed according to the constraints of the model.
+     *
      * @param position
      * @param sense
      * @param startingPhase
      * @return a new {@link TrafficLight} which starting phase is Green.
      */
-    public static TrafficLightImpl createTrafficLight(final Point position, final DirOfMovement sense, final Phase startingPhase) {
+    public static TrafficLightImpl createTrafficLight(final Point position, final DirOfMovement sense,
+            final Phase startingPhase) {
         return new TrafficLightImpl(position, sense, startingPhase);
     }
 
     /**
-     *  {@inheritDoc}
+     * {@inheritDoc}
      */
     @Override
-    public Phase getStatus() {
-        return currentPhase;
+    public Phase getCurrentPhase() {
+        return this.currentPhase;
     }
 
     private void initializeQueue(final Phase startingPhase) {
-        Phase other = startingPhase.equals(Phase.RED) ? Phase.GREEN : Phase.RED;
-        phases.add(startingPhase);
-        phases.add(Phase.YELLOW);
-        phases.add(other);
-        phases.add(Phase.YELLOW);
+        final Phase other = startingPhase.equals(Phase.RED) ? Phase.GREEN : Phase.RED;
+        this.phases.add(startingPhase);
+        this.phases.add(Phase.YELLOW);
+        this.phases.add(other);
+        this.phases.add(Phase.YELLOW);
     }
 
     private void updateQueue() {
-        currentPhase = phases.poll();
-        phases.add(currentPhase);
+        this.currentPhase = this.phases.poll();
+        this.phases.add(this.currentPhase);
     }
 
     /**
-     * switch the status of the traffic light following the sequence GREEN-YELLOW-RED.
+     * switch the status of the traffic light following the sequence
+     * GREEN-YELLOW-RED.
      */
     @Override
     public void updatePhase() {
@@ -80,7 +87,7 @@ public final class TrafficLightImpl implements TrafficLight {
      */
     @Override
     public DirOfMovement getSense() {
-        return sense;
+        return this.sense;
     }
 
     /**

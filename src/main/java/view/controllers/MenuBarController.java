@@ -1,6 +1,5 @@
 package view.controllers;
 
-import java.io.File;
 import java.io.IOException;
 
 import javafx.application.Platform;
@@ -21,7 +20,7 @@ public class MenuBarController {
     private ViewParameters viewParam;
 
     /**
-     * @throws IOException 
+     * @throws IOException
      * @sets the configuration file selected by the user
      */
     public void openFile() throws IOException {
@@ -45,7 +44,7 @@ public class MenuBarController {
      * @return the viewParam
      */
     public ViewParameters getViewParam() {
-        return viewParam;
+        return this.viewParam;
     }
 
     /**

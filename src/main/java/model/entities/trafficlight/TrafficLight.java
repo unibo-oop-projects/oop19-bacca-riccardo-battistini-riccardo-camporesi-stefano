@@ -1,9 +1,7 @@
 package model.entities.trafficlight;
 
-
 import constraints.DirOfMovement;
 import model.environment.Point;
-
 
 public interface TrafficLight extends TrafficLightObserver {
 
@@ -14,10 +12,10 @@ public interface TrafficLight extends TrafficLightObserver {
         GREEN, RED, YELLOW
     }
 
-   /**
-    * @return the status of the traffic light
-    */
-    Phase getStatus();
+    /**
+     * @return the status of the traffic light
+     */
+    Phase getCurrentPhase();
 
     /**
      * 
@@ -31,5 +29,4 @@ public interface TrafficLight extends TrafficLightObserver {
 
     void setSense(DirOfMovement sense);
 
- 
 }

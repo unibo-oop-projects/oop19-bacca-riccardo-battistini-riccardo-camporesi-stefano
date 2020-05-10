@@ -14,69 +14,72 @@ public class ControllerMediator implements IMediateControllers {
     private UIController uiController;
 
     /**
-     * @param controller
-     * used to register MenuBarController into the mediator
+     * @param controller used to register MenuBarController into the mediator
      */
+    @Override
     public void registerMenuBarController(final MenuBarController controller) {
-        menuBarController = controller;
+        this.menuBarController = controller;
 
     }
 
     /**
-     * @param controller
-     * used to register controlPanelController into the mediator
+     * @param controller used to register controlPanelController into the mediator
      */
+    @Override
     public void registerControlPanelController(final ControlPanelController controller) {
-        controlPanelController = controller;
+        this.controlPanelController = controller;
     }
 
     /**
-     * @param controller
-     * used to register UIController into the mediator
+     * @param controller used to register UIController into the mediator
      */
     public void registerUIController(final UIController controller) {
-        uiController = controller;
+        this.uiController = controller;
     }
 
     /**
-     * ControlPanel can call this method.
-     * to tell menuBar to do something
+     * ControlPanel can call this method. to tell menuBar to do something
      */
+    @Override
     public void menuBarControllerDoSomething() {
-        menuBarController.doSomething();
+        this.menuBarController.doSomething();
     }
 
     /**
-     * @throws IOException 
-     * this method is called from menuBar, and tells controlPanel to operate on something
+     * @throws IOException this method is called from menuBar, and tells
+     *                     controlPanel to operate on something
      */
+    @Override
     public void controlPanelControllerOperateOn() throws IOException {
-        controlPanelController.operateOn();
+        this.controlPanelController.operateOn();
 
     }
 
     /**
-     * this method is called from wizard controller,and tells controlPanel to confirm some parameters.
+     * this method is called from wizard controller,and tells controlPanel to
+     * confirm some parameters.
+     *
      * @param controller
      */
     public final void controlPanelControllerConfirmedWizardParameters(final ChoiceController controller) {
-        controlPanelController.confirmWizardParameters(controller);
+        this.controlPanelController.confirmWizardParameters(controller);
     }
 
     /**
-     * this method is called from menuBar and tells controlPanel to reset simulation parameters.
+     * this method is called from menuBar and tells controlPanel to reset simulation
+     * parameters.
      */
     public final void controlPanelControllerResetParameters() {
-        controlPanelController.resetParameters();
+        this.controlPanelController.resetParameters();
     }
 
     /**
-     * this method is called from controlPanel and tells UIController to create scenario instance.
+     * this method is called from controlPanel and tells UIController to create
+     * scenario instance.
      */
     public final void createScenarioInstance() {
         this.uiController.createScenarioInstance();
     }
-
 
     /**
      * @return a new mediator instance

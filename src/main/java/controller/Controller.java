@@ -6,7 +6,8 @@ package controller;
 public interface Controller {
 
     /**
-     * Loads the simulation taking parameters from {@link ViewParameters} and *Data classes.
+     * Loads the simulation taking parameters from {@link ViewParameters} and *Data
+     * classes.
      */
     void loadSimulation();
 
@@ -16,12 +17,12 @@ public interface Controller {
     void startSimulation();
 
     /**
-     * Pauses the simulation, halting the submission of tasks. 
+     * Pauses the simulation, halting the submission of tasks.
      */
     void pauseSimulation();
 
     /**
-     * Stops the loop and performs the shutdown of the executor. 
+     * Stops the loop and performs the shutdown of the executor.
      */
     void stopSimulation();
 

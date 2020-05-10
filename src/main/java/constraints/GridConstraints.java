@@ -12,5 +12,6 @@ public final class GridConstraints {
      */
     public static final int GRID_WIDTH = 78;
 
-    private GridConstraints() { }
+    private GridConstraints() {
+    }
 }

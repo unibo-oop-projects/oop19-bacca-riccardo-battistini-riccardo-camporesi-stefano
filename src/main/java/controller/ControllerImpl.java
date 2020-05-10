@@ -27,7 +27,7 @@ public class ControllerImpl implements Controller {
      */
     @Override
     public void loadSimulation() {
-        this.scenario.setInfo(paramHolder.getScenariodata());
+        this.scenario.setInfo(paramHolder.getScenarioData());
         this.scenario.createEntities();
         this.scenario.createRulesDatabase();
         this.view.loadBackground(scenario.getGrid());

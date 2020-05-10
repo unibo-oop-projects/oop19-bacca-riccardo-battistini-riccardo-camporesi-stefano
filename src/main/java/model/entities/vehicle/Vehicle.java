@@ -1,20 +1,14 @@
 package model.entities.vehicle;
 
 import constraints.DirOfMovement;
-import model.Entity;
 import model.environment.Point;
+import constraints.VehicleConstraints.Status;
 
 /**
- * 
+ *
  */
 public interface Vehicle {
 
-/**
- * 
- */
-enum Status {
-  RUNNING, IDLE, ENTERING, EXTERTING
-}
 
 /**
  * @return the vehicle velocity. 
@@ -61,7 +55,8 @@ DirOfMovement getSense();
 
 /**
  * 
- * @return
+ * @return vehicle status
+ * 
  */
 Status getStatus();
 
@@ -69,9 +64,8 @@ Status getStatus();
  * 
  * @param status
  */
-void setStatus(final Status status);
+void setStatus(Status status);
 
 
 String toString();
-
 }

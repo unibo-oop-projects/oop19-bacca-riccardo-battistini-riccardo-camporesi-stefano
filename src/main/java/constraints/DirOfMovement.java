@@ -2,24 +2,24 @@ package constraints;
 
 public enum DirOfMovement {
 
-        /**
-         * 
-         */
-        NORTH_SOUTH, 
+    /**
+     * 
+     */
+    NORTH_SOUTH,
 
-        /**
-         * 
-         */
-        SOUTH_NORTH, 
+    /**
+     * 
+     */
+    SOUTH_NORTH,
 
-        /**
-         * 
-         */
-        EAST_WEST, 
+    /**
+     * 
+     */
+    EAST_WEST,
 
-        /**
-         * 
-         */
-        WEST_EAST; 
+    /**
+     * 
+     */
+    WEST_EAST;
 
 }

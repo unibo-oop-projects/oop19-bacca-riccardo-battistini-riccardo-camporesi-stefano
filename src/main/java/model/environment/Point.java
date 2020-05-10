@@ -1,8 +1,8 @@
 package model.environment;
 
 /**
- * A point representing a position in {@code (x,y)} coordinate space,
- * specified in integer precision.
+ * A point representing a position in {@code (x,y)} coordinate space, specified
+ * in integer precision.
  */
 public final class Point implements PointInterface {
 
@@ -16,6 +16,7 @@ public final class Point implements PointInterface {
 
     /**
      * Returns an instance of Point2D.
+     *
      * @param x the X coordinate
      * @param y the Y coordinate
      * @return sad
@@ -29,7 +30,7 @@ public final class Point implements PointInterface {
      */
     @Override
     public int getX() {
-        return x;
+        return this.x;
     }
 
     /**
@@ -37,7 +38,7 @@ public final class Point implements PointInterface {
      */
     @Override
     public Point translateX(final int x) {
-        return Point.of(this.x + x, y);
+        return Point.of(this.x + x, this.y);
     }
 
     /**
@@ -45,7 +46,7 @@ public final class Point implements PointInterface {
      */
     @Override
     public int getY() {
-        return y;
+        return this.y;
     }
 
     /**
@@ -53,7 +54,7 @@ public final class Point implements PointInterface {
      */
     @Override
     public Point translateY(final int y) {
-        return Point.of(x, this.y + y);
+        return Point.of(this.x, this.y + y);
     }
 
     /**
@@ -76,8 +77,8 @@ public final class Point implements PointInterface {
     public int hashCode() {
         final int prime = 31;
         int result = 1;
-        result = prime * result + x;
-        result = prime * result + y;
+        result = prime * result + this.x;
+        result = prime * result + this.y;
         return result;
     }
 
@@ -89,14 +90,14 @@ public final class Point implements PointInterface {
         if (obj == null) {
             return false;
         }
-        if (getClass() != obj.getClass()) {
+        if (this.getClass() != obj.getClass()) {
             return false;
         }
-        Point other = (Point) obj;
-        if (x != other.x) {
+        final Point other = (Point) obj;
+        if (this.x != other.x) {
             return false;
         }
-        if (y != other.y) {
+        if (this.y != other.y) {
             return false;
         }
         return true;
@@ -104,7 +105,7 @@ public final class Point implements PointInterface {
 
     @Override
     public String toString() {
-        return "Point [x=" + x + ", y=" + y + "]";
+        return "Point [x=" + this.x + ", y=" + this.y + "]";
     }
 
 }

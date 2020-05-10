@@ -7,12 +7,13 @@ import view.utils.ControllerVariablesNames;
 public interface ViewSubject {
 
     void register(Observer obj);
+
     void unregister(Observer obj);
 
-    //method to notify observers of change
+    // method to notify observers of change
     void notifyObservers();
 
-    //method to get updates from subject
+    // method to get updates from subject
     Map<ControllerVariablesNames, Double> getUpdate(Observer obj);
 
 }

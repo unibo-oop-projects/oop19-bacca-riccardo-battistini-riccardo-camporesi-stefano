@@ -13,33 +13,35 @@ import view.utils.ControllerVariablesNames;
 import view.utils.dialog.DialogFactory;
 
 /**
- * Interface describing the View of the application.
- * It observes the {@link UIController}.
- * Tells the {@link Controller} about changes in the parameters
- * and is told by the controller to render the simulation.
+ * Interface describing the View of the application. It observes the
+ * {@link UIController}. Tells the {@link Controller} about changes in the
+ * parameters and is told by the controller to render the simulation.
  */
 public interface View {
 
     /**
      * Loads the main scene.
+     * 
      * @param controller The controller of the application
-     */ 
+     */
     void launch(Controller controller);
 
     /**
-     * Tells the controller to load the scenario from the current 
-     * available parameters.
+     * Tells the controller to load the scenario from the current available
+     * parameters.
      */
     void loadScenario();
 
     /**
      * Tells the view to create the background.
+     * 
      * @param cellGrid
      */
     void loadBackground(Grid<Cell> cellGrid);
 
     /**
      * Tells the view to draw the current state of the game.
+     * 
      * @param vehicles
      * @param trafficLights
      */
@@ -52,14 +54,15 @@ public interface View {
 
     /**
      * Loads new stages on request.
+     * 
      * @return The sceneFactory
      */
     StageFactory getStageFactory();
 
     /**
      * Loads new dialogs on request.
+     * 
      * @return The dialogFactory
      */
     DialogFactory getDialogFactory();
 }
-
