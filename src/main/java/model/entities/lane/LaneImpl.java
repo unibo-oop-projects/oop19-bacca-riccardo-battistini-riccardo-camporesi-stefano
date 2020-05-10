@@ -176,7 +176,7 @@ private void createEdges() {
 /**
  * create the lane.
  */
-public void createLane() {
+private void createLane() {
     this.setConnectCrossroad();
     this.setStartEnd();
     this.createVertices();
