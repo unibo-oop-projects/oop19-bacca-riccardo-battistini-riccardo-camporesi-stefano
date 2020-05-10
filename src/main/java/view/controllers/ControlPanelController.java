@@ -161,14 +161,7 @@ public class ControlPanelController {
      * @param controller
      */
     private void sliderActivation(final ChoiceController controller) {
-        if (controller.getNroads().equals(1) && controller.getNlanes().equals(1)) {
-            north.setDisable(true);
-            south.setDisable(true);
-            east.setDisable(true);
-        } else if (controller.getNroads().equals(1) && controller.getNlanes().equals(2)) {
-            north.setDisable(true);
-            south.setDisable(true);
-        } else if (controller.getNroads().equals(2) && controller.getNlanes().equals(1)) {
+        if (controller.getNlanes().equals(1)) {
             east.setDisable(true);
             north.setDisable(true);
         } 
