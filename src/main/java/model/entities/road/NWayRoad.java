@@ -15,7 +15,7 @@ import model.entities.lane.LaneImpl;
 import model.environment.Point;
 import model.environment.cell.Cell;
 import model.environment.cell.CellImpl;
-import model.environment.cell.Cell.Type;
+import constraints.CellConstraints;
 import model.environment.grid.Grid;
 
 /**
@@ -70,12 +70,12 @@ public abstract class NWayRoad implements Road {
     public void setCell(final List<Point> startPoints, final RoadData info) {
         for (final Point i : startPoints) {
             if (info.getSense().equals(DirOfMovement.EAST_WEST) || info.getSense().equals(DirOfMovement.WEST_EAST)) {
-                this.grid.setRow(i.getY(), new CellImpl(Type.SIMPLE));
+                this.grid.setRow(i.getY(), new CellImpl(CellConstraints.SIMPLE));
                 IntStream.range(0, this.grid.getNumberColumns()).boxed().forEach(x -> {
                     this.grid.getElement(Point.of(x, i.getY())).setPosition(Point.of(x, i.getY()));
                 });
             } else {
-                this.grid.setColumn(i.getX(), new CellImpl(Type.SIMPLE));
+                this.grid.setColumn(i.getX(), new CellImpl(CellConstraints.SIMPLE));
                 IntStream.range(0, this.grid.getNumberRows()).boxed().forEach(y -> {
                     this.grid.getElement(Point.of(i.getX(), y)).setPosition(Point.of(i.getX(), y));
                 });
