@@ -6,18 +6,18 @@ import java.util.Map;
 import view.controllers.UIController;
 
 /**
- *
+ * Forse questa classe potrebbe essere osservata da UIController?
  */
 public final class ViewParameters {
 
-    private UIController controller;
+    // private UIController controller;
     private Map<ControllerVariablesNames, Double> values;
 
     /**
      * @param controller
      */
     public ViewParameters(final UIController controller) {
-        this.controller = controller;
+        // this.controller = controller;
         this.values = new HashMap<>();
     }
 
@@ -33,6 +33,5 @@ public final class ViewParameters {
      */
     public void setValues(final Map<ControllerVariablesNames, Double> values) {
         this.values = values;
-        controller.notifyObservers();
     }
 }

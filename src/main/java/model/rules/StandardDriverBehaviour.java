@@ -32,7 +32,6 @@ public class StandardDriverBehaviour  extends AbstractDriverBehaviour implements
     private Map<Set<Vehicle>, LinkedList<Point>> carPaths;
     private TurningLeft turn;
 
-
     public StandardDriverBehaviour(final DriverSight sight) {
         this.sight = sight;
         this.setUpdater = new Update();
@@ -41,7 +40,6 @@ public class StandardDriverBehaviour  extends AbstractDriverBehaviour implements
         this.carPaths = new HashMap<>();
         this.turn = new TurningLeft();
     }
-
 
     public final void update(final Object object) {
         this.scenario =  (ScenarioImpl) object;

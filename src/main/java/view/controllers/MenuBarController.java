@@ -29,22 +29,6 @@ public class MenuBarController {
     }
 
     /**
-     * @open the selected file
-     * @param file
-     */
-    public void openRecent(final File file) {
-        //da cavare
-    }
-
-    /**
-     * @clears the recent list of files
-     */
-    @FXML
-    public void clear() {
-        //da cavare
-    }
-
-    /**
      * @exit the simulation
      */
     @FXML

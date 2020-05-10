@@ -2,6 +2,8 @@ package model.entities.road;
 
 import java.util.HashMap;
 import java.util.HashSet;
+import java.util.LinkedList;
+import java.util.List;
 import java.util.Map;
 import java.util.Set;
 import java.util.stream.IntStream;
@@ -22,10 +24,10 @@ import model.environment.grid.Grid;
 public class OneWayRoad extends NWayRoad  {
 
     private RoadData info;
-    private Point startPoint;
-    private Point endPoint;
+    private List<Point> startPoint;
+    private List<Point> endPoint;
     private Grid<Cell> grid;
-    private Map<String, Set<Lane>> road;
+  
 
     /**
      * 
@@ -33,57 +35,59 @@ public class OneWayRoad extends NWayRoad  {
      * @param grid
      */
     public OneWayRoad(final RoadData sd1, final Grid<Cell> grid) {
-        super(grid);
+        super(grid, sd1);
         this.info = sd1;
         this.grid = grid;
-        this.road = new HashMap<>();
+        this.startPoint = new LinkedList<>();
+        this.endPoint = new LinkedList<>();
     }
  
     /**
      * 
      * @param sense: the sense of the lane
      */
-    private void findStart(final DirOfMovement sense) {
+    @Override
+    List<Point> findStart(final DirOfMovement sense) {
 
         switch (sense) {
 
-        case WEST_EAST : this.startPoint = Point.of(0, this.distanceRow());
+        case WEST_EAST : this.startPoint.add(Point.of(0, this.distanceRow()));
         break;
 
-        case EAST_WEST : this.startPoint = Point.of(grid.getNumberColumns() - 1, this.distanceRow()); 
+        case EAST_WEST : this.startPoint.add(Point.of(grid.getNumberColumns() - 1, this.distanceRow())); 
         break;
 
-        case NORTH_SOUTH : this.startPoint = Point.of(this.distanceCol(), grid.getNumberRows() - 1);
+        case NORTH_SOUTH : this.startPoint.add(Point.of(this.distanceCol(), grid.getNumberRows() - 1));
         break;
 
-        case SOUTH_NORTH : this.startPoint = Point.of(this.distanceCol(), 0);
+        case SOUTH_NORTH : this.startPoint.add(Point.of(this.distanceCol(), 0));
 
         default:
-            this.startPoint = null;
         break;
         }
+        return this.startPoint;
     }
 
     /**
      * @param sense: the sense of the lane 
      */
-    private void findEnd(final DirOfMovement sense) {
+    @Override
+    List<Point> findEnd(final DirOfMovement sense) {
 
         switch (sense) {
 
-            case WEST_EAST : this.endPoint = Point.of(grid.getNumberColumns() - 1, this.distanceRow());
+            case WEST_EAST : this.endPoint.add(Point.of(grid.getNumberColumns() - 1, this.distanceRow()));
             break;
-    
-            case EAST_WEST : this.endPoint = Point.of(0, this.distanceRow()); 
+
+            case EAST_WEST : this.endPoint.add(Point.of(0, this.distanceRow())); 
             break;
  
-            case NORTH_SOUTH : this.endPoint = Point.of(this.distanceCol(), 0);
+            case NORTH_SOUTH : this.endPoint.add(Point.of(this.distanceCol(), 0));
             break;
 
-            case SOUTH_NORTH : this.endPoint = Point.of(this.distanceCol(), grid.getNumberRows() - 1);
+            case SOUTH_NORTH : this.endPoint.add(Point.of(this.distanceCol(), grid.getNumberRows() - 1));
 
             default:
-                this.endPoint = null;
             break;
         }
 
@@ -121,14 +125,6 @@ public class OneWayRoad extends NWayRoad  {
                 grid.getElement(Point.of(startPoint.getX(), y)).setPosition(Point.of(startPoint.getX(), y));
              });
         }
+        return this.endPoint;
     }
-
-    /**
-    *  {@inheritDoc}
-    */
-    @Override
-    public Map<String, Set<Lane>> getRoads() {
-        return this.road;
-    }
-
 }

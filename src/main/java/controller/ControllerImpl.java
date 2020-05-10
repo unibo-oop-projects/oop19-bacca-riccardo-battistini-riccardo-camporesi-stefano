@@ -30,7 +30,7 @@ public class ControllerImpl implements Controller {
         this.scenario.setInfo(paramHolder.getScenariodata());
         this.scenario.createEntities();
         this.scenario.createRulesDatabase();
-        this.view.initView();
+        this.view.loadBackground(scenario.getGrid());
     }
 
     /**

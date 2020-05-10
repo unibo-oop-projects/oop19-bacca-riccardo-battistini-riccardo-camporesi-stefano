@@ -163,6 +163,11 @@ public class ScenarioImpl implements Scenario {
         this.setStatus(ScenarioStatus.SETUP);
     }
 
+    @Override
+    public Grid<Cell> getGrid() {
+        return grid;
+    }
+    
     /**
      * @return the factory
      */

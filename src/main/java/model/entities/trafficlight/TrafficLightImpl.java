@@ -1,38 +1,27 @@
 package model.entities.trafficlight;
 
-import org.apache.commons.lang3.tuple.Pair;
+import java.util.LinkedList;
+import java.util.Queue;
 
 import constraints.DirOfMovement;
 import model.environment.Point;
-import utils.Log;
-import utils.counter.BoundedCounterImpl;
-import utils.counter.CounterImpl;
-import utils.counter.PhasedCounter;
-import utils.counter.PhasedCounterImpl;
-
-import static constraints.TrafficLightConstraints.GREEN_DEFAULT_DURATION;
-import static constraints.TrafficLightConstraints.RED_DEFAULT_DURATION;
-import static constraints.TrafficLightConstraints.YELLOW_DEFAULT_DURATION;
-
-import java.util.List;
-import java.util.function.Supplier;
 
 /**
  *
  */
 public final class TrafficLightImpl implements TrafficLight {
 
-
-    private final PhasedCounter<Phase> timer;
-    private Phase phase;
+    private Queue<Phase> phases;
     private Point position;
     private DirOfMovement sense;
+    private Phase currentPhase;
 
-    private TrafficLightImpl(final PhasedCounter<Phase> timer, final Point position, final DirOfMovement sense, final Phase phase) {
-        this.phase = phase;
+    private TrafficLightImpl(final Point position, final DirOfMovement sense, final Phase startingPhase) {
+        this.phases = new LinkedList<>();
         this.position = position;
         this.sense = sense;
-        this.timer = timer;
+        initializeQueue(startingPhase);
+        this.updateQueue();
     }
 
     /**
@@ -43,31 +32,8 @@ public final class TrafficLightImpl implements TrafficLight {
      * @param startingPhase
      * @return a new {@link TrafficLight} which starting phase is Green.
      */
-    public static TrafficLightImpl createTrafficLight(final Point position, final DirOfMovement sense, final Status startingPhase) {
-        final List<Pair<Status, Integer>> phases =  List.of(
-            Pair.of(Status.GREEN, GREEN_DEFAULT_DURATION),
-            Pair.of(Status.YELLOW, YELLOW_DEFAULT_DURATION), 
-            Pair.of(Status.RED, RED_DEFAULT_DURATION));
-        TrafficLight trLight = new TrafficLightImpl(new PhasedCounterImpl<Status>(phases,
-                new BoundedCounterImpl(GREEN_DEFAULT_DURATION, new CounterImpl(0))), position, sense);
-        trLight.updateStatus();
-        int phaseDuration;
-        switch (startingPhase) {
-            case GREEN:
-                phaseDuration = GREEN_DEFAULT_DURATION;
-                break;
-            case YELLOW:
-                phaseDuration = YELLOW_DEFAULT_DURATION;
-                break;
-            case RED:
-                phaseDuration = RED_DEFAULT_DURATION;
-                break;
-            default:
-                Log.getConsoleLogger().info("No valid phase found, switching to GREEN starting phase");
-                phaseDuration = GREEN_DEFAULT_DURATION;
-        }
-
-        return new TrafficLightImpl(new PhasedCounterImpl<Status>(phases, new BoundedCounterImpl(phaseDuration, new CounterImpl(0))), position, sense);
+    public static TrafficLightImpl createTrafficLight(final Point position, final DirOfMovement sense, final Phase startingPhase) {
+        return new TrafficLightImpl(position, sense, startingPhase);
     }
 
     /**
@@ -75,36 +41,28 @@ public final class TrafficLightImpl implements TrafficLight {
      */
     @Override
     public Phase getStatus() {
-        return this.phase;
+        return currentPhase;
+    }
+
+    private void initializeQueue(final Phase startingPhase) {
+        Phase other = startingPhase.equals(Phase.RED) ? Phase.GREEN : Phase.RED;
+        phases.add(startingPhase);
+        phases.add(Phase.YELLOW);
+        phases.add(other);
+        phases.add(Phase.YELLOW);
+    }
+
+    private void updateQueue() {
+        currentPhase = phases.poll();
+        phases.add(currentPhase);
     }
 
     /**
-     *  {@inheritDoc}
+     * switch the status of the traffic light following the sequence GREEN-YELLOW-RED.
      */
     @Override
-    public void updateStatus() {
-        timer.increment();
-        if (timer.getCurrentPhase() != phase) {
-            setStatus();
-        }
-    }
-
-    private void setStatus() {
-
-        switch (timer.getCurrentPhase()) {
-
-            case GREEN:
-                this.phase = Phase.YELLOW;
-                break;
-            case YELLOW:
-                this.phase = Phase.RED;
-                break;
-            case RED:
-                this.phase = Phase.GREEN;
-                break;
-            default:
-                break;
-        }
+    public void updatePhase() {
+        this.updateQueue();
     }
 
     @Override
@@ -131,12 +89,6 @@ public final class TrafficLightImpl implements TrafficLight {
     @Override
     public void setSense(final DirOfMovement sense) {
         this.sense = sense;
-    }
-
-    @Override
-    public String toString() {
-        return "TrafficLightImpl [timer=" + timer + ", status=" + status + ", position=" + position + ", sense=" + sense
-                + "]";
     }
 
 }
