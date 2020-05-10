@@ -6,6 +6,7 @@ import view.utils.ViewParameters;
 
 import java.util.Set;
 
+import javafx.application.Platform;
 import javafx.fxml.FXML;
 import javafx.scene.canvas.Canvas;
 import javafx.scene.control.TextField;
@@ -48,9 +49,11 @@ public class SimTabController {
      * @param trafficLights
      */
     public void updateFrame(final Set<Vehicle> vehicles, final Set<TrafficLight> trafficLights) {
-        this.updateStrategy.composeFrame(vehicles);
-        // List<String> values = updateStrategy.updateTrafficLightWidget(trafficLights);
-        this.updateStrategy.renderCanvas();
+        Platform.runLater(() -> {
+            this.updateStrategy.composeFrame(vehicles);
+            // List<String> values = updateStrategy.updateTrafficLightWidget(trafficLights);
+            this.updateStrategy.renderCanvas();
+        });
     }
 
     /**
@@ -58,9 +61,11 @@ public class SimTabController {
      * @param grid
      */
     public void renderBackground(final Grid<Cell> grid) {
-        this.updateStrategy = new UpdateViewStrategyImpl(this.canvas);
-        this.updateStrategy.createBackground(grid);
-        this.updateStrategy.renderBackground();
+        Platform.runLater(() -> {
+            this.updateStrategy = new UpdateViewStrategyImpl(this.canvas);
+            this.updateStrategy.createBackground(grid);
+            this.updateStrategy.renderBackground();
+        });
     }
 
 }
