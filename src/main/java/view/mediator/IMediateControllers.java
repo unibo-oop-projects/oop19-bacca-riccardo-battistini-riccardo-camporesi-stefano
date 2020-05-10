@@ -8,13 +8,13 @@ import view.controllers.MenuBarController;
 public interface IMediateControllers {
 
     /**
-     * 
+     *
      * @param controller
      */
     void registerMenuBarController(MenuBarController controller);
 
     /**
-     * 
+     *
      * @param controller
      */
     void registerControlPanelController(ControlPanelController controller);
@@ -25,7 +25,7 @@ public interface IMediateControllers {
     void menuBarControllerDoSomething();
 
     /**
-     * 
+     *
      */
     void controlPanelControllerOperateOn() throws IOException;
 }

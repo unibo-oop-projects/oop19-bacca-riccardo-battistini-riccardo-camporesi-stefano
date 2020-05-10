@@ -8,49 +8,46 @@ import java.util.Set;
 
 import org.apache.commons.lang3.tuple.Pair;
 
-import model.observer.Observer;
-import utils.counter.BoundedCounter;
-import utils.counter.BoundedCounterImpl;
-import utils.counter.CounterImpl;
-
 public class PhaseManagerImpl<T> implements PhaseManager<T> {
 
     private final Queue<Pair<T, Integer>> phaseQueue;
-    private final Set<Observer> observers;
-    private final BoundedCounter timer;
+    private final Set<TrafficLightObserver> observers;
+    private int timer;
     private Pair<T, Integer> currentPhase;
 
     public PhaseManagerImpl(final LinkedList<Pair<T, Integer>> list) {
-        this.phaseQueue = list;
+        this.phaseQueue = Objects.requireNonNull(list);
         this.observers = new HashSet<>();
         this.initialize();
-        this.timer = new BoundedCounterImpl(currentPhase.getValue(),
-                new CounterImpl(0));
+        this.timer = this.currentPhase.getValue();
     }
 
     private void initialize() {
-        this.currentPhase = phaseQueue.poll();
-        this.phaseQueue.add(currentPhase);
+        this.currentPhase = this.phaseQueue.poll();
+        this.phaseQueue.add(this.currentPhase);
     }
 
     /**
-     * 
+     *
      */
+    @Override
     public void update() {
-        this.timer.increment();
+        this.timer--;
 
-        if (timer.isOver()) {
+        if (this.timer == 0) {
             this.initialize();
-            this.timer.reset(currentPhase.getValue());
+            this.timer = this.currentPhase.getValue();
             this.notifyObservers();
         }
     }
 
     /**
      * Adds a new observer to the list of observers of this class.
+     *
      * @param obs
      */
-    public void register(final Observer obs) {
+    @Override
+    public void attach(final TrafficLightObserver obs) {
         Objects.requireNonNull(obs);
         this.observers.add(obs);
     }
@@ -58,7 +55,8 @@ public class PhaseManagerImpl<T> implements PhaseManager<T> {
     /**
      * @param obs
      */
-    public void unregister(final Observer obs) {
+    @Override
+    public void detach(final TrafficLightObserver obs) {
         Objects.requireNonNull(obs);
         this.observers.remove(obs);
     }
@@ -66,7 +64,8 @@ public class PhaseManagerImpl<T> implements PhaseManager<T> {
     /**
      * this method notify observers to update.
      */
+    @Override
     public void notifyObservers() {
-        this.observers.forEach(x -> x.update(this));
+        this.observers.forEach(x -> x.updatePhase());
     }
 }

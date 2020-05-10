@@ -10,10 +10,8 @@ import model.entities.vehicle.Vehicle;
 import model.environment.Point;
 import model.environment.cell.Cell;
 import model.environment.grid.Grid;
-import model.observer.Observer;
 import model.rules.StandardDriverBehaviour;
 import model.rules.utils.RulesDatabase;
-import view.utils.ControllerVariablesNames;
 
 public interface Scenario {
 
@@ -25,7 +23,7 @@ public interface Scenario {
 
     RulesDatabase getDatabase();
 
-    void update(double deltaTime, Map<ControllerVariablesNames, Double> parameters);
+    void update(double deltaTime);
 
     StandardDriverBehaviour getBehaviour();
 

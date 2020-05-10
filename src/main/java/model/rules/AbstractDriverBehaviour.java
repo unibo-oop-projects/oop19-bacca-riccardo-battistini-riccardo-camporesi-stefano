@@ -14,7 +14,7 @@ public abstract class AbstractDriverBehaviour implements DriverBehaviour, Observ
      * @return false if there is one value of the specified map with empty optional.
      */
     public final boolean isPresent(final Map<Phase, Optional<Integer>> distFromTrafficLight) {
-        for (Entry<Phase, Optional<Integer>> entry: distFromTrafficLight.entrySet()) {
+        for (final Entry<Phase, Optional<Integer>> entry : distFromTrafficLight.entrySet()) {
             if (entry.getValue().isEmpty()) {
                 return false;
             }
@@ -23,7 +23,7 @@ public abstract class AbstractDriverBehaviour implements DriverBehaviour, Observ
     }
 
     /**
-     * 
+     *
      * @param distFromTrafficLight
      * @return the only value of the specified map.
      */
@@ -32,7 +32,7 @@ public abstract class AbstractDriverBehaviour implements DriverBehaviour, Observ
     }
 
     /**
-     * 
+     *
      * @param distFromTrafficLight
      * @return the only key associated with the only value on this map.
      */

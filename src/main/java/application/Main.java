@@ -9,9 +9,9 @@ import model.ScenarioImpl;
 import view.View;
 import view.ViewImpl;
 
-/** 
+/**
  * This class represent the Main class of TrafficSimulator.
- */ 
+ */
 public final class Main extends Application {
 
     @Override

@@ -5,7 +5,8 @@ import javafx.scene.image.Image;
 public final class ImageLoader {
 
     /**
-     * Return an {@link Image} from the given tile type. 
+     * Return an {@link Image} from the given tile type.
+     * 
      * @param tile the image to be loaded
      * @return the tile image loaded from the disk
      */

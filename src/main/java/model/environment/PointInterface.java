@@ -13,6 +13,7 @@ public interface PointInterface {
     /**
      * Changes the current abscissa, incrementing or decrementing its value
      * depending on the argument passed.
+     * 
      * @param x the value that will be added to the current abscissa
      * @return a new immutable Point2D with modified abscissa
      */
@@ -26,6 +27,7 @@ public interface PointInterface {
     /**
      * Changes the current ordinate, incrementing or decrementing its value
      * depending on the argument passed.
+     * 
      * @param y the value that will be added to the current ordinate
      * @return a new immutable Point2D with modified ordinate
      */
@@ -39,6 +41,7 @@ public interface PointInterface {
     /**
      * Changes the current coordinate, incrementing or decrementing its value
      * depending on the arguments passed.
+     * 
      * @param x the value that will be added to the current abscissa
      * @param y the value that will be added to the current ordinate
      * @return a new immutable Point2D

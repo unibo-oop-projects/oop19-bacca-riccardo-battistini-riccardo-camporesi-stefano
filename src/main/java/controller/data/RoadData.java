@@ -11,34 +11,34 @@ public final class RoadData {
     private int lanesNumber;
     private DirOfMovement sense;
 
-    public RoadData(final String name, final int lanesNumber, final DirOfMovement sense) { 
+    public RoadData(final String name, final int lanesNumber, final DirOfMovement sense) {
         this.name = name;
         this.lanesNumber = lanesNumber;
         this.sense = sense;
     }
 
     public String getName() {
-            return name;
+        return name;
     }
 
     public int getLanesNumber() {
-            return lanesNumber;
+        return lanesNumber;
     }
 
     public DirOfMovement getSense() {
-            return sense;
+        return sense;
     }
 
     public void setName(final String name) {
-            this.name = name;
+        this.name = name;
     }
 
     public void setLanesNumber(final int lanesNumber) {
-            this.lanesNumber = lanesNumber;
+        this.lanesNumber = lanesNumber;
     }
 
     public void setSense(final DirOfMovement sense) {
-            this.sense = sense;
+        this.sense = sense;
     }
 
     @Override

@@ -11,7 +11,7 @@ val javaFXModules = listOf(
     "base",
     "controls",
     "fxml",
-    "swing",
+    //"swing",
     "graphics"
 )
 
@@ -19,14 +19,18 @@ val supportedPlatforms = listOf("linux", "mac", "win")
 
 dependencies {
 
-    implementation("com.google.guava:guava:28.1-jre")
+    //implementation("com.google.guava:guava:28.1-jre")
     implementation("org.apache.commons:commons-lang3:3.6")
+    
+    // Logging with simple slf4j    
+  	compile("org.slf4j:slf4j-api:1.7.30")
+    //testCompile("org.slf4j:slf4j-simple:1.7.30")
+    
+    compile("ch.qos.logback:logback-classic:1.2.3")
+	compile("ch.qos.logback:logback-core:1.2.3")
+    
 
-    // Logging with log4j and slf4j as bridge
-    compile("org.apache.logging.log4j:log4j-api:2.13.1")
-    compile("org.apache.logging.log4j:log4j-core:2.13.1")
-    compile("org.apache.logging.log4j:log4j-slf4j-impl:2.13.1")
-	 
+	
 	// JGraphT library for using graphs in Java
     compile("org.jgrapht:jgrapht-jdk1.5:0.7.3")
      

@@ -5,7 +5,7 @@ public class StageManager {
     private final StageFactory scenefactory = new StageFactory();
 
     public final StageFactory getScenefactory() {
-        return scenefactory;
+        return this.scenefactory;
     }
 
 }

@@ -10,27 +10,30 @@ import model.observer.Subject;
 
 public class RulesDatabase implements Subject {
 
-    private Set<Observer> observers;
+    private final Set<Observer> observers;
     private ScenarioImpl scenario;
 
     public RulesDatabase() {
         this.observers = new HashSet<>();
-   }
+    }
 
     public final void modifyScenarioInstance(final ScenarioImpl scenario) {
         this.scenario = scenario;
-        notifyObservers();
+        this.notifyObservers();
     }
 
+    @Override
     public final void register(final Observer obj) {
-        observers.add(Optional.of(obj).orElseThrow());
+        this.observers.add(Optional.of(obj).orElseThrow());
     }
 
+    @Override
     public final void unregister(final Observer obj) {
-        observers.remove(obj);
+        this.observers.remove(obj);
     }
 
+    @Override
     public final void notifyObservers() {
-        observers.forEach(x -> x.update(this.scenario));
+        this.observers.forEach(x -> x.update(this.scenario));
     }
 }

@@ -1,37 +1,29 @@
 package model.entities.road;
 
-import model.entities.lane.Lane;
-import model.entities.lane.LaneImpl;
 import model.environment.Point;
 import model.environment.cell.Cell;
 import constraints.CellConstraints;
 import model.environment.cell.CellImpl;
 import model.environment.grid.Grid;
 
-import java.util.HashMap;
-import java.util.HashSet;
 import java.util.LinkedList;
 import java.util.List;
-import java.util.Map;
-import java.util.Set;
-import java.util.stream.IntStream;
 
 import constraints.DirOfMovement;
 import controller.data.RoadData;
 
 /**
- * 
+ *
  */
 public class TwoWayRoad extends NWayRoad {
 
-        private RoadData info;
-        private List<Point> startPoints;
-        private List<Point> endPoints;
-        private Grid<Cell> grid;
-        
+    private final RoadData info;
+    private final List<Point> startPoints;
+    private final List<Point> endPoints;
+    private final Grid<Cell> grid;
 
     /**
-     * 
+     *
      * @param info
      * @param grid
      */
@@ -41,35 +33,39 @@ public class TwoWayRoad extends NWayRoad {
         this.grid = grid;
         this.startPoints = new LinkedList<>();
         this.endPoints = new LinkedList<>();
-        
+
     }
 
-   /**
-    * trovo i punti di inizio delle lane relativa e una road , è la n-esima strada (o orizzontale o verticale).
-    */
+    /**
+     * trovo i punti di inizio delle lane relativa e una road , è la n-esima strada
+     * (o orizzontale o verticale).
+     */
+    @Override
     List<Point> findStart(final DirOfMovement sense) {
 
         if (sense.equals(DirOfMovement.WEST_EAST) || sense.equals(DirOfMovement.EAST_WEST)) {
             this.startPoints.add(Point.of(0, this.distanceRow()));
-            this.startPoints.add(Point.of(grid.getNumberColumns() - 1, this.distanceRow() + 1));
-        }
-        else {
-            this.startPoints.add(Point.of(this.distanceCol(), grid.getNumberRows() - 1));
+            this.startPoints.add(Point.of(this.grid.getNumberColumns() - 1, this.distanceRow() + 1));
+        } else {
+            this.startPoints.add(Point.of(this.distanceCol(), this.grid.getNumberRows() - 1));
             this.startPoints.add(Point.of(this.distanceCol() + 1, 0));
 
         }
         return this.startPoints;
     }
 
-     List<Point> findEnd(final DirOfMovement sense) {
+    /**
+     *
+     */
+    @Override
+    List<Point> findEnd(final DirOfMovement sense) {
 
         if (sense.equals(DirOfMovement.EAST_WEST) || sense.equals(DirOfMovement.WEST_EAST)) {
-            this.endPoints.add(Point.of(grid.getNumberColumns() - 1, this.distanceRow()));
+            this.endPoints.add(Point.of(this.grid.getNumberColumns() - 1, this.distanceRow()));
             this.endPoints.add(Point.of(0, this.distanceRow() + 1));
-        }
-        else {
+        } else {
             this.endPoints.add(Point.of(this.distanceCol(), 0));
-            this.endPoints.add(Point.of(this.distanceCol() + 1, grid.getNumberRows() - 1));
+            this.endPoints.add(Point.of(this.distanceCol() + 1, this.grid.getNumberRows() - 1));
         }
         return this.endPoints;
     }

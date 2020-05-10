@@ -17,5 +17,6 @@ public final class TrafficLightConstraints {
      */
     public static final int RED_DEFAULT_DURATION = 5;
 
-    private TrafficLightConstraints() { }
+    private TrafficLightConstraints() {
+    }
 }

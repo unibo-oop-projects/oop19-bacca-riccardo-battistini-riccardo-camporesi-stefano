@@ -1,18 +1,13 @@
 package model.entities.vehicle;
 
 import constraints.DirOfMovement;
-import model.Entity;
 import model.environment.Point;
 import constraints.VehicleConstraints.Status;
 
 /**
- * 
+ *
  */
 public interface Vehicle {
-
-/**
- * 
- */
 
 
 /**
@@ -73,5 +68,4 @@ void setStatus(Status status);
 
 
 String toString();
-
 }

@@ -19,21 +19,21 @@ import static javafx.scene.paint.Color.PURPLE;
 public final class ColorUtils {
 
     /**
-     * A list of colours that will be used to represent vehicles. 
+     * A list of colours that will be used to represent vehicles.
      */
-    public static final List<Color> VEHICLE_COLOURS = 
-            List.of(ORANGE, RED, PURPLE, BLUE, YELLOW);
+    public static final List<Color> VEHICLE_COLOURS = List.of(ORANGE, RED, PURPLE, BLUE, YELLOW);
 
     /**
-     * A list of colours that will be used to represent traffic lights. 
+     * A list of colours that will be used to represent traffic lights.
      */
-    public static final List<Color> TRAFFIC_LIGHT_COLOURS = 
-            List.of(RED, YELLOW, GREEN, GREY);
+    public static final List<Color> TRAFFIC_LIGHT_COLOURS = List.of(RED, YELLOW, GREEN, GREY);
 
-    private ColorUtils() { }
+    private ColorUtils() {
+    }
 
     /**
      * Returns a random colour chosen from the given list.
+     * 
      * @param colours the list from which colours can be picked
      * @return a random drawn colour
      */
