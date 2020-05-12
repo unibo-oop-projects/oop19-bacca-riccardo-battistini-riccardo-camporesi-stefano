@@ -9,7 +9,6 @@ import java.util.Set;
 import java.util.Map.Entry;
 
 import static constraints.VehicleConstraints.CONST_ACCELERATION;
-import static constraints.VehicleConstraints.MAX_VELOCITY;
 import static constraints.VehicleConstraints.Status;
 import model.ScenarioImpl;
 import model.entities.trafficlight.TrafficLight;
@@ -64,16 +63,16 @@ public class StandardDriverBehaviour extends AbstractDriverBehaviour implements 
      */
     private void setVelocity() {
         for (final Vehicle v : this.vehicles) {
-            final Optional<Integer> distFromObstacle = this.sight.getObstacle(v, this.getVehicles(),
-                    this.scenario.getCrossRoad(), this.turn);
+            System.out.println("velocità prima: " + v.getVelocity());
+            final Optional<Integer> distFromObstacle = this.sight.getObstacle(v, this.getVehicles(), this.scenario.getCrossRoad(), this.turn);
             final Map<Phase, Optional<Integer>> distFromTrafficLight = this.sight.getTrafficLightObstacle(v.getPosition(),
                     v.getAreaOfControl(), v.getSense(), this.trafficLights);
 
             if (distFromObstacle.isPresent() && !this.isPresent(distFromTrafficLight)
                     || distFromObstacle.isPresent() && this.isPresent(distFromTrafficLight)) {
                 System.out.println("1");
-                v.setVelocity((distFromObstacle.get() < v.getVelocity()) ? distFromObstacle.get()
-                        : Math.min(v.getVelocity() + CONST_ACCELERATION, MAX_VELOCITY));
+                v.setVelocity((distFromObstacle.get() < v.getVelocity()) ? Math.max(distFromObstacle.get(), 0)
+                        : Math.min(v.getVelocity() + CONST_ACCELERATION, v.getMaxVel()));
 
             } else if (distFromObstacle.isEmpty() && this.isPresent(distFromTrafficLight)) {
                 System.out.println("2");
@@ -81,14 +80,18 @@ public class StandardDriverBehaviour extends AbstractDriverBehaviour implements 
                         || this.getTrafficLightStatus(distFromTrafficLight).equals(Phase.YELLOW)) {
                     v.setVelocity(this.getTrafficLightDistance(distFromTrafficLight).get() < v.getVelocity()
                             ? Math.max(this.getTrafficLightDistance(distFromTrafficLight).get(), 0)
-                            : Math.min(v.getVelocity() + CONST_ACCELERATION, MAX_VELOCITY));
+                            : Math.min(v.getVelocity() + CONST_ACCELERATION, v.getMaxVel()));
                 } else {
-                    v.setVelocity(Math.min(v.getVelocity() + CONST_ACCELERATION, MAX_VELOCITY));
+                    v.setVelocity(Math.min(v.getVelocity() + CONST_ACCELERATION, v.getMaxVel()));
                 }
             } else {
                 System.out.println("3");
-                v.setVelocity(Math.min(v.getVelocity() + CONST_ACCELERATION, MAX_VELOCITY));
+                v.setVelocity(Math.min(v.getVelocity() + CONST_ACCELERATION, v.getMaxVel()));
             }
+            if (v.getVelocity() == 0) {
+                v.setStatus(Status.IDLE);
+            }
+            System.out.println("velocità dopo: " + v.getVelocity());
         }
         this.setUpdater.accept(this.getVehicles());
     }
@@ -104,7 +107,10 @@ public class StandardDriverBehaviour extends AbstractDriverBehaviour implements 
     }
 
     private void move() {
+        System.out.println(this.carPaths);
         for (final Vehicle v : this.vehicles) {
+            System.out.println("movimento del veicolo: PRIMA\n");
+            System.out.println(v.getPosition());
             for (final Entry<Set<Vehicle>, LinkedList<Point>> entry : this.carPaths.entrySet()) {
                 if (entry.getKey().contains(v)) {
                     for (int i = 0; i < entry.getValue().size() - 1; i++) {
@@ -114,6 +120,7 @@ public class StandardDriverBehaviour extends AbstractDriverBehaviour implements 
                             if (v.getPosition().equals(entry.getValue().get(entry.getValue().size() - 1))) {
                                 v.setStatus(Status.EXITING);
                             }
+                            System.out.println("DOPO: " + v.getPosition());
                             break;
                         }
                     }

@@ -17,6 +17,7 @@ import model.rules.sight.DriverSight;
 import model.rules.utils.RulesDatabase;
 import view.ViewImpl;
 import model.entities.road.Road;
+import model.entities.trafficlight.PhaseManager;
 import model.entities.trafficlight.TrafficLight;
 import model.entities.vehicle.Vehicle;
 import model.environment.Point;
@@ -29,6 +30,7 @@ public class ScenarioImpl implements Scenario {
 
     private static final Logger LOGGER = LoggerFactory.getLogger(ViewImpl.class);
 
+    private VehicleQueue vehicleQueue;
     private RulesDatabase database;
     private ScenarioData infoScenario;
     private Grid<Cell> grid;
@@ -41,6 +43,7 @@ public class ScenarioImpl implements Scenario {
     private DriverSight sight;
     private StandardDriverBehaviour behaviour;
     private ScenarioStatus status;
+    private PhaseManager<TrafficLight.Phase> phMan;
 
     public ScenarioImpl() {
         this.carPaths = new HashMap<>();
@@ -49,7 +52,7 @@ public class ScenarioImpl implements Scenario {
         this.mergedLane = new SimpleDirectedWeightedGraph<>(DefaultWeightedEdge.class);
         this.carPaths = new HashMap<>();
         this.factory = new EntityFactory();
-        this.setTrafficLights(new HashSet<>());
+        this.trafficLights = new HashSet<>();
     }
 
     @Override
@@ -60,19 +63,21 @@ public class ScenarioImpl implements Scenario {
         this.mergedLane = this.factory.createGraph(this.roads);
         this.vehicles = this.factory.createVehicles(this.infoScenario.getVehicles(), this.roads);
         this.vehicles
-                .forEach(vehicle -> this.factory.setVehiclesPath(vehicle, this.carPaths, this.mergedLane, this.grid));
+            .forEach(vehicle -> this.factory.setVehiclesPath(vehicle, this.carPaths, this.mergedLane, this.grid));
         this.setTrafficLights(this.factory.createTrafficLights(this.infoScenario.getRoads(), this.grid));
+        this.phMan = this.factory.createPhaseManager(this.trafficLights);
         this.database.modifyScenarioInstance(this);
+        this.vehicleQueue.attachToLane();
     }
 
     @Override
     public final void createRulesDatabase() {
         this.database = new RulesDatabase();
+        this.vehicleQueue = new VehicleQueueImpl();
         this.sight = new DriverSight();
         this.behaviour = new StandardDriverBehaviour(this.sight); // qui va passato anche un set di trafficlight
         this.database.register(this.behaviour);
-        this.database.modifyScenarioInstance(this);
-
+        this.database.register(this.vehicleQueue);
     }
 
     /**
@@ -146,6 +151,11 @@ public class ScenarioImpl implements Scenario {
     @Override
     public void update(final double deltaTime) {
         LOGGER.error("{} time passed since the last update", deltaTime);
+        vehicleQueue.update();
+        vehicleQueue.flush();
+        this.behaviour.roadSight();
+        this.phMan.update();
+        this.database.modifyScenarioInstance(this);
     }
 
     @Override
@@ -191,6 +201,13 @@ public class ScenarioImpl implements Scenario {
      */
     public EntityFactory getFactory() {
         return this.factory;
+    }
+
+    /**
+     * @return the roads
+     */
+    public Set<Road> getRoads() {
+        return roads;
     }
 
 }
