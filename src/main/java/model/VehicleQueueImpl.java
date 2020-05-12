@@ -12,20 +12,28 @@ import static constraints.VehicleConstraints.Status;
 
 public final class VehicleQueueImpl implements VehicleQueue {
 
+    private Queue<Vehicle> vehicleQueue = new LinkedList<>();
+    private Set<Road> roads;
+    private Set<Vehicle> vehicles;
+
+
     @Override
-    public void attachToLane(final Set<Vehicle> vehicles, final Set<Road> roads) {
+    public void attachToLane() {
         vehicles.forEach(v -> {
             if (v.getStatus().equals(Status.ENTERING)) {
-                v.setPosition(this.findStart(v, roads));
+                vehicleQueue.add(v);
             }
         });
     }
 
     @Override
-    public void flush(final Vehicle v) {
-        if (v.getStatus().equals(Status.EXITING)) {
-            v.setStatus(Status.ENTERING);
-        }
+    public void flush() {
+        vehicles.forEach(v -> {
+            if (v.getStatus().equals(Status.EXITING)) {
+                v.setStatus(Status.ENTERING);
+                vehicleQueue.add(v);
+            }
+        });
     }
 
     private Point findStart(final Vehicle vehicle, final Set<Road> roads) {
@@ -33,6 +41,21 @@ public final class VehicleQueueImpl implements VehicleQueue {
         roads.stream().flatMap(i -> i.getRoads().entrySet().stream()).flatMap(j -> j.getValue().stream())
                 .filter(k -> k.getSense().equals(vehicle.getSense())).forEach(l -> startPoint.add(l.getStart()));
         return startPoint.poll();
+    }
+
+
+    public void update() {
+        if (!vehicleQueue.isEmpty()) {
+            Vehicle vehicle = vehicleQueue.poll();
+            vehicle.setPosition(this.findStart(vehicle, this.roads));
+        }
+    }
+
+    @Override
+    public void update(final Object object) {
+        ScenarioImpl scenario = (ScenarioImpl) object;
+        this.vehicles = scenario.getVehicles();
+        this.roads = scenario.getRoads();
     }
 
 }
