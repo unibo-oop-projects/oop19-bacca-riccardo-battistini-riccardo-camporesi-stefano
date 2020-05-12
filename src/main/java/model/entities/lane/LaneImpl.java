@@ -74,18 +74,26 @@ public class LaneImpl implements Lane {
     private Lane setCrossroad() {
 
         if (this.sense.equals(DirOfMovement.EAST_WEST) || this.sense.equals(DirOfMovement.WEST_EAST)) {
-            if (lanesNumber == 2) {
-                this.grid.getElement(Point.of((int) Math.ceil((double) GridConstraints.GRID_HEIGHT / (2)), this.start.getY())).setType(CellConstraints.CROSSROAD);
-                this.grid.getElement(Point.of((int) Math.ceil((double) GridConstraints.GRID_HEIGHT / (2)) + 1, this.start.getY())).setType(CellConstraints.CROSSROAD);
-            } else {
-                this.grid.getElement(Point.of((int) Math.ceil((double) GridConstraints.GRID_HEIGHT / (2)), this.start.getY())).setType(CellConstraints.CROSSROAD);
+            switch (lanesNumber) {
+
+            case 1: this.grid.getElement(Point.of((int) Math.ceil((double) GridConstraints.GRID_HEIGHT / (2)), this.start.getY())).setType(CellConstraints.CROSSROAD);
+            break;
+
+            case 2: this.grid.getElement(Point.of((int) Math.ceil((double) GridConstraints.GRID_HEIGHT / (2)), this.start.getY())).setType(CellConstraints.CROSSROAD);
+                    this.grid.getElement(Point.of((int) Math.ceil((double) GridConstraints.GRID_HEIGHT / (2)) + 1, this.start.getY())).setType(CellConstraints.CROSSROAD);
+                    break;
+            default : 
+                    break;
             }
         } else {
-            if (lanesNumber == 2) {
-                this.grid.getElement(Point.of(this.start.getX(), (int) Math.ceil((double) GridConstraints.GRID_WIDTH / (2)))).setType(CellConstraints.CROSSROAD);
-                this.grid.getElement(Point.of(this.start.getX(), (int) Math.ceil((double) GridConstraints.GRID_WIDTH / (2)) + 1)).setType(CellConstraints.CROSSROAD);
-            } else {
-                this.grid.getElement(Point.of(this.start.getX(), (int) Math.ceil((double) GridConstraints.GRID_WIDTH / (2)))).setType(CellConstraints.CROSSROAD);
+            switch (lanesNumber) {
+            case 1: this.grid.getElement(Point.of(this.start.getX(), (int) Math.ceil((double) GridConstraints.GRID_WIDTH / (2)))).setType(CellConstraints.CROSSROAD);
+                    break;
+            case 2: this.grid.getElement(Point.of(this.start.getX(), (int) Math.ceil((double) GridConstraints.GRID_WIDTH / (2)))).setType(CellConstraints.CROSSROAD);
+                    this.grid.getElement(Point.of(this.start.getX(), (int) Math.ceil((double) GridConstraints.GRID_WIDTH / (2)) + 1)).setType(CellConstraints.CROSSROAD);
+                    break;
+            default:
+                    break;
             }
         }
         return this;
