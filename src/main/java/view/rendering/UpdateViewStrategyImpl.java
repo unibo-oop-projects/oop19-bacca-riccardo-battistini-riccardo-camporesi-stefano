@@ -1,8 +1,5 @@
 package view.rendering;
 
-import static constraints.GridConstraints.GRID_HEIGHT;
-import static constraints.GridConstraints.GRID_WIDTH;
-
 import java.util.List;
 import java.util.Set;
 
@@ -20,6 +17,7 @@ import model.entities.vehicle.Vehicle;
 import model.environment.Point;
 import model.environment.cell.Cell;
 import model.environment.grid.Grid;
+import view.utils.ColorUtils;
 import view.utils.images.ImageManager;
 import view.utils.images.Tiles;
 
@@ -27,6 +25,9 @@ public class UpdateViewStrategyImpl implements UpdateViewStrategy {
 
     private static final Logger LOGGER = LoggerFactory.getLogger(UpdateViewStrategyImpl.class);
     private static final ImageManager IMAGE_MANAGER = ImageManager.getImageLoaderInstance();
+    private static final int DRAWING_DIM = 78;
+    private static final int CANVAS_DIM = 1248;
+    private static final int ZOOMED_IMAGE = 320;
 
     private final int canvasWidth;
     private final int canvasHeight;
@@ -34,9 +35,10 @@ public class UpdateViewStrategyImpl implements UpdateViewStrategy {
     private final int cellHeight;
 
     private final WritableImage backgroundImage;
-    private final boolean imageBuilt;
+    private boolean imageBuilt;
     private final GraphicsContext gc;
-    private Image frame;
+    private WritableImage zoom = new WritableImage(CANVAS_DIM / 2, CANVAS_DIM / 2);
+    private WritableImage zoomFrame = new WritableImage(CANVAS_DIM / 2, CANVAS_DIM / 2);
 
     /**
      * Canvas width and height can assume only fixed values based on the resolution
@@ -46,12 +48,12 @@ public class UpdateViewStrategyImpl implements UpdateViewStrategy {
      */
     public UpdateViewStrategyImpl(final Canvas canvas) {
         this.gc = canvas.getGraphicsContext2D();
-        this.canvasWidth = (int) canvas.getWidth();
-        this.canvasHeight = (int) canvas.getHeight();
-        this.backgroundImage = new WritableImage(this.canvasWidth, this.canvasHeight);
+        this.canvasWidth = /*(int) canvas.getWidth();*/ CANVAS_DIM;
+        this.canvasHeight = /*(int) canvas.getHeight();*/ CANVAS_DIM;
+        this.backgroundImage = new WritableImage(CANVAS_DIM, CANVAS_DIM);
         this.imageBuilt = false;
-        this.cellWidth = this.canvasWidth / GRID_WIDTH;
-        this.cellHeight = this.canvasHeight / GRID_HEIGHT;
+        this.cellWidth = this.canvasWidth / DRAWING_DIM;
+        this.cellHeight = this.canvasHeight / DRAWING_DIM;
     }
 
     /**
@@ -62,10 +64,12 @@ public class UpdateViewStrategyImpl implements UpdateViewStrategy {
         final PixelWriter writer = this.backgroundImage.getPixelWriter();
         this.drawEnvironment(Color.GREEN);
         this.drawRoads(writer, cellGrid);
+        this.imageBuilt = true;
     }
 
     private void drawEnvironment(final Color color) {
         this.gc.setFill(color);
+        this.gc.fillRect(0, 0, this.canvasWidth, this.canvasHeight);
     }
 
     private void drawRoads(final PixelWriter writer, final Grid<Cell> cellGrid) {
@@ -73,6 +77,7 @@ public class UpdateViewStrategyImpl implements UpdateViewStrategy {
             writer.setPixels(t.getX() * this.cellWidth, t.getY() * this.cellHeight, this.cellWidth, this.cellHeight,
                     IMAGE_MANAGER.getTileReader(Tiles.ROAD), 0, 0);
         });
+        zoom.getPixelWriter().setPixels(0, 0, CANVAS_DIM / 2, CANVAS_DIM / 2, backgroundImage.getPixelReader(), ZOOMED_IMAGE, ZOOMED_IMAGE);
     }
 
     /**
@@ -86,7 +91,15 @@ public class UpdateViewStrategyImpl implements UpdateViewStrategy {
         if (!this.imageBuilt) {
             LOGGER.error("A background image must be created first", new IllegalStateException());
         }
-        this.gc.drawImage(this.backgroundImage, 0, 0);
+        this.gc.drawImage(this.zoom, 0, 0);
+    }
+
+    /**
+     * 
+     */
+    @Override
+    public void clearCanvas() {
+        gc.clearRect(0, 0, 624, 624);
     }
 
     /**
@@ -94,18 +107,21 @@ public class UpdateViewStrategyImpl implements UpdateViewStrategy {
      */
     @Override
     public void renderCanvas() {
-        this.gc.drawImage(this.frame, 0, 0);
+        this.gc.drawImage(this.zoom, 0, 0);
+        this.gc.drawImage(this.zoomFrame, 0, 0);
     }
 
     /**
      * {@inheritDoc}
+     * @return 
      */
     @Override
-    public void composeFrame(final Set<Vehicle> vehicles) {
+    public void composeFrame(final Set<Vehicle> vehicles, final Set<TrafficLight> trafficLights) {
         final WritableImage frame = new WritableImage(this.canvasWidth, this.canvasHeight);
         final PixelWriter writer = frame.getPixelWriter();
         vehicles.forEach(v -> this.drawVehicle(writer, v.getPosition()));
-        this.frame = frame;
+        //this.frame = frame;
+        this.zoomFrame.getPixelWriter().setPixels(0, 0, CANVAS_DIM / 2, CANVAS_DIM / 2, frame.getPixelReader(), ZOOMED_IMAGE, ZOOMED_IMAGE);
     }
 
     /**
@@ -114,9 +130,14 @@ public class UpdateViewStrategyImpl implements UpdateViewStrategy {
      */
     private void drawVehicle(final PixelWriter writer, final Point point) {
         // TODO i veicoli non vanno disegnati così.
-        this.gc.setFill(Color.DARKGREEN);
-        this.gc.fillRect(point.getX() * this.cellWidth, point.getY() * this.cellHeight, this.canvasWidth,
-                this.cellHeight);
+        //this.gc.setFill(Color.ALICEBLUE);
+        LOGGER.info("Point: {}", point);
+        LOGGER.info("x: {}", point.getX() * this.cellWidth);
+        LOGGER.info("y: {}", point.getY() * this.cellHeight);
+        writer.setPixels(point.getX() * cellWidth,
+                point.getY() * cellHeight, cellWidth, cellHeight, ColorUtils.randomColoredTile(cellWidth, cellHeight).getPixelReader(), 0, 0);
+        //this.gc.fillRect(point.getX() * this.cellWidth, point.getY() * this.cellHeight, 16, 16);
+
     }
 
     /**

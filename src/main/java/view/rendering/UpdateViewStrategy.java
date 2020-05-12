@@ -29,8 +29,9 @@ public interface UpdateViewStrategy {
      * Creates a set of frames with the updated position of each vehicle.
      * 
      * @param vehicles
+     * @param trafficLights 
      */
-    void composeFrame(Set<Vehicle> vehicles);
+    void composeFrame(Set<Vehicle> vehicles, Set<TrafficLight> trafficLights);
 
     /**
      * Updates a list of TextField with information related to the TrafficLights of
@@ -55,4 +56,6 @@ public interface UpdateViewStrategy {
      * Updates the canvas with the next frame.
      */
     void renderCanvas();
+
+    void clearCanvas();
 }

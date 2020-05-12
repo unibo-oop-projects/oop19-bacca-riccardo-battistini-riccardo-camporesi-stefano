@@ -44,15 +44,23 @@ public class SimTabController {
     }
 
     /**
+     * 
+     */
+    public void resetView() {
+        updateStrategy.clearCanvas();
+    }
+
+    /**
      *
      * @param vehicles
      * @param trafficLights
      */
     public void updateFrame(final Set<Vehicle> vehicles, final Set<TrafficLight> trafficLights) {
         Platform.runLater(() -> {
-            this.updateStrategy.composeFrame(vehicles);
-            // List<String> values = updateStrategy.updateTrafficLightWidget(trafficLights);
+            this.updateStrategy.composeFrame(vehicles, trafficLights);
             this.updateStrategy.renderCanvas();
+            // List<String> values = updateStrategy.updateTrafficLightWidget(trafficLights);
+
         });
     }
 
@@ -65,6 +73,7 @@ public class SimTabController {
             this.updateStrategy = new UpdateViewStrategyImpl(this.canvas);
             this.updateStrategy.createBackground(grid);
             this.updateStrategy.renderBackground();
+            // this.canvas.setDisable(false);
         });
     }
 
