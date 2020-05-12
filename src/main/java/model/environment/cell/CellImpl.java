@@ -12,11 +12,12 @@ public class CellImpl implements Cell {
     private CellConstraints typecell;
 
     /**
-     *
+     * @param position
      * @param type
      */
-    public CellImpl(final CellConstraints type) {
+    public CellImpl(final CellConstraints type, final Point position) {
         this.typecell = type;
+        this.position = position;
     }
 
     /**

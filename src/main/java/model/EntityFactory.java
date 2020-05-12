@@ -12,6 +12,7 @@ import java.util.Map.Entry;
 import java.util.Queue;
 import java.util.Random;
 
+import org.apache.commons.lang3.tuple.Pair;
 import org.jgrapht.Graphs;
 import org.jgrapht.alg.DijkstraShortestPath;
 import org.jgrapht.graph.DefaultWeightedEdge;
@@ -20,11 +21,14 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 import constraints.DirOfMovement;
+import constraints.TrafficLightConstraints;
 import controller.data.RoadData;
 import controller.data.VehicleGroupData;
 import model.entities.road.OneWayRoad;
 import model.entities.road.Road;
 import model.entities.road.TwoWayRoad;
+import model.entities.trafficlight.PhaseManager;
+import model.entities.trafficlight.PhaseManagerImpl;
 import model.entities.trafficlight.TrafficLight;
 import model.entities.trafficlight.TrafficLight.Phase;
 import model.entities.trafficlight.TrafficLightImpl;
@@ -49,8 +53,7 @@ public class EntityFactory {
     private boolean checkGrid;
     private boolean checkRoads;
     private boolean checkGraph;
-    private boolean checkVehicles;
-    private VehicleQueue queue;
+    private boolean checkVehicles;;
 
     /**
      * this fields are used to verify that the creation is done in the right order.
@@ -82,7 +85,6 @@ public class EntityFactory {
      */
     public Set<Road> createRoads(final Set<RoadData> allRoads, final Grid<Cell> grid) {
         final Set<Road> roads = new HashSet<>();
-
         if (this.checkGrid) {
 
             for (final RoadData road : allRoads) {
@@ -144,13 +146,11 @@ public class EntityFactory {
         final List<Point> endPoints = this.findEnd(roads);
         Point start;
         final Random r = new Random();
-        this.queue = new VehicleQueueImpl();
 
         if (this.checkGraph) {
             for (final VehicleGroupData v : vehicles) {
                 start = this.findStart(v, roads);
                 totalVehicles.addAll(this.createSetVehicles(v, start, endPoints.get(r.nextInt(endPoints.size()))));
-                this.queue.attachToLane(totalVehicles, roads);
             }
             this.checkVehicles = true;
         } else {
@@ -174,7 +174,10 @@ public class EntityFactory {
             vehiclesSet.add(new VehicleBuilder().setVelocity(MIN_VELOCITY + 1).setAreaOfControl(AREA_OF_CONTROL)
                     .setSense(vehicles.getSense()).setStatus(Status.ENTERING)
                     .setDeparture(departure.getX(), departure.getY())
-                    .setDestination(destination.getX(), destination.getY()).build());
+                    .setDestination(destination.getX(), destination.getY())
+                    .setMaxVel(vehicles.getMaxVel())
+                    .build());
+
         }
         return vehiclesSet;
     }
@@ -186,8 +189,7 @@ public class EntityFactory {
      * @param vehicle
      * @param carPath
      */
-    public void setVehiclesPath(final Vehicle vehicle, final Map<Set<Vehicle>, LinkedList<Point>> carPath,
-            final SimpleDirectedWeightedGraph<Cell, DefaultWeightedEdge> mergedLane, final Grid<Cell> grid) {
+    public void setVehiclesPath(final Vehicle vehicle, final Map<Set<Vehicle>, LinkedList<Point>> carPath, final SimpleDirectedWeightedGraph<Cell, DefaultWeightedEdge> mergedLane, final Grid<Cell> grid) {
         final Set<Vehicle> list = new HashSet<>();
         boolean added = false;
 
@@ -263,6 +265,7 @@ public class EntityFactory {
         return startPoint.poll();
     }
 
+
     public final Point findCrossRoad(final Grid<Cell> grid) {
         final Map<Point, Cell> map = grid.getGenericMap();
         return map.entrySet().stream().filter(x -> x.getValue().getType().equals(CellConstraints.CROSSROAD)).findFirst().get()
@@ -291,6 +294,20 @@ public class EntityFactory {
         } else {
             throw new IllegalStateException("Vehicles haven't been created!");
         }
+    }
+
+    public final PhaseManager<Phase> createPhaseManager(final Set<TrafficLight> trafficLights) {
+        LinkedList<Pair<Phase, Integer>> list = new LinkedList<>();
+
+        list.add(Pair.of(Phase.GREEN, TrafficLightConstraints.GREEN_DEFAULT_DURATION));
+        list.add(Pair.of(Phase.YELLOW, TrafficLightConstraints.YELLOW_DEFAULT_DURATION));
+        list.add(Pair.of(Phase.RED, TrafficLightConstraints.RED_DEFAULT_DURATION));
+        list.add(Pair.of(Phase.YELLOW, TrafficLightConstraints.YELLOW_DEFAULT_DURATION));
+
+        PhaseManager<Phase> phMan = new PhaseManagerImpl<Phase>(list);
+
+        trafficLights.forEach(t -> phMan.attach(t));
+        return phMan;
     }
 
     private Set<TrafficLight> oneLaneRoadsForTrafficLights(final RoadData r, final Point crossRoad) {
@@ -371,13 +388,6 @@ public class EntityFactory {
         }
 
         return trafficLights;
-    }
-
-    /**
-     * @return the queue
-     */
-    public VehicleQueue getQueue() {
-        return this.queue;
     }
 
 }
