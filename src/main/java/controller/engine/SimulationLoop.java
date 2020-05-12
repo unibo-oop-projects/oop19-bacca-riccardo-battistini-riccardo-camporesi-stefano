@@ -17,9 +17,4 @@ public interface SimulationLoop {
      */
     void resumeLoop();
 
-    /**
-     * Stops the loop and the running thread.
-     */
-    void stopLoop();
-
 }

@@ -7,10 +7,16 @@ import view.View;
 import static view.utils.ViewConstraints.MAX_UPDATE_BOUND;
 import static view.utils.ViewConstraints.MS_BETWEEN_FRAMES;
 
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+
+import controller.ControllerImpl;
+
 import static view.utils.ViewConstraints.MSEC_TO_SEC;
 
 public final class SimulationLoopThread extends Thread implements SimulationLoop {
 
+    private static final Logger LOGGER = LoggerFactory.getLogger(SimulationLoopThread.class);
     private final View view;
     private final Scenario scenario;
     private volatile boolean paused;
@@ -81,7 +87,9 @@ public final class SimulationLoopThread extends Thread implements SimulationLoop
             }
             final long current = System.currentTimeMillis();
             this.updateSimulation(Math.min((current - lastTime) * MSEC_TO_SEC, MAX_UPDATE_BOUND));
+            LOGGER.info("simulazione aggiornata");
             this.render();
+            LOGGER.info("video aggiornato");
             this.waitForNextFrame(current);
             lastTime = current;
         }
@@ -89,26 +97,20 @@ public final class SimulationLoopThread extends Thread implements SimulationLoop
 
     @Override
     public synchronized void pauseLoop() {
+        LOGGER.info("simulazione messa in pausa");
         this.paused = true;
         scenario.setStatus(ScenarioStatus.STOPPED);
     }
 
     @Override
-    public synchronized void stopLoop() {
-        this.stopped = true;
-        scenario.setStatus(ScenarioStatus.STOPPED);
-        this.interrupt();
-    }
-
-    @Override
-    public void resumeLoop() {
+    public synchronized void resumeLoop() {
         this.paused = false;
         scenario.setStatus(ScenarioStatus.RUNNING);
         this.notifyAll();
     }
 
     @Override
-    public void startLoop() {
+    public synchronized void startLoop() {
         scenario.setStatus(ScenarioStatus.RUNNING);
         this.start();
     }

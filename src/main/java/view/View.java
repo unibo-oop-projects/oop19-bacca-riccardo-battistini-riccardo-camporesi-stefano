@@ -65,4 +65,9 @@ public interface View {
      * @return The dialogFactory
      */
     DialogFactory getDialogFactory();
+
+    void startSimulation();
+
+    void pauseSimulation();
+
 }
