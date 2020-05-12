@@ -1,0 +1,146 @@
+package testrules;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
+
+import java.util.HashSet;
+import java.util.Set;
+
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+
+import constraints.DirOfMovement;
+import constraints.TrafficLightConstraints;
+import controller.data.RoadData;
+import controller.data.ScenarioData;
+import controller.data.VehicleGroupData;
+import model.Scenario;
+import model.ScenarioImpl;
+import model.entities.trafficlight.TrafficLight;
+
+/**
+ * contains test about entities behavior.
+ * more specifically about: moving vehicles, setting vehicle's velocity
+ * also with traffic light respect.
+ */
+class DriverBehaviourTest {
+
+    private final int simCounter = 5;
+    private Scenario scen;
+    private ScenarioData data;
+    private static final int MAXVEL = 7;
+    private Set<RoadData> roads;
+    private Set<VehicleGroupData> vehicles;
+    /**
+     * Initialize tests.
+     */
+    @BeforeEach
+    public final void initialize() {
+        scen = new ScenarioImpl();
+        data = new ScenarioData();
+
+        roads = new HashSet<RoadData>();
+        RoadData road = new RoadData("nord_sud", 2, DirOfMovement.NORTH_SOUTH);
+        RoadData road2 =  new RoadData("west_east", 2, DirOfMovement.WEST_EAST);
+        roads.add(road);
+        roads.add(road2);
+
+        vehicles = new HashSet<VehicleGroupData>();
+        VehicleGroupData vehicle = new VehicleGroupData(DirOfMovement.NORTH_SOUTH, 1, MAXVEL);
+        VehicleGroupData vehicle2 = new VehicleGroupData(DirOfMovement.WEST_EAST, 1, MAXVEL);
+        vehicles.add(vehicle);
+        vehicles.add(vehicle2);
+
+        data.setRoads(roads);
+        data.setVehicles(vehicles);
+
+        scen.setInfo(data);
+        scen.createRulesDatabase();
+        scen.createEntities();
+    }
+
+    /**
+     * Test the vehicle setVelocity rules based on trafficLight state (red, green, yellow) and other vehicles.
+     * Those tests, will implicitly test update class, that will modify scenarioImpl structures when reclamed from driver behavior.
+     */
+    @Test
+    public void testVelocityOnTrafficLightRed() {
+       /**
+        * tests that traffic light will change color (status) when time is spent.
+        */
+        final int expectedTrafficLightGreen = 0;
+        long actualGreenLights = 0;
+        for (int i = 0; i < TrafficLightConstraints.GREEN_DEFAULT_DURATION; i++) {
+            this.scen.getTrafficLights().forEach(x -> x.updatePhase());
+        }
+        actualGreenLights = this.scen.getTrafficLights().stream().filter(x -> x.getCurrentPhase().equals(TrafficLight.Phase.GREEN)).count();
+        assertEquals(expectedTrafficLightGreen, actualGreenLights);
+
+        /**
+         * tests that all cars will be stopped at the red light
+         */
+        for (int i = 0; i < 100; i++) {
+            scen.getBehaviour().roadSight();
+        }
+        final int actualCarsExpected = 0;
+        Long actualCarsWithVel = this.scen.getVehicles().stream().filter(x -> x.getVelocity() != 0).count();
+        assertEquals(actualCarsExpected, actualCarsWithVel);
+
+        /**
+         * tests that traffic light will change color (status) when time is spent.
+         */
+        final int expectedTrafficLightRed = 0;
+        long actualRedLights = 0;
+        for (int i = 0; i < TrafficLightConstraints.RED_DEFAULT_DURATION; i++) {
+            this.scen.getTrafficLights().forEach(x -> x.updatePhase());
+        }
+        actualRedLights = this.scen.getTrafficLights().stream().filter(x -> x.getCurrentPhase().equals(TrafficLight.Phase.RED)).count();
+        assertEquals(expectedTrafficLightRed, actualRedLights);
+    }
+
+    @Test
+    public void testVelocityOnTrafficLightGreen() {
+      /**
+        * tests that traffic light will change color (status) when time is spent.
+        */
+        final int expectedTrafficLightRed = 0;
+        long actualRedLights = 0;
+        for (int i = 0; i < TrafficLightConstraints.RED_DEFAULT_DURATION; i++) {
+            this.scen.getTrafficLights().forEach(x -> x.updatePhase());
+        }
+        actualRedLights = this.scen.getTrafficLights().stream().filter(x -> x.getCurrentPhase().equals(TrafficLight.Phase.RED)).count();
+        assertEquals(expectedTrafficLightRed, actualRedLights);
+
+        /**
+        * tests that all cars will be stopped at the red light
+        */
+        for (int i = 0; i < 100; i++) {
+            scen.getBehaviour().roadSight();
+        }
+        final int actualCarsExpected = 0;
+        Long actualCarsWithVel = this.scen.getVehicles().stream().filter(x -> x.getVelocity() == 0).count();
+        assertEquals(actualCarsExpected, actualCarsWithVel);
+
+    }
+
+    @Test
+    public void testVehicleVelocity() {
+        initialize();
+        final long expected = scen.getVehicles().stream().count();
+        for (int i = 0; i < simCounter; i++) {
+            scen.getBehaviour().roadSight();
+        }
+        long actual = scen.getVehicles().stream().filter(x -> x.getVelocity() != 0).count();
+        assertEquals(expected, actual);
+    }
+
+    @Test
+    public void testVehiclePositions() {
+        final int expected = 0;
+        for (int i = 0; i < simCounter; i++) {
+            scen.getBehaviour().roadSight();
+        }
+        long actual = scen.getVehicles().stream().filter(x -> x.getPosition().equals(x.getDeparture())).count();
+        assertEquals(expected, actual);
+    }
+
+}
