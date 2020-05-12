@@ -6,7 +6,7 @@ import java.util.LinkedList;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
-import java.util.stream.IntStream;
+
 
 import constraints.DirOfMovement;
 import controller.data.RoadData;
@@ -70,15 +70,13 @@ public abstract class NWayRoad implements Road {
     public void setCell(final List<Point> startPoints, final RoadData info) {
         for (final Point i : startPoints) {
             if (info.getSense().equals(DirOfMovement.EAST_WEST) || info.getSense().equals(DirOfMovement.WEST_EAST)) {
-                this.grid.setRow(i.getY(), new CellImpl(CellConstraints.SIMPLE));
-                IntStream.range(0, this.grid.getNumberColumns()).boxed().forEach(x -> {
-                    this.grid.getElement(Point.of(x, i.getY())).setPosition(Point.of(x, i.getY()));
-                });
+                for (int k = 0; k < this.grid.getNumberColumns(); k++) {
+                    this.grid.setElement(Point.of(k, i.getY()), new CellImpl(CellConstraints.SIMPLE, Point.of(k, i.getY())));
+                }
             } else {
-                this.grid.setColumn(i.getX(), new CellImpl(CellConstraints.SIMPLE));
-                IntStream.range(0, this.grid.getNumberRows()).boxed().forEach(y -> {
-                    this.grid.getElement(Point.of(i.getX(), y)).setPosition(Point.of(i.getX(), y));
-                });
+                for (int k = 0; k < this.grid.getNumberColumns(); k++) {
+                    this.grid.setElement(Point.of(i.getX(), k), new CellImpl(CellConstraints.SIMPLE, Point.of(i.getX(), k)));
+                }
             }
         }
     }
@@ -89,15 +87,15 @@ public abstract class NWayRoad implements Road {
     @Override
     public void createRoad() {
         final Set<Lane> lanes = new HashSet<>();
-
         this.startPoint = this.findStart(this.info.getSense());
         this.endPoint = this.findEnd(this.info.getSense());
         this.setCell(this.startPoint, this.info);
         for (int l = 0; l < this.info.getLanesNumber(); l++) {
 
-            lanes.add(new LaneImpl(this.startPoint.get(l), this.endPoint.get(l), this.grid));
+            lanes.add(new LaneImpl(this.startPoint.get(l), this.endPoint.get(l), this.grid, this.info.getLanesNumber()));
         }
         this.road.put(this.info.getName(), lanes);
+
 
     }
 
@@ -109,7 +107,7 @@ public abstract class NWayRoad implements Road {
         return this.road;
     }
 
-    abstract List<Point> findStart(final DirOfMovement sense);
+    abstract List<Point> findStart(DirOfMovement sense);
 
-    abstract List<Point> findEnd(final DirOfMovement sense);
+    abstract List<Point> findEnd(DirOfMovement sense);
 }

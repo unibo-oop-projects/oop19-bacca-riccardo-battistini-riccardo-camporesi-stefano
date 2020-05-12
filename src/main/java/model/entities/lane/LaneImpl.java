@@ -1,11 +1,10 @@
 package model.entities.lane;
 
-import java.util.stream.Stream;
-
 import org.jgrapht.graph.DefaultWeightedEdge;
 import org.jgrapht.graph.SimpleDirectedWeightedGraph;
 
 import constraints.DirOfMovement;
+import constraints.GridConstraints;
 import model.environment.Point;
 import model.environment.cell.Cell;
 import constraints.CellConstraints;
@@ -24,16 +23,20 @@ public class LaneImpl implements Lane {
     private DirOfMovement sense;
     private final Grid<Cell> grid;
     private final SimpleDirectedWeightedGraph<Cell, DefaultWeightedEdge> lane;
+    private final int lanesNumber;
 
     /**
      *
      * @param start
      * @param end
      * @param grid
+     * @param lanesNumber
+     * 
      */
-    public LaneImpl(final Point start, final Point end, final Grid<Cell> grid) {
+    public LaneImpl(final Point start, final Point end, final Grid<Cell> grid, final int lanesNumber) {
         this.start = start;
         this.end = end;
+        this.lanesNumber = lanesNumber;
         this.grid = grid;
         this.lane = new SimpleDirectedWeightedGraph<>(DefaultWeightedEdge.class);
         this.findSense();
@@ -66,27 +69,34 @@ public class LaneImpl implements Lane {
     }
 
     /**
-     * @return lane where the type cell of the graph are set.
-     */
-    private Lane setConnectCrossroad() {
-
-        this.refinedSet().filter(p -> p != this.start).filter(p -> p != this.end).map(p -> this.grid.getElement(p))
-                .forEach(p -> p.setType(p.getType() == CellConstraints.CONNECTION ? CellConstraints.CROSSROAD : CellConstraints.CONNECTION));
-        return this;
-    }
-
-    /**
      * @return the cell that need to be set.
      */
-    private Stream<Point> refinedSet() {
+    private Lane setCrossroad() {
 
         if (this.sense.equals(DirOfMovement.EAST_WEST) || this.sense.equals(DirOfMovement.WEST_EAST)) {
+            switch (lanesNumber) {
 
-            return this.grid.getKeyStream().filter(p -> p.getY() == this.start.getY());
+            case 1: this.grid.getElement(Point.of((int) Math.ceil((double) GridConstraints.GRID_HEIGHT / (2)), this.start.getY())).setType(CellConstraints.CROSSROAD);
+            break;
+
+            case 2: this.grid.getElement(Point.of((int) Math.ceil((double) GridConstraints.GRID_HEIGHT / (2)), this.start.getY())).setType(CellConstraints.CROSSROAD);
+                    this.grid.getElement(Point.of((int) Math.ceil((double) GridConstraints.GRID_HEIGHT / (2)) + 1, this.start.getY())).setType(CellConstraints.CROSSROAD);
+                    break;
+            default : 
+                    break;
+            }
         } else {
-
-            return this.grid.getKeyStream().filter(p -> p.getX() == this.start.getX());
+            switch (lanesNumber) {
+            case 1: this.grid.getElement(Point.of(this.start.getX(), (int) Math.ceil((double) GridConstraints.GRID_WIDTH / (2)))).setType(CellConstraints.CROSSROAD);
+                    break;
+            case 2: this.grid.getElement(Point.of(this.start.getX(), (int) Math.ceil((double) GridConstraints.GRID_WIDTH / (2)))).setType(CellConstraints.CROSSROAD);
+                    this.grid.getElement(Point.of(this.start.getX(), (int) Math.ceil((double) GridConstraints.GRID_WIDTH / (2)) + 1)).setType(CellConstraints.CROSSROAD);
+                    break;
+            default:
+                    break;
+            }
         }
+        return this;
     }
 
     /**
@@ -157,14 +167,12 @@ public class LaneImpl implements Lane {
 
         for (int i = p.getX(); i > p.getY(); i--) {
             if (this.sense.equals(DirOfMovement.EAST_WEST)) {
-
                 final DefaultWeightedEdge d = new DefaultWeightedEdge();
                 this.lane.addEdge(this.grid.getElement(Point.of(i, this.end.getY())),
                         this.grid.getElement(Point.of(i - 1, this.end.getY())), d);
                 this.lane.setEdgeWeight(d, WEIGHT);
             }
             if (this.sense.equals(DirOfMovement.NORTH_SOUTH)) {
-
                 final DefaultWeightedEdge d = new DefaultWeightedEdge();
                 this.lane.addEdge(this.grid.getElement(Point.of(this.end.getX(), i)),
                         this.grid.getElement(Point.of(this.end.getX(), i - 1)), d);
@@ -177,8 +185,9 @@ public class LaneImpl implements Lane {
      * create the lane.
      */
     private void createLane() {
-        this.setConnectCrossroad();
+        this.setCrossroad();
         this.setStartEnd();
+        System.out.println(grid.getGenericMap());
         this.createVertices();
         this.createEdges();
     }

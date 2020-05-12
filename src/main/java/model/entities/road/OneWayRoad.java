@@ -18,7 +18,6 @@ public class OneWayRoad extends NWayRoad  {
     private List<Point> startPoint;
     private List<Point> endPoint;
     private Grid<Cell> grid;
-  
 
     /**
      * 
@@ -39,7 +38,6 @@ public class OneWayRoad extends NWayRoad  {
      */
     @Override
     List<Point> findStart(final DirOfMovement sense) {
-
         switch (sense) {
 
         case WEST_EAST : this.startPoint.add(Point.of(0, this.distanceRow()));
@@ -52,7 +50,8 @@ public class OneWayRoad extends NWayRoad  {
         break;
 
         case SOUTH_NORTH : this.startPoint.add(Point.of(this.distanceCol(), 0));
-
+	break;
+	
         default:
         break;
         }
@@ -77,7 +76,8 @@ public class OneWayRoad extends NWayRoad  {
             break;
 
             case SOUTH_NORTH : this.endPoint.add(Point.of(this.distanceCol(), grid.getNumberRows() - 1));
-
+	    break;
+	     
             default:
             break;
         }
