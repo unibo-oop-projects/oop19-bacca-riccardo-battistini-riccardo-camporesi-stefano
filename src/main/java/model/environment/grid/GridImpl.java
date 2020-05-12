@@ -83,17 +83,8 @@ public final class GridImpl<T> implements Grid<T> {
     }
 
     @Override
-    public void setColumn(final int column, final T value) {
-        for (int row = 0; row < this.rows; row++) {
-            this.genericMap.put(Point.of(row, column), value);
-        }
-    }
-
-    @Override
-    public void setRow(final int row, final T value) {
-        for (int column = 0; column < this.columns; column++) {
-            this.genericMap.put(Point.of(row, column), value);
-        }
+    public void setElement(final Point pos, final T value) {
+        this.genericMap.put(pos, value);
     }
 
 }

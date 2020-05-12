@@ -50,19 +50,10 @@ public interface Grid<T> {
     Map<Point, T> getGenericMap();
 
     /**
-     * To iterate over one column.
      * 
-     * @param row
+     * @param pos
      * @param value
      */
-    void setColumn(int row, T value);
-
-    /**
-     * To iterate over one row.
-     * 
-     * @param column
-     * @param value
-     */
-    void setRow(int column, T value);
+    void setElement(Point pos, T value);
 
 }
