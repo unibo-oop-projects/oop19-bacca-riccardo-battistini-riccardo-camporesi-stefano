@@ -17,11 +17,6 @@ public final class VehicleConstraints {
      */
     public static final int MIN_VELOCITY = 0;
 
-    /**
-     * 
-     */
-    public static final int MAX_VELOCITY = 10;
-
 
     public enum Status {
         /**
@@ -46,5 +41,7 @@ public final class VehicleConstraints {
       }
 
     private VehicleConstraints() { }
+
+
 
 }

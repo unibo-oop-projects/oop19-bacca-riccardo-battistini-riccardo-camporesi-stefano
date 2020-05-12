@@ -68,4 +68,17 @@ void setStatus(Status status);
 
 
 String toString();
+
+/**
+ * 
+ * @return vehicle maxVel.
+ */
+int getMaxVel();
+
+
+/**
+ * 
+ * @param maxVel
+ */
+void setMaxVel(int maxVel);
 }

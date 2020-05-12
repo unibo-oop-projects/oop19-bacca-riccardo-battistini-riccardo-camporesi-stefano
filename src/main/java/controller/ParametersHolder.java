@@ -33,25 +33,29 @@ public class ParametersHolder {
     public void createScenario() {
         final Set<VehicleGroupData> vehicleGroup = new HashSet<>();
         Set<RoadData> roadsData = new HashSet<>();
+        int maxVel = this.parameters.entrySet()
+                                    .stream()
+                                    .filter(x -> x.getKey().equals(ControllerVariablesNames.MAXVEL))
+                                    .findFirst().get().getValue().intValue();
 
         for (final Entry<ControllerVariablesNames, Double> entry : this.parameters.entrySet()) {
 
             switch (entry.getKey()) {
 
             case NORTH:
-                vehicleGroup.add(new VehicleGroupData(DirOfMovement.NORTH_SOUTH, entry.getValue().intValue()));
+                vehicleGroup.add(new VehicleGroupData(DirOfMovement.NORTH_SOUTH, entry.getValue().intValue(), maxVel));
                 break;
 
             case SOUTH:
-                vehicleGroup.add(new VehicleGroupData(DirOfMovement.SOUTH_NORTH, entry.getValue().intValue()));
+                vehicleGroup.add(new VehicleGroupData(DirOfMovement.SOUTH_NORTH, entry.getValue().intValue(), maxVel));
                 break;
 
             case EAST:
-                vehicleGroup.add(new VehicleGroupData(DirOfMovement.EAST_WEST, entry.getValue().intValue()));
+                vehicleGroup.add(new VehicleGroupData(DirOfMovement.EAST_WEST, entry.getValue().intValue(), maxVel));
                 break;
 
             case WEST:
-                vehicleGroup.add(new VehicleGroupData(DirOfMovement.WEST_EAST, entry.getValue().intValue()));
+                vehicleGroup.add(new VehicleGroupData(DirOfMovement.WEST_EAST, entry.getValue().intValue(), maxVel));
                 break;
 
             case NLANES:
@@ -70,11 +74,6 @@ public class ParametersHolder {
         final Set<RoadData> roadsData = new HashSet<>();
         roadsData.add(new RoadData("WEST_EAST", nlanes, DirOfMovement.WEST_EAST));
         roadsData.add(new RoadData("SOUTH_NORTH", nlanes, DirOfMovement.SOUTH_NORTH));
-
-        if (nlanes == 2) {
-            roadsData.add(new RoadData("EAST_WEST", nlanes, DirOfMovement.EAST_WEST));
-            roadsData.add(new RoadData("NORTH_SOUTH", nlanes, DirOfMovement.NORTH_SOUTH));
-        }
         return roadsData;
     }
 

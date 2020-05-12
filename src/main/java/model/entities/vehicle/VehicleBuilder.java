@@ -15,6 +15,17 @@ public class VehicleBuilder {
     private int areaOfControl;
     private DirOfMovement sense;
     private Status status;
+    private int maxVel;
+
+    /**
+     * 
+     * @param maxVel
+     * @return new Vehicle
+     */
+    public final VehicleBuilder setMaxVel(final int maxVel) {
+        this.maxVel = maxVel;
+        return this;
+    }
 
     /**
      *
@@ -84,7 +95,7 @@ public class VehicleBuilder {
      */
     public Vehicle build() {
         return new VehicleImpl(this.velocity, this.areaOfControl, this.departure, this.destination, this.sense,
-                this.status);
+                this.status, this.maxVel);
     }
 
 }

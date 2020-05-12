@@ -16,6 +16,7 @@ public class VehicleImpl implements Vehicle {
     private final Point destination;
     private final DirOfMovement sense;
     private Status status;
+    private int maxVel;
 
     /**
      * Constructor to create a {@link Vehicle}.
@@ -26,7 +27,7 @@ public class VehicleImpl implements Vehicle {
      */
     // package-private visibility
     VehicleImpl(final int vel, final int areaOfC, final Point start, final Point end, final DirOfMovement sense,
-            final Status status) {
+            final Status status, final int maxVel) {
         this.velocity = vel;
         this.areaOfControl = areaOfC;
         this.departure = start;
@@ -34,6 +35,7 @@ public class VehicleImpl implements Vehicle {
         this.destination = end;
         this.sense = sense;
         this.status = status;
+        this.maxVel = maxVel;
     }
 
     /**
@@ -126,6 +128,20 @@ public class VehicleImpl implements Vehicle {
     public String toString() {
         return "vel = " + this.getVelocity() + "     pos = " + this.getPosition() + "    senso = " + this.getSense();
 
+    }
+
+    /**
+     * @return the maxVel
+     */
+    public int getMaxVel() {
+        return maxVel;
+    }
+
+    /**
+     * @param maxVel the maxVel to set
+     */
+    public void setMaxVel(final int maxVel) {
+        this.maxVel = maxVel;
     }
 
 }
