@@ -10,17 +10,7 @@ public enum Tiles {
     /**
      *
      */
-    ROAD("tiles/road.png"),
-
-    /**
-     *
-     */
-    ROAD_BORDER("tiles/road_border.png"),
-
-    /**
-     *
-     */
-    GRASS("tiles/grass.png");
+    ROAD("/tiles/road.png"),
 
     private final String path;
 
