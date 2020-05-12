@@ -17,7 +17,7 @@
                  <children>
                     <StackPane prefHeight="739.0" prefWidth="739.0">
                        <children>
-                        <Canvas height="624.0" width="624.0" />
+                        <Canvas fx:id="canvas" height="624.0" width="624.0" />
                        </children>
                     </StackPane>
                     <AnchorPane prefHeight="739.0" prefWidth="220.0">

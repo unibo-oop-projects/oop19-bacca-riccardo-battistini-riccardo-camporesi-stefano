@@ -21,9 +21,4 @@ public interface Controller {
      */
     void pauseSimulation();
 
-    /**
-     * Stops the loop and performs the shutdown of the executor.
-     */
-    void stopSimulation();
-
 }

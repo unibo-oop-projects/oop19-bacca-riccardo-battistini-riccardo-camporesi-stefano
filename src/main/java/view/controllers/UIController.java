@@ -1,17 +1,15 @@
 package view.controllers;
 
-import java.net.URL;
 import java.util.Map;
-import java.util.ResourceBundle;
 import java.util.Set;
 
 import javafx.fxml.FXML;
-import javafx.fxml.Initializable;
 import model.entities.trafficlight.TrafficLight;
 import model.entities.vehicle.Vehicle;
 import model.environment.cell.Cell;
 import model.environment.grid.Grid;
 import view.View;
+import view.ViewImpl;
 import view.mediator.ControllerMediator;
 import view.utils.ControllerVariablesNames;
 import view.utils.ViewParameters;
@@ -29,10 +27,12 @@ import view.utils.ViewParameters;
  * This class has a reference to the view, by which it is observed and to which
  * sends updates whenever a parameter in the GUI is changed.
  */
-public class UIController implements Initializable {
+public class UIController {
+
+    private ViewParameters viewParam = new ViewParameters();
 
     @FXML
-    private ControlPanelController settingsController;
+    private ControlPanelController controlController;
 
     @FXML
     private MenuBarController menuController;
@@ -40,25 +40,16 @@ public class UIController implements Initializable {
     @FXML
     private SimTabController simTabController;
 
-    private final ViewParameters viewParam = new ViewParameters();
     private View view;
 
-    /**
-     * @param location
-     * @param resources this method initialize this controller
-     */
-    @Override
-    public void initialize(final URL location, final ResourceBundle resources) {
-        this.menuController.setViewParam(this.viewParam);
-        this.settingsController.setViewParam(this.viewParam);
-        // this.simTabController.setViewParam(viewParam);
-        ControllerMediator.getInstance().registerMenuBarController(this.menuController);
-        ControllerMediator.getInstance().registerControlPanelController(this.settingsController);
+    public final void initUIController(final ViewImpl viewImpl) {
+        controlController.setViewParam(viewParam);
+        simTabController.setViewParam(viewParam);
+        ControllerMediator.getInstance().registerMenuBarController(menuController);
+        ControllerMediator.getInstance().registerControlPanelController(controlController);
         ControllerMediator.getInstance().registerUIController(this);
-    }
-
-    public final void initUIController(final View view) {
-        this.view = view;
+        view = viewImpl;
+        controlController.resetParameters();
     }
 
     /**
@@ -67,7 +58,15 @@ public class UIController implements Initializable {
      */
     public final void createScenarioInstance() {
         this.view.loadScenario();
-        this.settingsController.getControls().setDisable(false);
+        this.controlController.getControls().setDisable(false);
+    }
+
+    public final void startSimulation() {
+        this.view.startSimulation();
+    }
+
+    public final void pauseSimulation() {
+        this.view.pauseSimulation();
     }
 
     public final void loadBackground(final Grid<Cell> grid) {
@@ -90,6 +89,11 @@ public class UIController implements Initializable {
      */
     public final void render(final Set<Vehicle> vehicles, final Set<TrafficLight> trafficLights) {
         this.simTabController.updateFrame(vehicles, trafficLights);
+    }
+
+    public final void stopSimulation() {
+        this.view.pauseSimulation();
+        this.simTabController.resetView();
     }
 
 }

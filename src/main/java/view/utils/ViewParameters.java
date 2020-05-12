@@ -9,14 +9,14 @@ import java.util.Map;
 public final class ViewParameters {
 
     // private UIController controller;
-    private Map<ControllerVariablesNames, Double> values;
+    private Map<ControllerVariablesNames, Double> values = new HashMap<>();
 
     /**
      *
      */
     public ViewParameters() {
         // this.controller = controller;
-        this.values = new HashMap<>();
+        super();
     }
 
     /**

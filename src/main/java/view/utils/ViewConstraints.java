@@ -23,12 +23,12 @@ public final class ViewConstraints {
     /**
      *
      */
-    public static final long MS_BETWEEN_FRAMES = 20;
+    public static final long MS_BETWEEN_FRAMES = 200;
 
     /**
      *
      */
-    public static final double MAX_UPDATE_BOUND = 0.04;
+    public static final double MAX_UPDATE_BOUND = 0.06;
 
     /**
      * Used to convert from milliseconds to seconds.

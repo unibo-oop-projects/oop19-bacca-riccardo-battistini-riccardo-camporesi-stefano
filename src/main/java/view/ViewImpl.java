@@ -24,7 +24,6 @@ import org.slf4j.LoggerFactory;
 import controller.Controller;
 
 import static view.utils.ViewConstraints.TITLE;
-import static view.utils.ViewConstraints.MAIN_SCENE_PATH;
 
 /**
  * Concrete implementation of the View.
@@ -39,10 +38,10 @@ public class ViewImpl implements View {
     private final DialogFactory dialogFactory;
     private final ImageManager imageManager;
     private UIController mainController;
-    private final FXMLLoader loader;
+    private FXMLLoader loader;
 
     public ViewImpl(final Stage stageToLoad) {
-        this.loader = new FXMLLoader(this.getClass().getResource(MAIN_SCENE_PATH));
+
         this.stage = stageToLoad;
         this.sceneFactory = new StageFactory();
         this.dialogFactory = new DialogFactory();
@@ -64,22 +63,29 @@ public class ViewImpl implements View {
         final Parent root;
         final Scene scene;
 
-        this.stage.setResizable(false);
-        this.stage.setTitle(TITLE);
-        this.stage.getIcons().addAll(this.imageManager.getIconsList());
+        // this.stage.getIcons().addAll(this.imageManager.getIconsList());
 
+        // System.out.println("prova3");
+        this.loader = new FXMLLoader();
+        this.loader.setLocation(ClassLoader.getSystemResource("layouts/base.fxml"));
         try {
             root = this.loader.load();
             scene = new Scene(root);
+            scene.setUserData(this.loader);
             this.stage.setScene(scene);
-        } catch (final IOException e) {
-            LOGGER.error("Failed loading main scene from {}", MAIN_SCENE_PATH, e);
+        } catch (IOException e) {
+            // TODO Auto-generated catch block
+            e.printStackTrace();
         }
+        this.stage.setResizable(false);
+        this.stage.setTitle(TITLE);
         this.stage.show();
     }
 
     private void setMainController() {
         this.mainController = (UIController) this.loader.getController();
+        this.mainController.initUIController(this);
+        // this.mainController = new UIController();
     }
 
     /**
@@ -128,8 +134,24 @@ public class ViewImpl implements View {
      */
     @Override
     public void loadScenario() {
-        this.mainController.initUIController(this);
         this.controller.loadSimulation();
+        this.controller.startSimulation();
+    }
+
+    /**
+     * 
+     */
+    @Override
+    public void startSimulation() {
+        this.controller.startSimulation();
+    }
+
+    /**
+     * 
+     */
+    @Override
+    public void pauseSimulation() {
+        this.controller.pauseSimulation();
     }
 
 }
