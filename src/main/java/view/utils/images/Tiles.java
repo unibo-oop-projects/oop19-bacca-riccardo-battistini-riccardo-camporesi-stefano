@@ -10,7 +10,7 @@ public enum Tiles {
     /**
      *
      */
-    ROAD("/tiles/road.png"),
+    ROAD("/tiles/road.png");
 
     private final String path;
 
