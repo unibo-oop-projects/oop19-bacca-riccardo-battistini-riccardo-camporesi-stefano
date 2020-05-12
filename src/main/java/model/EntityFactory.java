@@ -143,14 +143,16 @@ public class EntityFactory {
      */
     public Set<Vehicle> createVehicles(final Set<VehicleGroupData> vehicles, final Set<Road> roads) {
         final Set<Vehicle> totalVehicles = new HashSet<>();
-        final List<Point> endPoints = this.findEnd(roads);
+
         Point start;
         final Random r = new Random();
 
         if (this.checkGraph) {
             for (final VehicleGroupData v : vehicles) {
+                List<Point> endPoints = this.findEnd(roads, v.getSense());
                 start = this.findStart(v, roads);
                 totalVehicles.addAll(this.createSetVehicles(v, start, endPoints.get(r.nextInt(endPoints.size()))));
+                endPoints.clear();
             }
             this.checkVehicles = true;
         } else {
@@ -177,7 +179,6 @@ public class EntityFactory {
                     .setDestination(destination.getX(), destination.getY())
                     .setMaxVel(vehicles.getMaxVel())
                     .build());
-
         }
         return vehiclesSet;
     }
@@ -241,13 +242,29 @@ public class EntityFactory {
      * @param roads
      * @return
      */
-    private List<Point> findEnd(final Set<Road> roads) {
+    private List<Point> findEnd(final Set<Road> roads, final DirOfMovement sense) {
         final List<Point> endPoints = new LinkedList<>();
 
         roads.stream().flatMap(i -> i.getRoads().entrySet().stream()).flatMap(j -> j.getValue().stream())
-                .forEach(k -> endPoints.add(k.getEnd()));
+                      .filter(j -> !j.getSense().equals(findOpposite(sense)))
+                      .forEach(k -> endPoints.add(k.getEnd()));
 
         return endPoints;
+    }
+
+    private DirOfMovement findOpposite(final DirOfMovement sense) {
+        switch (sense) {
+        case NORTH_SOUTH:
+            return DirOfMovement.SOUTH_NORTH;
+        case SOUTH_NORTH:
+            return DirOfMovement.NORTH_SOUTH;
+        case WEST_EAST:
+            return DirOfMovement.EAST_WEST;
+        case EAST_WEST:
+            return DirOfMovement.WEST_EAST;
+        default:
+                return null;
+        }
     }
 
     /**
