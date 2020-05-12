@@ -16,7 +16,10 @@ public class ControlPanelController {
 
     private ViewParameters viewParam;
 
-    private int simulationStat;
+    private boolean simulationStarted = false;
+    private boolean simulationInitialized = false;
+
+    private final ControllerMediator mediator = ControllerMediator.getInstance();
 
     @FXML
     private VBox controls;
@@ -36,11 +39,20 @@ public class ControlPanelController {
     private final Map<ControllerVariablesNames, Double> values = new HashMap<>();
 
     public final void start() {
-        this.simulationStat = (this.simulationStat == 1) ? 0 : 1;
-        this.values.compute(ControllerVariablesNames.SIMULATIONSTAT, (key, val) -> val = (double) this.simulationStat);
-        this.viewParam.setValues(this.values);
-        this.deActivateParameters(true);
-        ControllerMediator.getInstance().createScenarioInstance();
+        if (!simulationStarted) {
+            simulationStarted = true;
+            if (!simulationInitialized) {
+                this.viewParam.setValues(this.values);
+                this.deActivateParameters(true);
+                simulationInitialized = true;
+                mediator.createScenarioInstance();
+            } else {
+                mediator.startSimulation();
+            }
+        } else {
+            simulationStarted = false;
+            mediator.pauseSimulation();
+        }
     }
 
     private void deActivateParameters(final boolean flag) {
@@ -121,19 +133,15 @@ public class ControlPanelController {
      */
     private void resetWizard() {
         this.values.compute(ControllerVariablesNames.NLANES, (key, val) -> val = (double) 0);
-        this.values.compute(ControllerVariablesNames.WEATHERCONDITIONS, (key, val) -> val = (double) 0);
-    }
-
-    public final void resetTime() {
-        //this.start();
     }
 
     /**
      * @resets completely the simulation
      */
     public void resetAll() {
+        simulationInitialized = false;
+        mediator.stopSimulation();
         this.resetParameters();
-        this.resetTime();
         this.resetWizard();
         this.controls.setDisable(true);
     }
@@ -149,8 +157,6 @@ public class ControlPanelController {
 
     public final void confirmWizardParameters(final ChoiceController controller) {
         this.sliderActivation(controller);
-        values.compute(ControllerVariablesNames.NROADS, (key, val) -> val = (double) controller.getNroads());
-
         this.values.compute(ControllerVariablesNames.NLANES, (key, val) -> val = (double) controller.getNlanes());
         this.viewParam.setValues(this.values);
         this.controls.setDisable(false);

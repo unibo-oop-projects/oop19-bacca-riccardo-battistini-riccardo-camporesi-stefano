@@ -14,9 +14,6 @@ import view.mediator.ControllerMediator;
 public final class ChoiceController implements Initializable {
 
     @FXML
-    private ComboBox<Integer> nroads;
-
-    @FXML
     private ComboBox<Integer> nlanes;
     @FXML
     private Button closeButton;
@@ -38,15 +35,7 @@ public final class ChoiceController implements Initializable {
     @Override
     public void initialize(final URL location, final ResourceBundle resources) {
         final ObservableList<Integer> list = FXCollections.observableArrayList(1, 2);
-        this.nroads.setItems(list);
         this.nlanes.setItems(list);
-    }
-
-    /**
-     * @return the nroads
-     */
-    public Integer getNroads() {
-        return this.nroads.getValue();
     }
 
     /**

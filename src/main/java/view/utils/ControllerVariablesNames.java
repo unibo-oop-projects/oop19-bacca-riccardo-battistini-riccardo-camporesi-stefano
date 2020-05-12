@@ -32,28 +32,9 @@ public enum ControllerVariablesNames {
      */
     GREENLIGHT,
 
-    /**
-     *
-     */
-    REDLIGHT,
 
     /**
      *
      */
-    DYNAMICLIGHT,
-
-    /**
-     *
-     */
-    NLANES,
-
-    /**
-     * @this will set the edges weight at the creation of the graph
-     */
-    WEATHERCONDITIONS,
-
-    /**
-     *
-     */
-    SIMULATIONSTAT, NROADS;
+    NLANES;
 }

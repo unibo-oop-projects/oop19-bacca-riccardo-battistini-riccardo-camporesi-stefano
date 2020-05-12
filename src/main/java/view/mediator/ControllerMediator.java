@@ -99,4 +99,16 @@ public class ControllerMediator implements IMediateControllers {
         private static final ControllerMediator INSTANCE = new ControllerMediator();
     }
 
+    public final void startSimulation() {
+        this.uiController.startSimulation();
+    }
+
+    public final void pauseSimulation() {
+        this.uiController.pauseSimulation();
+    }
+
+    public final void stopSimulation() {
+        this.uiController.stopSimulation();
+    }
+
 }
