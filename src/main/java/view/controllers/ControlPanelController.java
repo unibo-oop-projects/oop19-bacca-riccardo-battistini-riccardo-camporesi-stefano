@@ -125,7 +125,7 @@ public class ControlPanelController {
     }
 
     public final void resetTime() {
-        this.start();
+        //this.start();
     }
 
     /**
@@ -143,14 +143,17 @@ public class ControlPanelController {
      *                     wizard
      */
     public final void operateOn() throws IOException {
-        final StageManager manager = new StageManager();
+        StageManager manager = new StageManager();
         manager.getScenefactory().wizardLoader().load();
     }
 
     public final void confirmWizardParameters(final ChoiceController controller) {
         this.sliderActivation(controller);
+        values.compute(ControllerVariablesNames.NROADS, (key, val) -> val = (double) controller.getNroads());
+
         this.values.compute(ControllerVariablesNames.NLANES, (key, val) -> val = (double) controller.getNlanes());
         this.viewParam.setValues(this.values);
+        this.controls.setDisable(false);
     }
 
     /**

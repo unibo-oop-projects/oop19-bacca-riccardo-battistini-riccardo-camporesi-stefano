@@ -55,5 +55,5 @@ public enum ControllerVariablesNames {
     /**
      *
      */
-    SIMULATIONSTAT;
+    SIMULATIONSTAT, NROADS;
 }

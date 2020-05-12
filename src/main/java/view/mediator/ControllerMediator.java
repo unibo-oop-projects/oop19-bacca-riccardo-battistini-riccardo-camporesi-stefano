@@ -6,6 +6,7 @@ import view.controllers.ChoiceController;
 import view.controllers.ControlPanelController;
 import view.controllers.MenuBarController;
 import view.controllers.UIController;
+import view.utils.ViewParameters;
 
 public class ControllerMediator implements IMediateControllers {
 
@@ -52,7 +53,10 @@ public class ControllerMediator implements IMediateControllers {
     @Override
     public void controlPanelControllerOperateOn() throws IOException {
         this.controlPanelController.operateOn();
+    }
 
+    public final void controlPanelSetViewParam(final ViewParameters viewParam) {
+        this.controlPanelController.setViewParam(viewParam);
     }
 
     /**

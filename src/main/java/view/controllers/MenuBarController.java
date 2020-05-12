@@ -7,7 +7,6 @@ import javafx.fxml.FXML;
 import javafx.scene.control.Menu;
 import javafx.stage.Stage;
 import view.mediator.ControllerMediator;
-import view.utils.ViewParameters;
 
 public class MenuBarController {
 
@@ -16,8 +15,6 @@ public class MenuBarController {
 
     @FXML
     private Menu recent;
-
-    private ViewParameters viewParam;
 
     /**
      * @throws IOException
@@ -38,20 +35,6 @@ public class MenuBarController {
 
     public final void resetParameters() {
         ControllerMediator.getInstance().controlPanelControllerResetParameters();
-    }
-
-    /**
-     * @return the viewParam
-     */
-    public ViewParameters getViewParam() {
-        return this.viewParam;
-    }
-
-    /**
-     * @param viewParam the viewParam to set
-     */
-    public void setViewParam(final ViewParameters viewParam) {
-        this.viewParam = viewParam;
     }
 
     public void doSomething() {
