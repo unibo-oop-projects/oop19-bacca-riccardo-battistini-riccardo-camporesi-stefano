@@ -8,8 +8,12 @@ import org.jgrapht.graph.DefaultWeightedEdge;
 import org.jgrapht.graph.SimpleDirectedWeightedGraph;
 
 import controller.data.RoadData;
+import controller.data.TrafficLightData;
 import controller.data.VehicleGroupData;
 import model.entities.road.Road;
+import model.entities.trafficlight.PhaseManager;
+import model.entities.trafficlight.TrafficLight;
+import model.entities.trafficlight.TrafficLight.Phase;
 import model.entities.vehicle.Vehicle;
 import model.environment.Point;
 import model.environment.cell.Cell;
@@ -41,7 +45,7 @@ public interface EntityFactory {
      * @return create all the Roads
      */
      Set<Road> createRoads(Set<RoadData> allRoads, Grid<Cell> grid);
-        
+
     /**
      *
      * @param roads a set of all roads
@@ -56,7 +60,7 @@ public interface EntityFactory {
      * @return create all vehicles
      */
     Set<Vehicle> createVehicles(Set<VehicleGroupData> vehicles, Set<Road> roads);
-    
+
     /**
      *
      * @param mergedLane the final Graph Lane
@@ -65,5 +69,28 @@ public interface EntityFactory {
      * @param carPath
      */
      void setVehiclesPath(Vehicle vehicle, Map<Set<Vehicle>, LinkedList<Point>> carPath, SimpleDirectedWeightedGraph<Cell, DefaultWeightedEdge> mergedLane, Grid<Cell> grid);
-     
+
+     /**
+      * 
+      * @param grid
+      * @return The point where a crossoroad cell is located.
+      */
+     Point findCrossRoad(Grid<Cell> grid);
+
+     /**
+      * 
+      * @param trafficLights
+      * @param trafficLightData
+      * @return The phase manager that will synchronise traffic lights in the scenario
+      */
+    PhaseManager<Phase> createPhaseManager(Set<TrafficLight> trafficLights, TrafficLightData trafficLightData);
+
+    /**
+     * 
+     * @param roads
+     * @param grid
+     * @return The set of traffic lights to be used in the scenario
+     */
+    Set<TrafficLight> createTrafficLights(Set<RoadData> roads, Grid<Cell> grid);
+
 }

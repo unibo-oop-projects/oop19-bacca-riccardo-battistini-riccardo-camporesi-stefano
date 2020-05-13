@@ -65,7 +65,7 @@ public class ScenarioImpl implements Scenario {
         this.vehicles
             .forEach(vehicle -> this.factory.setVehiclesPath(vehicle, this.carPaths, this.mergedLane, this.grid));
         this.setTrafficLights(this.factory.createTrafficLights(this.infoScenario.getRoads(), this.grid));
-        this.phMan = this.factory.createPhaseManager(this.trafficLights, this.infoScenario.getTrafficLight());
+        this.phMan = this.factory.createPhaseManager(this.trafficLights, infoScenario.getTrafficLight());
         this.database.modifyScenarioInstance(this);
         this.vehicleQueue.attachToLane();
     }
@@ -168,6 +168,7 @@ public class ScenarioImpl implements Scenario {
      */
     @Override
     public ScenarioStatus getStatus() {
+
         return this.status;
     }
 

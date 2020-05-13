@@ -12,7 +12,6 @@ import java.util.Map.Entry;
 import java.util.Queue;
 import java.util.Random;
 
-import org.apache.commons.lang3.tuple.Pair;
 import org.jgrapht.Graphs;
 import org.jgrapht.alg.DijkstraShortestPath;
 import org.jgrapht.graph.DefaultWeightedEdge;
@@ -21,8 +20,8 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 import constraints.DirOfMovement;
-import constraints.TrafficLightConstraints;
 import controller.data.RoadData;
+import controller.data.TrafficLightData;
 import controller.data.VehicleGroupData;
 import model.entities.road.OneWayRoad;
 import model.entities.road.Road;
@@ -48,7 +47,7 @@ import model.environment.grid.GridFactoryImpl;
  */
 public class EntityFactoryImpl implements EntityFactory {
 
-    private static final Logger LOGGER = LoggerFactory.getLogger(EntityFactoryImpl.class);
+    private static final Logger LOGGER = LoggerFactory.getLogger(EntityFactory.class);
 
     private boolean checkGrid;
     private boolean checkRoads;
@@ -143,14 +142,16 @@ public class EntityFactoryImpl implements EntityFactory {
      */
     public Set<Vehicle> createVehicles(final Set<VehicleGroupData> vehicles, final Set<Road> roads) {
         final Set<Vehicle> totalVehicles = new HashSet<>();
-        final List<Point> endPoints = this.findEnd(roads);
+
         Point start;
         final Random r = new Random();
 
         if (this.checkGraph) {
             for (final VehicleGroupData v : vehicles) {
+                List<Point> endPoints = this.findEnd(roads, v.getSense());
                 start = this.findStart(v, roads);
                 totalVehicles.addAll(this.createSetVehicles(v, start, endPoints.get(r.nextInt(endPoints.size()))));
+                endPoints.clear();
             }
             this.checkVehicles = true;
         } else {
@@ -177,7 +178,6 @@ public class EntityFactoryImpl implements EntityFactory {
                     .setDestination(destination.getX(), destination.getY())
                     .setMaxVel(vehicles.getMaxVel())
                     .build());
-
         }
         return vehiclesSet;
     }
@@ -223,7 +223,8 @@ public class EntityFactoryImpl implements EntityFactory {
      * @param mergedLane the final Graph Lane
      * @return the Path of the vehicle
      */
-    private LinkedList<Point> findNewPath(final Vehicle vehicle, final SimpleDirectedWeightedGraph<Cell, DefaultWeightedEdge> mergedLane, final Grid<Cell> grid) {
+    private LinkedList<Point> findNewPath(final Vehicle vehicle,
+            final SimpleDirectedWeightedGraph<Cell, DefaultWeightedEdge> mergedLane, final Grid<Cell> grid) {
         List<DefaultWeightedEdge> edges;
         final LinkedList<Point> vehiclePath = new LinkedList<>();
 
@@ -240,13 +241,29 @@ public class EntityFactoryImpl implements EntityFactory {
      * @param roads
      * @return
      */
-    private List<Point> findEnd(final Set<Road> roads) {
+    private List<Point> findEnd(final Set<Road> roads, final DirOfMovement sense) {
         final List<Point> endPoints = new LinkedList<>();
 
         roads.stream().flatMap(i -> i.getRoads().entrySet().stream()).flatMap(j -> j.getValue().stream())
-                .forEach(k -> endPoints.add(k.getEnd()));
+                      .filter(j -> !j.getSense().equals(findOpposite(sense)))
+                      .forEach(k -> endPoints.add(k.getEnd()));
 
         return endPoints;
+    }
+
+    private DirOfMovement findOpposite(final DirOfMovement sense) {
+        switch (sense) {
+        case NORTH_SOUTH:
+            return DirOfMovement.SOUTH_NORTH;
+        case SOUTH_NORTH:
+            return DirOfMovement.NORTH_SOUTH;
+        case WEST_EAST:
+            return DirOfMovement.EAST_WEST;
+        case EAST_WEST:
+            return DirOfMovement.WEST_EAST;
+        default:
+                return null;
+        }
     }
 
     /**
@@ -295,16 +312,8 @@ public class EntityFactoryImpl implements EntityFactory {
         }
     }
 
-    public final PhaseManager<Phase> createPhaseManager(final Set<TrafficLight> trafficLights) {
-        LinkedList<Pair<Phase, Integer>> list = new LinkedList<>();
-
-        list.add(Pair.of(Phase.GREEN, TrafficLightConstraints.GREEN_DEFAULT_DURATION));
-        list.add(Pair.of(Phase.YELLOW, TrafficLightConstraints.YELLOW_DEFAULT_DURATION));
-        list.add(Pair.of(Phase.RED, TrafficLightConstraints.RED_DEFAULT_DURATION));
-        list.add(Pair.of(Phase.YELLOW, TrafficLightConstraints.YELLOW_DEFAULT_DURATION));
-
-        PhaseManager<Phase> phMan = new PhaseManagerImpl<Phase>(list);
-
+    public final PhaseManager<Phase> createPhaseManager(final Set<TrafficLight> trafficLights, final TrafficLightData trafficLightData) {
+        PhaseManager<Phase> phMan = new PhaseManagerImpl<Phase>(trafficLightData.getPhasesList());
         trafficLights.forEach(t -> phMan.attach(t));
         return phMan;
     }
