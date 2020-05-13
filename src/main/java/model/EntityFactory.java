@@ -12,7 +12,6 @@ import java.util.Map.Entry;
 import java.util.Queue;
 import java.util.Random;
 
-import org.apache.commons.lang3.tuple.Pair;
 import org.jgrapht.Graphs;
 import org.jgrapht.alg.DijkstraShortestPath;
 import org.jgrapht.graph.DefaultWeightedEdge;
@@ -21,8 +20,8 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 import constraints.DirOfMovement;
-import constraints.TrafficLightConstraints;
 import controller.data.RoadData;
+import controller.data.TrafficLightData;
 import controller.data.VehicleGroupData;
 import model.entities.road.OneWayRoad;
 import model.entities.road.Road;
@@ -313,16 +312,8 @@ public class EntityFactory {
         }
     }
 
-    public final PhaseManager<Phase> createPhaseManager(final Set<TrafficLight> trafficLights) {
-        LinkedList<Pair<Phase, Integer>> list = new LinkedList<>();
-
-        list.add(Pair.of(Phase.GREEN, TrafficLightConstraints.GREEN_DEFAULT_DURATION));
-        list.add(Pair.of(Phase.YELLOW, TrafficLightConstraints.YELLOW_DEFAULT_DURATION));
-        list.add(Pair.of(Phase.RED, TrafficLightConstraints.RED_DEFAULT_DURATION));
-        list.add(Pair.of(Phase.YELLOW, TrafficLightConstraints.YELLOW_DEFAULT_DURATION));
-
-        PhaseManager<Phase> phMan = new PhaseManagerImpl<Phase>(list);
-
+    public final PhaseManager<Phase> createPhaseManager(final Set<TrafficLight> trafficLights, final TrafficLightData trafficLightData) {
+        PhaseManager<Phase> phMan = new PhaseManagerImpl<Phase>(trafficLightData.getPhasesList());
         trafficLights.forEach(t -> phMan.attach(t));
         return phMan;
     }

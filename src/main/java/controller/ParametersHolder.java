@@ -6,8 +6,10 @@ import java.util.Map.Entry;
 import java.util.Set;
 
 import constraints.DirOfMovement;
+import constraints.TrafficLightConstraints;
 import controller.data.RoadData;
 import controller.data.ScenarioData;
+import controller.data.TrafficLightData;
 import controller.data.VehicleGroupData;
 import view.utils.ControllerVariablesNames;
 
@@ -33,10 +35,9 @@ public class ParametersHolder {
     public void createScenario() {
         final Set<VehicleGroupData> vehicleGroup = new HashSet<>();
         Set<RoadData> roadsData = new HashSet<>();
-        int maxVel = this.parameters.entrySet()
-                                    .stream()
-                                    .filter(x -> x.getKey().equals(ControllerVariablesNames.MAXVEL))
-                                    .findFirst().get().getValue().intValue();
+        TrafficLightData trafficLightData = new TrafficLightData(TrafficLightConstraints.DEFAULT_PHASE_DURATION); 
+
+        int maxVel = parameters.get(ControllerVariablesNames.MAXVEL).intValue();
 
         for (final Entry<ControllerVariablesNames, Double> entry : this.parameters.entrySet()) {
 
@@ -62,12 +63,19 @@ public class ParametersHolder {
                 roadsData = this.createRoadData(entry.getValue().intValue());
                 break;
 
+            case GREENLIGHT:
+                trafficLightData.changePhaseDuration(entry.getValue().intValue());
+                trafficLightData.setPhasesList();
+                break;
+
             default:
                 break;
             }
         }
+
         this.scenario.setVehicles(vehicleGroup);
         this.scenario.setRoads(roadsData);
+        this.scenario.setTrafficLight(trafficLightData);
     }
 
     private Set<RoadData> createRoadData(final int nlanes) {
