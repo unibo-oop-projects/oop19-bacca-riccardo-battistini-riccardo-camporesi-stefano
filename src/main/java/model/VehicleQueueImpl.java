@@ -47,6 +47,7 @@ public final class VehicleQueueImpl implements VehicleQueue {
     public void update() {
         if (!vehicleQueue.isEmpty()) {
             Vehicle vehicle = vehicleQueue.poll();
+            vehicle.setStatus(Status.RUNNING);
             vehicle.setPosition(this.findStart(vehicle, this.roads));
         }
     }

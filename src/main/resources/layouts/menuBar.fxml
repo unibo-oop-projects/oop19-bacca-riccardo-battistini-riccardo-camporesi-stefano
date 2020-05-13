@@ -20,13 +20,13 @@
     <Menu mnemonicParsing="false" text="Edit">
       <items>
               <MenuItem mnemonicParsing="false" onAction="#resetParameters" text="Reset Parameters" />
-              <MenuItem mnemonicParsing="false" text="Reset Time" />
       </items>
     </Menu>
     <Menu mnemonicParsing="false" text="Help">
       <items>
-        <MenuItem mnemonicParsing="false" text="About Traffic Sim" />
-              <MenuItem mnemonicParsing="false" text="User Manual" />
+        <MenuItem mnemonicParsing="false" onAction="#openManual" text="User Manual" />
+        <MenuItem mnemonicParsing="false" onAction="#openAbout" text="About Traffic Sim" />
+            <SeparatorMenuItem mnemonicParsing="false" />
       </items>
     </Menu>
   </menus>

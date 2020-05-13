@@ -6,7 +6,6 @@ import java.util.Optional;
 import java.util.Set;
 import java.util.stream.Collectors;
 
-import constraints.DirOfMovement;
 import model.entities.trafficlight.TrafficLight;
 import model.entities.vehicle.Vehicle;
 import model.environment.Point;
@@ -14,8 +13,7 @@ import model.entities.trafficlight.TrafficLight.Phase;
 
 public class DriverSight {
 
-    public final Optional<Integer> getObstacle(final Vehicle vehicle, final Set<Vehicle> set, final Point crossRoad,
-            final TurningLeft turn) {
+    public final Optional<Integer> getObstacle(final Vehicle vehicle, final Set<Vehicle> set, final Point crossRoad, final TurningLeft turn) {
         final Set<Vehicle> equalSense = set.stream()
                 .filter(x -> x.getSense().equals(vehicle.getSense()) && !x.getPosition().equals(vehicle.getPosition()))
                 .collect(Collectors.toSet());
@@ -60,18 +58,17 @@ public class DriverSight {
         return Optional.of(pos1 - pos2 - 1);
     }
 
-    public final Map<Phase, Optional<Integer>> getTrafficLightObstacle(final Point actualPos, final int areaOfControl,
-            final DirOfMovement sense, final Set<TrafficLight> trafficLights) {
-        final TrafficLight light = trafficLights.stream().filter(x -> x.getSense().equals(sense)).findFirst().get();
-        switch (sense) {
+    public final Map<Phase, Optional<Integer>> getTrafficLightObstacle(final Vehicle vehicle, final Set<TrafficLight> trafficLights) {
+        final TrafficLight light = trafficLights.stream().filter(x -> x.getSense().equals(vehicle.getSense())).findFirst().get();
+        switch (vehicle.getSense()) {
         case EAST_WEST:
-            return ((light.getPosition().getX() <= actualPos.getX())
-                    && (light.getPosition().getX() >= actualPos.getX() - areaOfControl))
+            return ((light.getPosition().getX() <= vehicle.getPosition().getX())
+                    && (light.getPosition().getX() >= vehicle.getPosition().getX() - vehicle.getAreaOfControl()))
                             ? new HashMap<Phase, Optional<Integer>>() {
                                 private static final long serialVersionUID = 1L;
                                 {
                                     this.put(light.getCurrentPhase(), DriverSight.this
-                                            .getDistFromObstacle(actualPos.getX(), light.getPosition().getX()));
+                                            .getDistFromObstacle(vehicle.getPosition().getX(), light.getPosition().getX()));
                                 }
                             }
                             : new HashMap<Phase, Optional<Integer>>() {
@@ -81,13 +78,13 @@ public class DriverSight {
                                 }
                             };
         case WEST_EAST:
-            return ((light.getPosition().getX() >= actualPos.getX())
-                    && (light.getPosition().getX() <= actualPos.getX() + areaOfControl))
+            return ((light.getPosition().getX() >= vehicle.getPosition().getX())
+                    && (light.getPosition().getX() <= vehicle.getPosition().getX() + vehicle.getAreaOfControl()))
                             ? new HashMap<Phase, Optional<Integer>>() {
                                 private static final long serialVersionUID = 1L;
                                 {
                                     this.put(light.getCurrentPhase(), DriverSight.this
-                                            .getDistFromObstacle(light.getPosition().getX(), actualPos.getX()));
+                                            .getDistFromObstacle(light.getPosition().getX(), vehicle.getPosition().getX()));
                                 }
                             }
                             : new HashMap<Phase, Optional<Integer>>() {
@@ -97,13 +94,13 @@ public class DriverSight {
                                 }
                             };
         case NORTH_SOUTH:
-            return ((light.getPosition().getY() <= actualPos.getY())
-                    && (light.getPosition().getY() >= actualPos.getY() - areaOfControl))
+            return ((light.getPosition().getY() <= vehicle.getPosition().getY())
+                    && (light.getPosition().getY() >= vehicle.getPosition().getY() - vehicle.getAreaOfControl()))
                             ? new HashMap<Phase, Optional<Integer>>() {
                                 private static final long serialVersionUID = 1L;
                                 {
                                     this.put(light.getCurrentPhase(), DriverSight.this
-                                            .getDistFromObstacle(actualPos.getY(), light.getPosition().getY()));
+                                            .getDistFromObstacle(vehicle.getPosition().getY(), light.getPosition().getY()));
                                 }
                             }
                             : new HashMap<Phase, Optional<Integer>>() {
@@ -113,13 +110,13 @@ public class DriverSight {
                                 }
                             };
         case SOUTH_NORTH:
-            return ((light.getPosition().getY() >= actualPos.getY())
-                    && (light.getPosition().getY() <= actualPos.getY() + areaOfControl))
+            return ((light.getPosition().getY() >= vehicle.getPosition().getY())
+                    && (light.getPosition().getY() <= vehicle.getPosition().getY() + vehicle.getAreaOfControl()))
                             ? new HashMap<Phase, Optional<Integer>>() {
                                 private static final long serialVersionUID = 1L;
                                 {
                                     this.put(light.getCurrentPhase(), DriverSight.this
-                                            .getDistFromObstacle(light.getPosition().getY(), actualPos.getY()));
+                                            .getDistFromObstacle(light.getPosition().getY(), vehicle.getPosition().getY()));
                                 }
                             }
                             : new HashMap<Phase, Optional<Integer>>() {

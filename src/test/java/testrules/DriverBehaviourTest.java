@@ -10,9 +10,7 @@ import org.junit.jupiter.api.Test;
 
 import constraints.DirOfMovement;
 import constraints.TrafficLightConstraints;
-import controller.data.RoadData;
-import controller.data.ScenarioData;
-import controller.data.VehicleGroupData;
+import controller.data.*;
 import model.Scenario;
 import model.ScenarioImpl;
 import model.entities.trafficlight.TrafficLight;
@@ -76,7 +74,7 @@ class DriverBehaviourTest {
         assertEquals(expectedTrafficLightGreen, actualGreenLights);
 
         /**
-         * tests that all cars will be stopped at the red light
+         * tests that all cars will be stopped at the red light, after 100 times called rules.
          */
         for (int i = 0; i < 100; i++) {
             scen.getBehaviour().roadSight();

@@ -65,8 +65,7 @@ public class StandardDriverBehaviour extends AbstractDriverBehaviour implements 
         for (final Vehicle v : this.vehicles) {
             System.out.println("velocità prima: " + v.getVelocity());
             final Optional<Integer> distFromObstacle = this.sight.getObstacle(v, this.getVehicles(), this.scenario.getCrossRoad(), this.turn);
-            final Map<Phase, Optional<Integer>> distFromTrafficLight = this.sight.getTrafficLightObstacle(v.getPosition(),
-                    v.getAreaOfControl(), v.getSense(), this.trafficLights);
+            final Map<Phase, Optional<Integer>> distFromTrafficLight = this.sight.getTrafficLightObstacle(v, this.trafficLights);
 
             if (distFromObstacle.isPresent() && !this.isPresent(distFromTrafficLight)
                     || distFromObstacle.isPresent() && this.isPresent(distFromTrafficLight)) {
@@ -81,15 +80,17 @@ public class StandardDriverBehaviour extends AbstractDriverBehaviour implements 
                     v.setVelocity(this.getTrafficLightDistance(distFromTrafficLight).get() < v.getVelocity()
                             ? Math.max(this.getTrafficLightDistance(distFromTrafficLight).get(), 0)
                             : Math.min(v.getVelocity() + CONST_ACCELERATION, v.getMaxVel()));
-                } else {
+                } else { //if trafficLight phase is green
                     v.setVelocity(Math.min(v.getVelocity() + CONST_ACCELERATION, v.getMaxVel()));
                 }
-            } else {
+            } else {    //there aren't obstacles in front of the vehicle
                 System.out.println("3");
                 v.setVelocity(Math.min(v.getVelocity() + CONST_ACCELERATION, v.getMaxVel()));
             }
             if (v.getVelocity() == 0) {
                 v.setStatus(Status.IDLE);
+            } else {
+                v.setStatus(Status.RUNNING);
             }
             System.out.println("velocità dopo: " + v.getVelocity());
         }
@@ -107,17 +108,15 @@ public class StandardDriverBehaviour extends AbstractDriverBehaviour implements 
     }
 
     private void move() {
-        System.out.println(this.carPaths);
         for (final Vehicle v : this.vehicles) {
-            System.out.println("movimento del veicolo: PRIMA\n");
+            System.out.println("movimento del veicolo: PRIMA");
             System.out.println(v.getPosition());
             for (final Entry<Set<Vehicle>, LinkedList<Point>> entry : this.carPaths.entrySet()) {
                 if (entry.getKey().contains(v)) {
-                    for (int i = 0; i < entry.getValue().size() - 1; i++) {
+                    for (int i = 0; i < entry.getValue().indexOf(entry.getValue().getLast()); i++) {
                         if (entry.getValue().get(i).equals(v.getPosition())) {
-                            v.setPosition(
-                                    entry.getValue().get(Math.min(entry.getValue().size() - 1, i + v.getVelocity())));
-                            if (v.getPosition().equals(entry.getValue().get(entry.getValue().size() - 1))) {
+                            v.setPosition(entry.getValue().get(Math.min(entry.getValue().indexOf(entry.getValue().getLast()), i + v.getVelocity())));
+                            if (v.getPosition().equals(entry.getValue().getLast())) {
                                 v.setStatus(Status.EXITING);
                             }
                             System.out.println("DOPO: " + v.getPosition());
