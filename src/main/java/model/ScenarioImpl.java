@@ -10,7 +10,6 @@ import org.jgrapht.graph.DefaultWeightedEdge;
 import org.jgrapht.graph.SimpleDirectedWeightedGraph;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-
 import controller.data.ScenarioData;
 import model.rules.StandardDriverBehaviour;
 import model.rules.sight.DriverSight;
@@ -153,9 +152,9 @@ public class ScenarioImpl implements Scenario {
         LOGGER.error("{} time passed since the last update", deltaTime);
         vehicleQueue.update();
         vehicleQueue.flush();
-        this.behaviour.roadSight();
         this.phMan.update();
         this.database.modifyScenarioInstance(this);
+        this.behaviour.roadSight();
     }
 
     @Override

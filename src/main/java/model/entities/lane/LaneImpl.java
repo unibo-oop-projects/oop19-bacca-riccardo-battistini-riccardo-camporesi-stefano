@@ -50,7 +50,7 @@ public class LaneImpl implements Lane {
     private void findSense() {
 
         if (this.start.getX() == this.end.getX()) {
-            this.sense = this.start.getY() < this.end.getY() ? DirOfMovement.SOUTH_NORTH : DirOfMovement.NORTH_SOUTH;
+            this.sense = this.start.getY() < this.end.getY() ?  DirOfMovement.SOUTH_NORTH : DirOfMovement.NORTH_SOUTH;
         }
         if (this.start.getY() == this.end.getY()) {
             this.sense = this.start.getX() < this.end.getX() ? DirOfMovement.WEST_EAST : DirOfMovement.EAST_WEST;
@@ -187,7 +187,6 @@ public class LaneImpl implements Lane {
     private void createLane() {
         this.setCrossroad();
         this.setStartEnd();
-        System.out.println(grid.getGenericMap());
         this.createVertices();
         this.createEdges();
     }

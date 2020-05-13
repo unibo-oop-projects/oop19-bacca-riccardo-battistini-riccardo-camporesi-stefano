@@ -322,7 +322,7 @@ public class EntityFactoryImpl implements EntityFactory {
         final Set<TrafficLight> trafficLights = new HashSet<>();
         switch (r.getSense()) {
         case NORTH_SOUTH:
-            final TrafficLight trafficLightNorth = TrafficLightImpl.createTrafficLight(crossRoad.translateY(-1), r.getSense(),
+            final TrafficLight trafficLightNorth = TrafficLightImpl.createTrafficLight(crossRoad.translateY(1), r.getSense(),
                     Phase.GREEN);
             trafficLights.add(trafficLightNorth);
             break;
