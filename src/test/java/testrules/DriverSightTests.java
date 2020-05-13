@@ -78,6 +78,9 @@ class DriverSightTests {
 
         trafficLights.add(TrafficLightImpl.createTrafficLight(Point.of(GRIDMIDHEIGTH, GRIDMIDHEIGTH), DirOfMovement.WEST_EAST, Phase.GREEN));
 
+        /**
+         * to set vehicles path, manually to do test.
+         */
         LinkedList<Point> list = new LinkedList<>();
         for (int i = 0; i < GRIDMAXLENGHT; i++) {
             list.add(Point.of(GRIDMIDHEIGTH, i));
@@ -102,7 +105,7 @@ class DriverSightTests {
     @Test
     public void testDriverSightTrafficLightDistance() {
         final Optional<Integer> expected = Optional.empty();
-        Optional<Integer> opt = beavior.getTrafficLightDistance(this.sight.getTrafficLightObstacle(vehicles.stream().findFirst().get().getDeparture(), vehicles.stream().findFirst().get().getAreaOfControl(), vehicles.stream().findFirst().get().getSense(), trafficLights));
+        Optional<Integer> opt = beavior.getTrafficLightDistance(this.sight.getTrafficLightObstacle(vehicles.stream().findFirst().get(), trafficLights));
         assertEquals(expected, opt);
     }
 }
