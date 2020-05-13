@@ -6,9 +6,9 @@ import java.util.Set;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
+import constraints.DirOfMovement;
 import javafx.scene.canvas.Canvas;
 import javafx.scene.canvas.GraphicsContext;
-import javafx.scene.image.Image;
 import javafx.scene.image.PixelWriter;
 import javafx.scene.image.WritableImage;
 import javafx.scene.paint.Color;
@@ -20,6 +20,7 @@ import model.environment.grid.Grid;
 import view.utils.ColorUtils;
 import view.utils.images.ImageManager;
 import view.utils.images.Tiles;
+import constraints.VehicleConstraints.Status;
 
 public class UpdateViewStrategyImpl implements UpdateViewStrategy {
 
@@ -28,6 +29,7 @@ public class UpdateViewStrategyImpl implements UpdateViewStrategy {
     private static final int DRAWING_DIM = 78;
     private static final int CANVAS_DIM = 1248;
     private static final int ZOOMED_IMAGE = 320;
+    private static final int OFFSET = 2;
 
     private final int canvasWidth;
     private final int canvasHeight;
@@ -119,25 +121,58 @@ public class UpdateViewStrategyImpl implements UpdateViewStrategy {
     public void composeFrame(final Set<Vehicle> vehicles, final Set<TrafficLight> trafficLights) {
         final WritableImage frame = new WritableImage(this.canvasWidth, this.canvasHeight);
         final PixelWriter writer = frame.getPixelWriter();
-        vehicles.forEach(v -> this.drawVehicle(writer, v.getPosition()));
-        //this.frame = frame;
-        this.zoomFrame.getPixelWriter().setPixels(0, 0, CANVAS_DIM / 2, CANVAS_DIM / 2, frame.getPixelReader(), ZOOMED_IMAGE, ZOOMED_IMAGE);
+        vehicles.forEach(v -> this.drawVehicle(writer, v));
+
+        for (TrafficLight t : trafficLights) {
+            drawTrafficLight(writer, t);
+        }
+        this.zoomFrame.getPixelWriter().setPixels(0, 0, CANVAS_DIM / 2, CANVAS_DIM / 2,
+                frame.getPixelReader(), ZOOMED_IMAGE, ZOOMED_IMAGE);
     }
 
     /**
      * @param writer
      * @param point
      */
-    private void drawVehicle(final PixelWriter writer, final Point point) {
-        // TODO i veicoli non vanno disegnati così.
-        //this.gc.setFill(Color.ALICEBLUE);
-        LOGGER.info("Point: {}", point);
-        LOGGER.info("x: {}", point.getX() * this.cellWidth);
-        LOGGER.info("y: {}", point.getY() * this.cellHeight);
-        writer.setPixels(point.getX() * cellWidth,
-                point.getY() * cellHeight, cellWidth, cellHeight, ColorUtils.randomColoredTile(cellWidth, cellHeight).getPixelReader(), 0, 0);
-        //this.gc.fillRect(point.getX() * this.cellWidth, point.getY() * this.cellHeight, 16, 16);
+    private void drawVehicle(final PixelWriter writer, final Vehicle vehicle) {
+        writer.setPixels(vehicle.getPosition().getX() * cellWidth,
+                vehicle.getPosition().getY() * cellHeight, cellWidth, cellHeight, ((vehicle.getStatus().equals(Status.IDLE)) 
+                        ? ColorUtils.sequentialColoredTile(ColorUtils.VEHICLE_COLOURS, cellWidth, cellHeight).getPixelReader() 
+                                : ColorUtils.coloredTile(Color.RED, cellWidth, cellHeight).getPixelReader()), 0, 0);
 
+    }
+
+    private void drawTrafficLight(final PixelWriter writer, final TrafficLight trafficLight) {
+        int offsetX = computeOffset(trafficLight.getSense()).getX();
+        int offsetY = computeOffset(trafficLight.getSense()).getY();
+        Point point = trafficLight.getPosition();
+        LOGGER.info("pos: {}", point);
+        LOGGER.info("offsetX: {}", (point.getX() + offsetX) * cellWidth);
+        LOGGER.info("offsetY: {}", (point.getY() + offsetY) * cellWidth);
+        writer.setPixels((point.getX() + offsetX) * cellWidth,
+                (point.getY() + offsetY) * cellHeight, cellWidth, cellHeight, 
+                ColorUtils.coloredTile(ColorUtils.mapPhaseToColor(trafficLight.getCurrentPhase()), cellWidth, cellHeight).getPixelReader(), 0, 0);
+    }
+
+    private Point computeOffset(final DirOfMovement dirOfMovement) {
+        Point offset;
+        switch (dirOfMovement) {
+        case NORTH_SOUTH:
+            offset = Point.of(-OFFSET, OFFSET);
+            break;
+        case SOUTH_NORTH:
+            offset = Point.of(OFFSET, -OFFSET);
+            break;
+        case EAST_WEST:
+            offset = Point.of(OFFSET, OFFSET);
+            break;
+        case WEST_EAST:
+            offset = Point.of(-OFFSET, -OFFSET);
+            break;
+            default:
+                throw new IllegalArgumentException("No valid direction of movement was selected");
+        }
+        return offset;
     }
 
     /**
