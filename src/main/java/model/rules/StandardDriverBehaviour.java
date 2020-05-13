@@ -63,24 +63,27 @@ public class StandardDriverBehaviour extends AbstractDriverBehaviour implements 
      */
     private void setVelocity() {
         for (final Vehicle v : this.vehicles) {
+            System.out.println(v.getPosition());
             System.out.println("velocità prima: " + v.getVelocity());
             final Optional<Integer> distFromObstacle = this.sight.getObstacle(v, this.getVehicles(), this.scenario.getCrossRoad(), this.turn);
             final Map<Phase, Optional<Integer>> distFromTrafficLight = this.sight.getTrafficLightObstacle(v, this.trafficLights);
-
+            System.out.println(distFromTrafficLight);
             if (distFromObstacle.isPresent() && !this.isPresent(distFromTrafficLight)
                     || distFromObstacle.isPresent() && this.isPresent(distFromTrafficLight)) {
                 System.out.println("1");
-                v.setVelocity((distFromObstacle.get() < v.getVelocity()) ? Math.max(distFromObstacle.get(), 0)
+                v.setVelocity((distFromObstacle.get() <= v.getVelocity()) ? distFromObstacle.get()
                         : Math.min(v.getVelocity() + CONST_ACCELERATION, v.getMaxVel()));
 
             } else if (distFromObstacle.isEmpty() && this.isPresent(distFromTrafficLight)) {
                 System.out.println("2");
                 if (this.getTrafficLightStatus(distFromTrafficLight).equals(Phase.RED)
                         || this.getTrafficLightStatus(distFromTrafficLight).equals(Phase.YELLOW)) {
-                    v.setVelocity(this.getTrafficLightDistance(distFromTrafficLight).get() < v.getVelocity()
-                            ? Math.max(this.getTrafficLightDistance(distFromTrafficLight).get(), 0)
+                    System.out.println("ciaooooo");
+                    v.setVelocity(this.getTrafficLightDistance(distFromTrafficLight).get() <= v.getVelocity()
+                            ? this.getTrafficLightDistance(distFromTrafficLight).get()
                             : Math.min(v.getVelocity() + CONST_ACCELERATION, v.getMaxVel()));
                 } else { //if trafficLight phase is green
+                    System.out.println("caccabubu");
                     v.setVelocity(Math.min(v.getVelocity() + CONST_ACCELERATION, v.getMaxVel()));
                 }
             } else {    //there aren't obstacles in front of the vehicle
@@ -98,19 +101,18 @@ public class StandardDriverBehaviour extends AbstractDriverBehaviour implements 
     }
 
     private void randomization() {
-        final double probSlowdown = Math.random();
+        /*final double probSlowdown = Math.random();
         for (final Vehicle v : this.vehicles) {
             v.setVelocity(
                     ((v.getVelocity() > 0) && (Math.random() <= probSlowdown)) ? v.getVelocity() - CONST_ACCELERATION
                             : v.getVelocity());
         }
-        this.setUpdater.accept(this.getVehicles());
+        this.setUpdater.accept(this.getVehicles());*/
     }
 
     private void move() {
         for (final Vehicle v : this.vehicles) {
-            System.out.println("movimento del veicolo: PRIMA");
-            System.out.println(v.getPosition());
+            System.out.println("movimento PRIMA " + v.getPosition());
             for (final Entry<Set<Vehicle>, LinkedList<Point>> entry : this.carPaths.entrySet()) {
                 if (entry.getKey().contains(v)) {
                     for (int i = 0; i < entry.getValue().indexOf(entry.getValue().getLast()); i++) {

@@ -24,23 +24,23 @@ public class DriverSight {
                 for (final Vehicle v : equalSense) {
                     switch (vehicle.getSense()) {
                     case EAST_WEST:
-                        return ((v.getPosition().getX() <= vehicle.getPosition().getX()) && (v.getPosition()
-                                .getX() >= vehicle.getPosition().getX() - vehicle.getAreaOfControl()))
+                        return ((v.getPosition().getX() < vehicle.getPosition().getX()) && (v.getPosition()
+                                .getX() > vehicle.getPosition().getX() - vehicle.getAreaOfControl()))
                                         ? this.getDistFromObstacle(vehicle.getPosition().getX(), v.getPosition().getX())
                                         : Optional.empty();
                     case WEST_EAST:
-                        return ((v.getPosition().getX() >= vehicle.getPosition().getX()) && (v.getPosition()
-                                .getX() <= vehicle.getPosition().getX() + vehicle.getAreaOfControl()))
+                        return ((v.getPosition().getX() > vehicle.getPosition().getX()) && (v.getPosition()
+                                .getX() < vehicle.getPosition().getX() + vehicle.getAreaOfControl()))
                                         ? this.getDistFromObstacle(v.getPosition().getX(), vehicle.getPosition().getX())
                                         : Optional.empty();
                     case NORTH_SOUTH:
-                        return ((v.getPosition().getY() <= vehicle.getPosition().getY()) && (v.getPosition()
-                                .getY() >= vehicle.getPosition().getY() - vehicle.getAreaOfControl()))
+                        return ((v.getPosition().getY() < vehicle.getPosition().getY()) && (v.getPosition()
+                                .getY() > vehicle.getPosition().getY() - vehicle.getAreaOfControl()))
                                         ? this.getDistFromObstacle(vehicle.getPosition().getY(), v.getPosition().getY())
                                         : Optional.empty();
                     case SOUTH_NORTH:
-                        return ((v.getPosition().getY() >= vehicle.getPosition().getY()) && (v.getPosition()
-                                .getY() <= vehicle.getPosition().getY() + vehicle.getAreaOfControl()))
+                        return ((v.getPosition().getY() > vehicle.getPosition().getY()) && (v.getPosition()
+                                .getY() < vehicle.getPosition().getY() + vehicle.getAreaOfControl()))
                                         ? this.getDistFromObstacle(v.getPosition().getY(), vehicle.getPosition().getY())
                                         : Optional.empty();
                     default:
@@ -62,8 +62,8 @@ public class DriverSight {
         final TrafficLight light = trafficLights.stream().filter(x -> x.getSense().equals(vehicle.getSense())).findFirst().get();
         switch (vehicle.getSense()) {
         case EAST_WEST:
-            return ((light.getPosition().getX() <= vehicle.getPosition().getX())
-                    && (light.getPosition().getX() >= vehicle.getPosition().getX() - vehicle.getAreaOfControl()))
+            return ((light.getPosition().getX() < vehicle.getPosition().getX())
+                    && (light.getPosition().getX() > vehicle.getPosition().getX() - vehicle.getAreaOfControl()))
                             ? new HashMap<Phase, Optional<Integer>>() {
                                 private static final long serialVersionUID = 1L;
                                 {
@@ -78,8 +78,8 @@ public class DriverSight {
                                 }
                             };
         case WEST_EAST:
-            return ((light.getPosition().getX() >= vehicle.getPosition().getX())
-                    && (light.getPosition().getX() <= vehicle.getPosition().getX() + vehicle.getAreaOfControl()))
+            return ((light.getPosition().getX() > vehicle.getPosition().getX())
+                    && (light.getPosition().getX() < vehicle.getPosition().getX() + vehicle.getAreaOfControl()))
                             ? new HashMap<Phase, Optional<Integer>>() {
                                 private static final long serialVersionUID = 1L;
                                 {
@@ -94,8 +94,8 @@ public class DriverSight {
                                 }
                             };
         case NORTH_SOUTH:
-            return ((light.getPosition().getY() <= vehicle.getPosition().getY())
-                    && (light.getPosition().getY() >= vehicle.getPosition().getY() - vehicle.getAreaOfControl()))
+            return ((light.getPosition().getY() < vehicle.getPosition().getY())
+                    && (light.getPosition().getY() > vehicle.getPosition().getY() - vehicle.getAreaOfControl()))
                             ? new HashMap<Phase, Optional<Integer>>() {
                                 private static final long serialVersionUID = 1L;
                                 {
@@ -110,8 +110,8 @@ public class DriverSight {
                                 }
                             };
         case SOUTH_NORTH:
-            return ((light.getPosition().getY() >= vehicle.getPosition().getY())
-                    && (light.getPosition().getY() <= vehicle.getPosition().getY() + vehicle.getAreaOfControl()))
+            return ((light.getPosition().getY() > vehicle.getPosition().getY())
+                    && (light.getPosition().getY() < vehicle.getPosition().getY() + vehicle.getAreaOfControl()))
                             ? new HashMap<Phase, Optional<Integer>>() {
                                 private static final long serialVersionUID = 1L;
                                 {

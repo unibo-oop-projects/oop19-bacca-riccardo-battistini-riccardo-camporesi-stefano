@@ -29,7 +29,7 @@ public class UpdateViewStrategyImpl implements UpdateViewStrategy {
     private static final int DRAWING_DIM = 78;
     private static final int CANVAS_DIM = 1248;
     private static final int ZOOMED_IMAGE = 320;
-    private static final int OFFSET = 2;
+    private static final int OFFSET = 3;
 
     private final int canvasWidth;
     private final int canvasHeight;
@@ -146,9 +146,9 @@ public class UpdateViewStrategyImpl implements UpdateViewStrategy {
         int offsetX = computeOffset(trafficLight.getSense()).getX();
         int offsetY = computeOffset(trafficLight.getSense()).getY();
         Point point = trafficLight.getPosition();
-        LOGGER.info("pos: {}", point);
-        LOGGER.info("offsetX: {}", (point.getX() + offsetX) * cellWidth);
-        LOGGER.info("offsetY: {}", (point.getY() + offsetY) * cellWidth);
+        //LOGGER.info("pos: {}", point);
+        //LOGGER.info("offsetX: {}", (point.getX() + offsetX) * cellWidth);
+        //LOGGER.info("offsetY: {}", (point.getY() + offsetY) * cellWidth);
         writer.setPixels((point.getX() + offsetX) * cellWidth,
                 (point.getY() + offsetY) * cellHeight, cellWidth, cellHeight, 
                 ColorUtils.coloredTile(ColorUtils.mapPhaseToColor(trafficLight.getCurrentPhase()), cellWidth, cellHeight).getPixelReader(), 0, 0);

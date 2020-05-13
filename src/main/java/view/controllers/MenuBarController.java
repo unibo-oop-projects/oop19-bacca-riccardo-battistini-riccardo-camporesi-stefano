@@ -39,10 +39,6 @@ public class MenuBarController {
         System.exit(0);
     }
 
-    public final void resetParameters() {
-        ControllerMediator.getInstance().controlPanelControllerResetParameters();
-    }
-
     public void doSomething() {
 
     }

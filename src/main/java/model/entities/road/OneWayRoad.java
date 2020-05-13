@@ -50,7 +50,7 @@ public class OneWayRoad extends NWayRoad  {
         break;
 
         case SOUTH_NORTH : this.startPoint.add(Point.of(this.distanceCol(), 0));
-	break;
+        break;
 	
         default:
         break;
@@ -71,13 +71,13 @@ public class OneWayRoad extends NWayRoad  {
 
             case EAST_WEST : this.endPoint.add(Point.of(0, this.distanceRow())); 
             break;
- 
+
             case NORTH_SOUTH : this.endPoint.add(Point.of(this.distanceCol(), 0));
             break;
 
             case SOUTH_NORTH : this.endPoint.add(Point.of(this.distanceCol(), grid.getNumberRows() - 1));
 	    break;
-	     
+
             default:
             break;
         }
