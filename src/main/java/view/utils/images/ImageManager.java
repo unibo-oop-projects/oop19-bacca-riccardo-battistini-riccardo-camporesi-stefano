@@ -50,7 +50,7 @@ public class ImageManager {
      */
     public List<Image> getIconsList() {
         final List<Image> iconList = new ArrayList<>();
-        for (final Icons s : Icons.class.getEnumConstants()) {
+        for (Icons s : Icons.values()) {
             iconList.add(new Image(ImageManager.class.getResourceAsStream(s.getPath())));
         }
         return iconList;

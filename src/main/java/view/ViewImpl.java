@@ -63,7 +63,7 @@ public class ViewImpl implements View {
         final Parent root;
         final Scene scene;
 
-        // this.stage.getIcons().addAll(this.imageManager.getIconsList());
+        this.stage.getIcons().addAll(this.imageManager.getIconsList());
 
         // System.out.println("prova3");
         this.loader = new FXMLLoader();
