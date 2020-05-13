@@ -51,7 +51,7 @@ public class ScenarioImpl implements Scenario {
         this.vehicles = new HashSet<>();
         this.mergedLane = new SimpleDirectedWeightedGraph<>(DefaultWeightedEdge.class);
         this.carPaths = new HashMap<>();
-        this.factory = new EntityFactory();
+        this.factory = new EntityFactoryImpl();
         this.trafficLights = new HashSet<>();
     }
 
