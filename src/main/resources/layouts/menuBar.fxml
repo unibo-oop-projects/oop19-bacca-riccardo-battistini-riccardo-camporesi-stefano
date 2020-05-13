@@ -17,16 +17,11 @@
         <MenuItem mnemonicParsing="false" onAction="#quit" text="Quit" />
       </items>
     </Menu>
-    <Menu mnemonicParsing="false" text="Edit">
-      <items>
-              <MenuItem mnemonicParsing="false" onAction="#resetParameters" text="Reset Parameters" />
-      </items>
-    </Menu>
     <Menu mnemonicParsing="false" text="Help">
       <items>
         <MenuItem mnemonicParsing="false" onAction="#openManual" text="User Manual" />
-        <MenuItem mnemonicParsing="false" onAction="#openAbout" text="About Traffic Sim" />
             <SeparatorMenuItem mnemonicParsing="false" />
+        <MenuItem mnemonicParsing="false" onAction="#openAbout" text="About Traffic Sim" />
       </items>
     </Menu>
   </menus>
