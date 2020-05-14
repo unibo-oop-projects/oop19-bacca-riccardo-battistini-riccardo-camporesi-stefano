@@ -1,11 +1,13 @@
 package model.rules.sight;
 
+import java.util.Comparator;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.Optional;
 import java.util.Set;
 import java.util.stream.Collectors;
 
+import constraints.DirOfMovement;
 import model.entities.trafficlight.TrafficLight;
 import model.entities.vehicle.Vehicle;
 import model.environment.Point;
@@ -15,9 +17,30 @@ public class DriverSight {
 
     public final Optional<Integer> getObstacle(final Vehicle vehicle, final Set<Vehicle> set, final Point crossRoad, final TurningLeft turn) {
         final Set<Vehicle> equalSense = set.stream()
-                .filter(x -> x.getSense().equals(vehicle.getSense()) && !x.getPosition().equals(vehicle.getPosition()))
-                .collect(Collectors.toSet());
+                .filter(x -> x.getSense().equals(vehicle.getSense()) && !x.getPosition().equals(vehicle.getPosition())).collect(Collectors.toSet());
+
         if (turn.canTurnLeft(vehicle, set, crossRoad)) {
+            Optional<Point> nearestVehiclePos = findNear(equalSense, vehicle.getSense(), vehicle.getPosition());
+            if (nearestVehiclePos.isPresent()) {
+                switch (vehicle.getSense()) {
+                case NORTH_SOUTH:
+                    return this.getDistFromObstacle(vehicle.getPosition().getY(), nearestVehiclePos.get().getY());
+                case SOUTH_NORTH:
+                    return this.getDistFromObstacle(nearestVehiclePos.get().getY(), vehicle.getPosition().getY());
+                case EAST_WEST:
+                    return this.getDistFromObstacle(vehicle.getPosition().getX(), nearestVehiclePos.get().getX());
+                case WEST_EAST:
+                    return this.getDistFromObstacle(nearestVehiclePos.get().getX(), vehicle.getPosition().getX());
+                default:
+                    return Optional.empty();
+                }
+            }
+        } else {
+            return Optional.of(0);
+        }
+        return Optional.empty();
+
+        /*
             if (equalSense.isEmpty()) {
                 return Optional.empty();
             } else {
@@ -51,6 +74,42 @@ public class DriverSight {
             return Optional.empty();
         } else {
             return Optional.of(0);
+       }*/
+    }
+
+    private Optional<Point> findNear(final Set<Vehicle> vehicles, final DirOfMovement mySense, final Point actualPos) {
+        Optional<Point> pos;
+        switch (mySense) {
+        case NORTH_SOUTH:
+            pos = vehicles.stream().filter(x -> x.getPosition().getY() < actualPos.getY())
+                             .filter(x -> x.getPosition().getY() > actualPos.getY() - x.getAreaOfControl())
+                             .map(x -> x.getPosition())
+                             .max(Comparator.comparing(Point :: getY));
+            return pos;
+
+        case SOUTH_NORTH:
+            pos = vehicles.stream().filter(x -> x.getPosition().getY() > actualPos.getY())
+                                   .filter(x -> x.getPosition().getY() < actualPos.getY() + x.getAreaOfControl())
+                                   .map(x -> x.getPosition())
+                                   .min(Comparator.comparing(Point :: getY));
+            return pos;
+
+        case WEST_EAST:
+            pos = vehicles.stream().filter(x -> x.getPosition().getX() > actualPos.getX())
+                                   .filter(x -> x.getPosition().getX() < actualPos.getX() + x.getAreaOfControl())
+                                   .map(x -> x.getPosition())
+                                   .min(Comparator.comparing(Point :: getX));
+            return pos;
+
+        case EAST_WEST:
+            pos = vehicles.stream().filter(x -> x.getPosition().getX() < actualPos.getX())
+                                   .filter(x -> x.getPosition().getX() > actualPos.getX() - x.getAreaOfControl())
+                                   .map(x -> x.getPosition())
+                                   .max(Comparator.comparing(Point :: getX));
+            return pos;
+
+        default:
+            return Optional.empty();
         }
     }
 
