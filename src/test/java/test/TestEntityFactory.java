@@ -13,26 +13,36 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
 import constraints.CellConstraints;
+import constraints.DirOfMovement;
 import constraints.VehicleConstraints;
+import constraints.VehicleConstraints.Status;
 import controller.ParametersHolder;
 import controller.data.ScenarioData;
 import model.EntityFactory;
 import model.EntityFactoryImpl;
 import model.entities.road.Road;
 import model.entities.vehicle.Vehicle;
+import model.entities.vehicle.VehicleBuilder;
+import model.entities.vehicle.VehicleImpl;
 import model.environment.Point;
 import model.environment.cell.Cell;
-import model.environment.cell.CellImpl;
 import model.environment.grid.Grid;
 import model.environment.grid.GridFactoryImpl;
 import view.utils.ControllerVariablesNames;
 
 import static constraints.GridConstraints.GRID_HEIGHT;
 import static constraints.GridConstraints.GRID_WIDTH;
+import static constraints.VehicleConstraints.AREA_OF_CONTROL;
+import static constraints.VehicleConstraints.MIN_VELOCITY;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
+/**
+ * 
+ * Test for class EntityFacotry.
+ *
+ */
 public class TestEntityFactory {
-    
+
   private Map<ControllerVariablesNames, Double> parameters;
   private ParametersHolder param;
   private ScenarioData scenario;
@@ -42,10 +52,11 @@ public class TestEntityFactory {
   private SimpleDirectedWeightedGraph<Cell, DefaultWeightedEdge> mergedLane;
   private Set<Vehicle> vehicles;
   private Map<Set<Vehicle>, LinkedList<Point>> vehiclePath;
+  private Vehicle vehicle1;
 
-  /**
-   * test the creation of the entity
-   */
+ /**
+  * parameters initialization.
+  */
   @BeforeEach
   public final void initialize() {
 
@@ -64,13 +75,37 @@ public class TestEntityFactory {
       this.parameters.put(ControllerVariablesNames.NLANES, 2.0);
       this.parameters.put(ControllerVariablesNames.MAXVEL, 6.0);
       this.parameters.put(ControllerVariablesNames.GREENLIGHT, 5.0);
-      
+
       this.param = new ParametersHolder(parameters);
       this.param.createScenario();
       this.scenario = param.getScenarioData();
 
-
+      this.vehicle1 = new VehicleBuilder().setVelocity(MIN_VELOCITY + 1).setAreaOfControl(AREA_OF_CONTROL)
+                                          .setSense(DirOfMovement.NORTH_SOUTH).setStatus(Status.ENTERING)
+                                          .setDeparture(39, 77)
+                                          .setDestination(77, 39)
+                                          .setMaxVel(4)
+                                          .build();
   }
+
+
+  /**
+   * check if the creation is done in an orderly way.
+   */
+  @Test()
+  public void orderConstruction() {
+      this.factory.check();
+
+      Assertions.assertThrows(IllegalStateException.class, () -> factory.createRoads(scenario.getRoads(), grid));
+      Assertions.assertThrows(IllegalStateException.class, () -> factory.setVehiclesPath(vehicle1, vehiclePath, mergedLane, grid));
+      Assertions.assertThrows(IllegalStateException.class, () -> factory.createGraph(roads));
+      Assertions.assertThrows(IllegalStateException.class, () -> factory.createVehicles(scenario.getVehicles(), roads));
+  }
+
+  /**
+   * Test for entity creation.
+   * Creating all the entities and check that the construction is right
+   */
   @Test
   public void testFactory() {
       this.factory.check();
@@ -86,9 +121,9 @@ public class TestEntityFactory {
       assertEquals(2, roads.size());
 
       this.mergedLane = factory.createGraph(roads);
-      assertEquals(true, mergedLane.containsEdge(grid.getElement(Point.of(39, 40)),grid.getElement(Point.of(39, 39)))); //nord incrocia sia est che ovest
-      assertEquals(true, mergedLane.containsEdge(grid.getElement(Point.of(40, 39)),grid.getElement(Point.of(40, 40)))); // sud incrocia sia est che ovest
-      assertEquals(false, mergedLane.containsEdge(grid.getElement(Point.of(40, 40)),grid.getElement(Point.of(40, 39)))); //grafo orientato quindi non esistono archi per tonare indietro
+      assertEquals(true, mergedLane.containsEdge(grid.getElement(Point.of(39, 40)),grid.getElement(Point.of(39, 39)))); 
+      assertEquals(true, mergedLane.containsEdge(grid.getElement(Point.of(40, 39)),grid.getElement(Point.of(40, 40))));
+      assertEquals(false, mergedLane.containsEdge(grid.getElement(Point.of(40, 40)),grid.getElement(Point.of(40, 39))));
       assertEquals(false, mergedLane.containsEdge(grid.getElement(Point.of(39, 39)),grid.getElement(Point.of(39, 40))));
 
       this.vehicles = factory.createVehicles(scenario.getVehicles(), roads);
@@ -97,14 +132,5 @@ public class TestEntityFactory {
           assertEquals(CellConstraints.START, grid.getElement(vehicle.getDeparture()).getType());
           assertEquals(CellConstraints.END, grid.getElement(vehicle.getDestination()).getType());
       }
-      
   }
- 
-  @Test(IllegalStateException.class)
-  public void listStringTest() {
-      this.factory.check();
-      Assertions.assertThrows(IllegalStateException.class);
-
-  }
-
 }
