@@ -8,8 +8,6 @@ import constraints.CellConstraints;
  */
 public interface Cell {
 
-
-
     /**
      * 
      * @return the position of the cell

@@ -30,12 +30,12 @@ public abstract class NWayRoad implements Road {
 
     /**
      *
-     * @param grid
-     * @param sd1
+     * @param grid of the scenario
+     * @param info of the road
      */
-    public NWayRoad(final Grid<Cell> grid, final RoadData sd1) {
+    public NWayRoad(final Grid<Cell> grid, final RoadData info) {
         this.grid = grid;
-        this.info = sd1;
+        this.info = info;
         this.startPoint = new LinkedList<>();
         this.endPoint = new LinkedList<>();
         this.road = new HashMap<>();
@@ -64,8 +64,8 @@ public abstract class NWayRoad implements Road {
     /**
      * set all cells that need to create the lane.
      *
-     * @param startPoints
-     * @param info
+     * @param startPoints list of the start points of the road
+     * @param info info of the road
      */
     public void setCell(final List<Point> startPoints, final RoadData info) {
         for (final Point i : startPoints) {
@@ -107,7 +107,17 @@ public abstract class NWayRoad implements Road {
         return this.road;
     }
 
+    /**
+     * 
+     * @param sense of the road
+     * @return list of the start points of the road
+     */
     abstract List<Point> findStart(DirOfMovement sense);
 
+    /**
+     * 
+     * @param sense of the road
+     * @return list of the end points of the road
+     */
     abstract List<Point> findEnd(DirOfMovement sense);
 }

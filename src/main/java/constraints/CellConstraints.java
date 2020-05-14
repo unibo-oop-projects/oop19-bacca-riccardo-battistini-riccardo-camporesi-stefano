@@ -20,10 +20,5 @@ public enum CellConstraints {
     /**
      * 
      */
-    CROSSROAD,
-
-    /**
-     * 
-     */
-    CONNECTION;
+    CROSSROAD
 }

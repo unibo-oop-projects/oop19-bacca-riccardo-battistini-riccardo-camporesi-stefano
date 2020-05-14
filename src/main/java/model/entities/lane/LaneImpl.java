@@ -11,9 +11,9 @@ import constraints.CellConstraints;
 import model.environment.grid.Grid;
 
 /**
- * questa classe impiega un'interfaccia fluente, significa che ogni metodo
- * restituisce un'istanza della stesa classe che si sta cercando di modificare,
- * posso fare modifica parziali ad alcuni campi.
+ * this class employs a fluent interface, it means every method
+ *returns an instance of the class itself that you are trying to modify.
+ * 
  */
 public class LaneImpl implements Lane {
 
@@ -27,10 +27,10 @@ public class LaneImpl implements Lane {
 
     /**
      *
-     * @param start
-     * @param end
-     * @param grid
-     * @param lanesNumber
+     * @param start Point of the lane
+     * @param end Point of the lane
+     * @param grid of the scenario
+     * @param lanesNumber number of the lane on the road
      * 
      */
     public LaneImpl(final Point start, final Point end, final Grid<Cell> grid, final int lanesNumber) {
@@ -50,7 +50,7 @@ public class LaneImpl implements Lane {
     private void findSense() {
 
         if (this.start.getX() == this.end.getX()) {
-            this.sense = this.start.getY() < this.end.getY() ?  DirOfMovement.SOUTH_NORTH : DirOfMovement.NORTH_SOUTH;
+            this.sense = this.start.getY() < this.end.getY() ? DirOfMovement.SOUTH_NORTH : DirOfMovement.NORTH_SOUTH;
         }
         if (this.start.getY() == this.end.getY()) {
             this.sense = this.start.getX() < this.end.getX() ? DirOfMovement.WEST_EAST : DirOfMovement.EAST_WEST;
@@ -187,6 +187,7 @@ public class LaneImpl implements Lane {
     private void createLane() {
         this.setCrossroad();
         this.setStartEnd();
+        System.out.println(grid.getGenericMap());
         this.createVertices();
         this.createEdges();
     }

@@ -4,9 +4,6 @@ import constraints.DirOfMovement;
 import model.environment.Point;
 import constraints.VehicleConstraints.Status;
 
-/**
- *
- */
 public interface Vehicle {
 
 
@@ -23,7 +20,7 @@ int getAreaOfControl();
 
 /**
  * 
- * @param pos
+ * @param pos new position of the vehicle
  */
 void setPosition(Point pos);
 
@@ -42,14 +39,14 @@ Point getDeparture();
 Point getDestination();
 
 /**
- * increase the vehicle velocity.
- * @param velocity
+ * 
+ * @param velocity increase the vehicle velocity.
  */
 void setVelocity(int velocity);
 
 /**
  * 
- * @return sense
+ * @return vehicle sense
  */
 DirOfMovement getSense();
 
@@ -62,7 +59,7 @@ Status getStatus();
 
 /**
  * 
- * @param status
+ * @param status of the vehicle 
  */
 void setStatus(Status status);
 
@@ -78,7 +75,7 @@ int getMaxVel();
 
 /**
  * 
- * @param maxVel
+ * @param maxVel max velocity that a vehicle can reach
  */
 void setMaxVel(int maxVel);
 }
