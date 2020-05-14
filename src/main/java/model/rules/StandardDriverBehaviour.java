@@ -40,7 +40,9 @@ public class StandardDriverBehaviour extends AbstractDriverBehaviour implements 
         this.turn = new TurningLeft();
     }
 
-    @Override
+    /**
+     * @param object
+     */
     public final void update(final Object object) {
         this.scenario = (ScenarioImpl) object;
         this.vehicles = this.scenario.getVehicles();
@@ -50,6 +52,9 @@ public class StandardDriverBehaviour extends AbstractDriverBehaviour implements 
         this.turn.setCarPaths(this.carPaths);
     }
 
+    /**
+     * {@inheritDoc}
+     */
     @Override
     public final void roadSight() {
         this.setVelocity();
@@ -57,8 +62,7 @@ public class StandardDriverBehaviour extends AbstractDriverBehaviour implements 
     }
 
     /*
-     * this method set the acceleration (if negative deceleration) of one vehicle,
-     * based on the distance from the first obstacle (another car)
+     * To set vehicle's velocity based on visible's obstacles
      */
     private void setVelocity() {
         for (final Vehicle v : this.vehicles) {
@@ -94,9 +98,11 @@ public class StandardDriverBehaviour extends AbstractDriverBehaviour implements 
         this.setUpdater.accept(this.getVehicles());
     }
 
+    /**
+     * used to change vehicle's position, based on his velocity and carPaths.
+     */
     private void move() {
         for (final Vehicle v : this.vehicles) {
-            System.out.println("movimento PRIMA " + v.getPosition());
             for (final Entry<Set<Vehicle>, LinkedList<Point>> entry : this.carPaths.entrySet()) {
                 if (entry.getKey().contains(v)) {
                     for (int i = 0; i < entry.getValue().indexOf(entry.getValue().getLast()); i++) {
@@ -105,7 +111,6 @@ public class StandardDriverBehaviour extends AbstractDriverBehaviour implements 
                             if (v.getPosition().equals(entry.getValue().getLast())) {
                                 v.setStatus(Status.EXITING);
                             }
-                            System.out.println("DOPO: " + v.getPosition());
                             break;
                         }
                     }

@@ -3,13 +3,13 @@ package view.loader.stagefactory;
 import java.io.IOException;
 
 /**
- * This is an interface for Dialogs. These objects can be shown as popups and
+ * This is an interface for Stages. These objects can be shown as new Stages and
  * interact with the user.
  */
 public interface StageLoader {
 
     /**
-     * Sets and show the dialog.
+     * Sets and load the stage.
      */
     void load() throws IOException;
 }

@@ -18,11 +18,17 @@ public final class ChoiceController implements Initializable {
     @FXML
     private Button closeButton;
 
+    /**
+     * To confirm and send selected parameters to ControlPanelController, thanks to mediator.
+     */
     public void confirmParameters() {
         ControllerMediator.getInstance().controlPanelControllerConfirmedWizardParameters(this);
         this.closeWizard();
     }
 
+    /**
+     * To close wizard's stage.
+     */
     public void closeWizard() {
         final Stage stage = (Stage) this.closeButton.getScene().getWindow();
         stage.close();
@@ -39,7 +45,7 @@ public final class ChoiceController implements Initializable {
     }
 
     /**
-     * @return the nlanes
+     * @return the number of lanes.
      */
     public Integer getNlanes() {
         return this.nlanes.getValue();

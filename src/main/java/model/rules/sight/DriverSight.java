@@ -15,6 +15,16 @@ import model.entities.trafficlight.TrafficLight.Phase;
 
 public class DriverSight {
 
+
+    /**
+     * To calculate vehicle's distance from the vehicle in front.
+     * To calculate if the vehicle at the intersection will have to turn left, and see if he can turn left.
+     * @param vehicle
+     * @param set
+     * @param crossRoad
+     * @param turn
+     * @return vehicle's distance from the vehicle in front
+     */
     public final Optional<Integer> getObstacle(final Vehicle vehicle, final Set<Vehicle> set, final Point crossRoad, final TurningLeft turn) {
         final Set<Vehicle> equalSense = set.stream()
                 .filter(x -> x.getSense().equals(vehicle.getSense()) && !x.getPosition().equals(vehicle.getPosition())).collect(Collectors.toSet());
@@ -39,44 +49,15 @@ public class DriverSight {
             return Optional.of(0);
         }
         return Optional.empty();
-
-        /*
-            if (equalSense.isEmpty()) {
-                return Optional.empty();
-            } else {
-                for (final Vehicle v : equalSense) {
-                    switch (vehicle.getSense()) {
-                    case EAST_WEST:
-                        return ((v.getPosition().getX() < vehicle.getPosition().getX()) && (v.getPosition()
-                                .getX() > vehicle.getPosition().getX() - vehicle.getAreaOfControl()))
-                                        ? this.getDistFromObstacle(vehicle.getPosition().getX(), v.getPosition().getX())
-                                        : Optional.empty();
-                    case WEST_EAST:
-                        return ((v.getPosition().getX() > vehicle.getPosition().getX()) && (v.getPosition()
-                                .getX() < vehicle.getPosition().getX() + vehicle.getAreaOfControl()))
-                                        ? this.getDistFromObstacle(v.getPosition().getX(), vehicle.getPosition().getX())
-                                        : Optional.empty();
-                    case NORTH_SOUTH:
-                        return ((v.getPosition().getY() < vehicle.getPosition().getY()) && (v.getPosition()
-                                .getY() > vehicle.getPosition().getY() - vehicle.getAreaOfControl()))
-                                        ? this.getDistFromObstacle(vehicle.getPosition().getY(), v.getPosition().getY())
-                                        : Optional.empty();
-                    case SOUTH_NORTH:
-                        return ((v.getPosition().getY() > vehicle.getPosition().getY()) && (v.getPosition()
-                                .getY() < vehicle.getPosition().getY() + vehicle.getAreaOfControl()))
-                                        ? this.getDistFromObstacle(v.getPosition().getY(), vehicle.getPosition().getY())
-                                        : Optional.empty();
-                    default:
-                        return Optional.empty();
-                    }
-                }
-            }
-            return Optional.empty();
-        } else {
-            return Optional.of(0);
-       }*/
     }
 
+    /**
+     * 
+     * @param vehicles
+     * @param mySense
+     * @param actualPos
+     * @return vehicle's distance from the nearest vehicle in front.
+     */
     private Optional<Point> findNear(final Set<Vehicle> vehicles, final DirOfMovement mySense, final Point actualPos) {
         Optional<Point> pos;
         switch (mySense) {
@@ -113,10 +94,22 @@ public class DriverSight {
         }
     }
 
+    /**
+     * 
+     * @param pos1
+     * @param pos2
+     * @return distance from 2 integers.
+     */
     private Optional<Integer> getDistFromObstacle(final int pos1, final int pos2) {
         return Optional.of(pos1 - pos2 - 1);
     }
 
+    /**
+     * 
+     * @param vehicle
+     * @param trafficLights
+     * @return map composed by traffic light phase and distance, based on what the vehicle can see.
+     */
     public final Map<Phase, Optional<Integer>> getTrafficLightObstacle(final Vehicle vehicle, final Set<TrafficLight> trafficLights) {
         final TrafficLight light = trafficLights.stream().filter(x -> x.getSense().equals(vehicle.getSense())).findFirst().get();
         switch (vehicle.getSense()) {

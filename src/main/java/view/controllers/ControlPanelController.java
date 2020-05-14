@@ -38,6 +38,10 @@ public class ControlPanelController {
 
     private final Map<ControllerVariablesNames, Double> values = new HashMap<>();
 
+    /**
+     * Method reported to start/stop GUI button, used to start and pause the simulation.
+     * When pressed, thanks to mediator pattern, it warns UIcontroler to start the simulation.
+     */
     public final void start() {
         if (!simulationStarted) {
             simulationStarted = true;
@@ -55,6 +59,10 @@ public class ControlPanelController {
         }
     }
 
+    /**
+     * To deactivate parameters choices when pressing the start button.
+     * @param flag
+     */
     private void deActivateParameters(final boolean flag) {
         this.north.setDisable(flag);
         this.south.setDisable(flag);

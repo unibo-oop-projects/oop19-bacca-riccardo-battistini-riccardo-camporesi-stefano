@@ -2,8 +2,11 @@ package view.mediator;
 
 import java.io.IOException;
 
+import view.controllers.ChoiceController;
 import view.controllers.ControlPanelController;
 import view.controllers.MenuBarController;
+import view.controllers.UIController;
+import view.utils.ViewParameters;
 
 public interface IMediateControllers {
 
@@ -20,12 +23,45 @@ public interface IMediateControllers {
     void registerControlPanelController(ControlPanelController controller);
 
     /**
-     *
+    *
+    * @param controller
+    */
+   void registerUIController(UIController controller);
+
+    /**
+     * To do something on Menu bar controller.
      */
     void menuBarControllerDoSomething();
 
     /**
-     *
+     * To do something on control panel controller.
      */
     void controlPanelControllerOperateOn() throws IOException;
+
+    /**
+     * Used by UIController to set ViewParam instance on ControlPanelController.
+     * @param viewParam
+     */
+    void controlPanelSetViewParam(ViewParameters viewParam);
+
+    /**
+     * Used by Wizard controller to confirm and send parameters to Control Panel Controller.
+     * @param controller
+     */
+    void controlPanelControllerConfirmedWizardParameters(ChoiceController controller);
+
+    /**
+     * Called by ControlPanelController when "start/stop" button is pressed for the first time.
+     */
+    void startSimulation();
+
+    /**
+     * Called by ControlPanelController when "start/stop is pressed, and it pause the simulation.
+     */
+    void pauseSimulation();
+
+    /**
+     * Called by ControlPanelController when the user press "reset All" button on the interface.
+     */
+    void stopSimulation();
 }
