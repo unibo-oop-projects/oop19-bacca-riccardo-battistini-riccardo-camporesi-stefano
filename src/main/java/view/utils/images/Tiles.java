@@ -1,29 +1,56 @@
 package view.utils.images;
 
-import static view.utils.ViewConstraints.IMAGE_PATH;
+import org.apache.commons.lang3.tuple.Pair;
+
+import javafx.scene.paint.Color;
 
 /**
- * This enum lists the type of tiles, available to create the background, that
- * the application will recognize.
+ * 
  */
 public enum Tiles {
-    /**
-     *
-     */
-    ROAD("/tiles/road.png");
-
-    private final String path;
-
-    Tiles(final String path) {
-        this.path = path;
-    }
 
     /**
-     * Returns the path for the tile stored on the disk.
      * 
-     * @return the path.
      */
-    public String getPath() {
-        return IMAGE_PATH + this.path;
+    ROAD(Pair.of(Color.rgb(64, 64, 64), false)),
+
+    /**
+     * 
+     */
+    VEHICLE(Pair.of(Color.ORANGE, true)),
+
+    /**
+     * 
+     */
+    FLASHING_VEHICLE(Pair.of(Color.PURPLE, true)),
+
+    /**
+     * 
+     */
+    RED_TRAFFIC_LIGHT(Pair.of(Color.RED, true)),
+
+    /**
+     * 
+     */
+    YELLOW_TRAFFIC_LIGHT(Pair.of(Color.YELLOW, true)),
+
+    /**
+     * 
+     */
+    GREEN_TRAFFIC_LIGHT(Pair.of(Color.GREEN, true));
+
+    private Pair<Color, Boolean> info;
+
+    Tiles(final Pair<Color, Boolean> info) {
+        this.info = info;
     }
+
+    public Boolean isPolished() {
+        return this.info.getRight();
+    }
+
+    public Color getColor() {
+        return this.info.getLeft();
+    }
+
 }

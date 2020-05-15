@@ -7,14 +7,16 @@ import javafx.scene.image.Image;
 import javafx.scene.image.PixelReader;
 
 /**
- * This class allows to load images of tile or icons, store them and make them
+ * This class allows to create images of tiles, store them and make them
  * available on request.
+ *
+ * In addition it allows the loading of icons.
  *
  * This is a singleton.
  */
 public class ImageManager {
 
-    private static final ImageManager IMAGE_MANAGER = new ImageManager(new ImageCache(new ImageLoader()));
+    private static final ImageManager IMAGE_MANAGER = new ImageManager(new ImageCache());
     private final ImageCache imageCache;
 
     public ImageManager(final ImageCache imageCache) {
@@ -28,21 +30,25 @@ public class ImageManager {
     /**
      * Return an {@link Image} from the given tile type.
      *
-     * @param tile the tile to be loaded
+     * @param tile   the tile to be loaded
+     * @param width
+     * @param height
      * @return an {@link Image} corresponding to the type of tile requested
      */
-    public Image getTileImage(final Tiles tile) {
-        return this.imageCache.getTileImage(tile);
+    public Image getTileImage(final Tiles tile, final int width, final int height) {
+        return imageCache.getTileImage(tile, width, height);
     }
 
     /**
      * Returns a {@link pixelReader} from the image loaded from the given type.
      *
-     * @param tile the tile to be loaded
+     * @param tile   the tile to be loaded
+     * @param width
+     * @param height
      * @return a {@link pixelReader} from the image loaded from the given type
      */
-    public PixelReader getTileReader(final Tiles tile) {
-        return this.getTileImage(tile).getPixelReader();
+    public PixelReader getTileReader(final Tiles tile, final int width, final int height) {
+        return getTileImage(tile, width, height).getPixelReader();
     }
 
     /**
@@ -50,7 +56,7 @@ public class ImageManager {
      */
     public List<Image> getIconsList() {
         final List<Image> iconList = new ArrayList<>();
-        for (Icons s : Icons.values()) {
+        for (final Icons s : Icons.values()) {
             iconList.add(new Image(ImageManager.class.getResourceAsStream(s.getPath())));
         }
         return iconList;

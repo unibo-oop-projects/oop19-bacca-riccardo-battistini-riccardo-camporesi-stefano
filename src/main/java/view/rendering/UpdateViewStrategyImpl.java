@@ -90,7 +90,7 @@ public class UpdateViewStrategyImpl implements UpdateViewStrategy {
             final Point point = mapToGrid(r, backgroundHeight).andThen(mapToPixel(r, cellWidth, cellHeight)).apply(r,
                     backgroundHeight);
             writer.setPixels(r.getX() * cellWidth, point.getY(), cellWidth, cellHeight,
-                    IMAGE_MANAGER.getTileReader(Tiles.ROAD), 0, 0);
+                    IMAGE_MANAGER.getTileReader(Tiles.ROAD, cellWidth, cellHeight), 0, 0);
         };
         roadDraw.drawAll(writer, cellGrid.getKeyStream().collect(Collectors.toSet()));
         zoom.getPixelWriter().setPixels(0, 0, backgroundWidth / 2, backgroundHeight / 2,
@@ -130,7 +130,8 @@ public class UpdateViewStrategyImpl implements UpdateViewStrategy {
             final int offsetY = computeOffset(t.getSense(), TRAFFIC_LIGHT_OFFSET).getY();
             final Point point = t.getPosition();
             w.setPixels((point.getX() + offsetX) * cellWidth, (point.getY() + offsetY) * cellHeight, cellWidth,
-                    cellHeight, IMAGE_MANAGER.getTileReader(mapPhaseToColor(t.getCurrentPhase())), 0, 0);
+                    cellHeight,
+                    IMAGE_MANAGER.getTileReader(mapPhaseToColor(t.getCurrentPhase()), cellWidth, cellHeight), 0, 0);
         };
 
         trafficLightdraw.drawAll(writer, trafficLights);
@@ -140,8 +141,9 @@ public class UpdateViewStrategyImpl implements UpdateViewStrategy {
             final Point mappedPoint = mapToGrid(position, grid.getNumberColumns())
                     .andThen(mapToPixel(position, cellWidth, cellHeight)).apply(position, backgroundHeight);
             writer.setPixels(position.getX() * cellWidth, mappedPoint.getY(), cellWidth, cellHeight,
-                    v.getStatus().equals(Status.IDLE) ? IMAGE_MANAGER.getTileReader(Tiles.FLASHING_VEHICLE)
-                            : IMAGE_MANAGER.getTileReader(Tiles.VEHICLE),
+                    v.getStatus().equals(Status.IDLE)
+                            ? IMAGE_MANAGER.getTileReader(Tiles.FLASHING_VEHICLE, cellWidth, cellHeight)
+                            : IMAGE_MANAGER.getTileReader(Tiles.VEHICLE, cellWidth, cellHeight),
                     0, 0);
         };
 
