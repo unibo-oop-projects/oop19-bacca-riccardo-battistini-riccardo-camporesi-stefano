@@ -116,6 +116,11 @@ public final class TurningLeft {
         return true;
     }
 
+    /**
+     * 
+     * @param sense
+     * @return the opposite
+     */
     private DirOfMovement findOpposite(final DirOfMovement sense) {
         switch (sense) {
         case NORTH_SOUTH:

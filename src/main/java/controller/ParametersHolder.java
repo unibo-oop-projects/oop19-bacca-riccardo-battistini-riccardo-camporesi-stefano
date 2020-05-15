@@ -78,6 +78,11 @@ public class ParametersHolder {
         this.scenario.setTrafficLight(trafficLightData);
     }
 
+    /**
+     * 
+     * @param nlanes number of lanes
+     * @return create all roadsData
+     */
     private Set<RoadData> createRoadData(final int nlanes) {
         final Set<RoadData> roadsData = new HashSet<>();
         roadsData.add(new RoadData("WEST_EAST", nlanes, DirOfMovement.WEST_EAST));

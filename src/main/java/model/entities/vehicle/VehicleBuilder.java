@@ -19,7 +19,7 @@ public class VehicleBuilder {
 
     /**
      * 
-     * @param maxVel
+     * @param maxVel max velocity that a vehicle can reach
      * @return new Vehicle
      */
     public final VehicleBuilder setMaxVel(final int maxVel) {
@@ -29,7 +29,7 @@ public class VehicleBuilder {
 
     /**
      *
-     * @param sense
+     * @param sense of the vehicle when it's created
      * @return new Vehicle
      */
     public final VehicleBuilder setSense(final DirOfMovement sense) {
@@ -39,7 +39,7 @@ public class VehicleBuilder {
 
     /**
      *
-     * @param status
+     * @param status of the vehicle when it's created
      * @return new Vehicle
      */
     public VehicleBuilder setStatus(final Status status) {

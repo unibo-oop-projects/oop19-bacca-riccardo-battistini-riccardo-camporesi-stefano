@@ -23,7 +23,7 @@ public final class ViewConstraints {
     /**
      *
      */
-    public static final long MS_BETWEEN_FRAMES = 200;
+    public static final long MS_BETWEEN_FRAMES = 500;
 
     /**
      *

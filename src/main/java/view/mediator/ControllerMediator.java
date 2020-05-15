@@ -70,14 +70,6 @@ public class ControllerMediator implements IMediateControllers {
     }
 
     /**
-     * this method is called from menuBar and tells controlPanel to reset simulation
-     * parameters.
-     */
-    public final void controlPanelControllerResetParameters() {
-        this.controlPanelController.resetParameters();
-    }
-
-    /**
      * this method is called from controlPanel and tells UIController to create
      * scenario instance.
      */
@@ -99,14 +91,23 @@ public class ControllerMediator implements IMediateControllers {
         private static final ControllerMediator INSTANCE = new ControllerMediator();
     }
 
+    /**
+     * {@inheritDoc}
+     */
     public final void startSimulation() {
         this.uiController.startSimulation();
     }
 
+    /**
+     * {@inheritDoc}
+     */
     public final void pauseSimulation() {
         this.uiController.pauseSimulation();
     }
 
+    /**
+     * {@inheritDoc}
+     */
     public final void stopSimulation() {
         this.uiController.stopSimulation();
     }

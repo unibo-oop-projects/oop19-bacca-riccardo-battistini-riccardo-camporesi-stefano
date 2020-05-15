@@ -15,7 +15,6 @@ import controller.data.RoadData;
  */
 public class TwoWayRoad extends NWayRoad {
 
-        private RoadData info;
         private List<Point> startPoints;
         private List<Point> endPoints;
         private Grid<Cell> grid;
@@ -23,21 +22,21 @@ public class TwoWayRoad extends NWayRoad {
 
     /**
      * 
-     * @param info
-     * @param grid
+     * @param info of the road
+     * @param grid grid of the scenario
      */
     public TwoWayRoad(final RoadData info, final Grid<Cell> grid) {
         super(grid, info);
-        this.info = info;
         this.grid = grid;
         this.startPoints = new LinkedList<>();
         this.endPoints = new LinkedList<>();
 
     }
 
-   /**
-    * trovo i punti di inizio delle lane relativa e una road , è la n-esima strada (o orizzontale o verticale).
-    */
+    /**
+     * {@inheritDoc}
+     */
+    @Override
     List<Point> findStart(final DirOfMovement sense) {
 
         if (sense.equals(DirOfMovement.WEST_EAST) || sense.equals(DirOfMovement.EAST_WEST)) {
@@ -52,6 +51,10 @@ public class TwoWayRoad extends NWayRoad {
         return this.startPoints;
     }
 
+    /**
+     * {@inheritDoc}
+     */
+    @Override
      List<Point> findEnd(final DirOfMovement sense) {
 
         if (sense.equals(DirOfMovement.EAST_WEST) || sense.equals(DirOfMovement.WEST_EAST)) {

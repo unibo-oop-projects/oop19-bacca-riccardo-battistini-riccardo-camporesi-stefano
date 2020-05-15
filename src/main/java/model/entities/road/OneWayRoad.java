@@ -14,27 +14,24 @@ import model.environment.grid.Grid;
  */
 public class OneWayRoad extends NWayRoad  {
 
-    private RoadData info;
     private List<Point> startPoint;
     private List<Point> endPoint;
     private Grid<Cell> grid;
 
     /**
      * 
-     * @param sd1
-     * @param grid
+     * @param info of the road
+     * @param grid of the scenario
      */
-    public OneWayRoad(final RoadData sd1, final Grid<Cell> grid) {
-        super(grid, sd1);
-        this.info = sd1;
+    public OneWayRoad(final RoadData info, final Grid<Cell> grid) {
+        super(grid, info);
         this.grid = grid;
         this.startPoint = new LinkedList<>();
         this.endPoint = new LinkedList<>();
     }
  
     /**
-     * 
-     * @param sense: the sense of the lane
+     * {@inheritDoc}
      */
     @Override
     List<Point> findStart(final DirOfMovement sense) {
@@ -59,7 +56,7 @@ public class OneWayRoad extends NWayRoad  {
     }
 
     /**
-     * @param sense: the sense of the lane 
+     * {@inheritDoc}
      */
     @Override
     List<Point> findEnd(final DirOfMovement sense) {

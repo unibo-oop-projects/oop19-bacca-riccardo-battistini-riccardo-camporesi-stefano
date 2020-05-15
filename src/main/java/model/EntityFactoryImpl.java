@@ -16,8 +16,6 @@ import org.jgrapht.Graphs;
 import org.jgrapht.alg.DijkstraShortestPath;
 import org.jgrapht.graph.DefaultWeightedEdge;
 import org.jgrapht.graph.SimpleDirectedWeightedGraph;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
 
 import constraints.DirOfMovement;
 import controller.data.RoadData;
@@ -47,15 +45,13 @@ import model.environment.grid.GridFactoryImpl;
  */
 public class EntityFactoryImpl implements EntityFactory {
 
-    private static final Logger LOGGER = LoggerFactory.getLogger(EntityFactory.class);
-
     private boolean checkGrid;
     private boolean checkRoads;
     private boolean checkGraph;
     private boolean checkVehicles;;
 
     /**
-     * this fields are used to verify that the creation is done in the right order.
+     * {@inheritDoc}
      */
     public void check() {
         this.checkGrid = false;
@@ -65,10 +61,7 @@ public class EntityFactoryImpl implements EntityFactory {
     }
 
     /**
-     *
-     * @param gridWidth  the width of the grid
-     * @param gridHeight the height of the grid
-     * @return the grid
+     * {@inheritDoc}
      */
     public Grid<Cell> createGrid(final int gridWidth, final int gridHeight) {
         final GridFactory factory = new GridFactoryImpl();
@@ -77,10 +70,7 @@ public class EntityFactoryImpl implements EntityFactory {
     }
 
     /**
-     *
-     * @param allRoads all the info of the roads
-     * @param grid     grid where road are created
-     * @return create all the Roads
+     * {@inheritDoc}
      */
     public Set<Road> createRoads(final Set<RoadData> allRoads, final Grid<Cell> grid) {
         final Set<Road> roads = new HashSet<>();
@@ -113,14 +103,11 @@ public class EntityFactoryImpl implements EntityFactory {
     }
 
     /**
-     *
-     * @param roads a set of all roads
-     * @return merge all lanes in one graphs
+     * {@inheritDoc}
      */
     public SimpleDirectedWeightedGraph<Cell, DefaultWeightedEdge> createGraph(final Set<Road> roads) {
         final SimpleDirectedWeightedGraph<Cell, DefaultWeightedEdge> lanes = new SimpleDirectedWeightedGraph<Cell, DefaultWeightedEdge>(
                 DefaultWeightedEdge.class);
-
         if (this.checkRoads) {
 
             roads.stream().flatMap(i -> i.getRoads().entrySet().stream()).flatMap(j -> j.getValue().stream())
@@ -128,17 +115,14 @@ public class EntityFactoryImpl implements EntityFactory {
 
             this.checkGraph = true;
         } else {
-            LOGGER.error("Roads have not yet been created!", new IllegalStateException());
+            throw new IllegalStateException("Roads have not yet been created!");
         }
 
         return lanes;
     }
 
     /**
-     *
-     * @param vehicles all the info of the vehicles
-     * @param roads    all roads built
-     * @return create all vehicles
+     * {@inheritDoc}
      */
     public Set<Vehicle> createVehicles(final Set<VehicleGroupData> vehicles, final Set<Road> roads) {
         final Set<Vehicle> totalVehicles = new HashSet<>();
@@ -183,11 +167,7 @@ public class EntityFactoryImpl implements EntityFactory {
     }
 
     /**
-     *
-     * @param mergedLane the final Graph Lane
-     * @param grid
-     * @param vehicle
-     * @param carPath
+     * {@inheritDoc}
      */
     public void setVehiclesPath(final Vehicle vehicle, final Map<Set<Vehicle>, LinkedList<Point>> carPath, final SimpleDirectedWeightedGraph<Cell, DefaultWeightedEdge> mergedLane, final Grid<Cell> grid) {
         final Set<Vehicle> list = new HashSet<>();
@@ -281,13 +261,18 @@ public class EntityFactoryImpl implements EntityFactory {
         return startPoint.poll();
     }
 
-
+    /**
+     * {@inheritDoc}
+     */
     public final Point findCrossRoad(final Grid<Cell> grid) {
         final Map<Point, Cell> map = grid.getGenericMap();
         return map.entrySet().stream().filter(x -> x.getValue().getType().equals(CellConstraints.CROSSROAD)).findFirst().get()
                 .getKey();
     }
 
+    /**
+     * {@inheritDoc}
+     */
     public final Set<TrafficLight> createTrafficLights(final Set<RoadData> roads, final Grid<Cell> grid) {
         if (this.checkVehicles) {
             final Set<TrafficLight> trafficLights = new HashSet<>();

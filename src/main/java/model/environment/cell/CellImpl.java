@@ -12,8 +12,8 @@ public class CellImpl implements Cell {
     private CellConstraints typecell;
 
     /**
-     * @param position
-     * @param type
+     * @param position of the cell
+     * @param type of the cell
      */
     public CellImpl(final CellConstraints type, final Point position) {
         this.typecell = type;

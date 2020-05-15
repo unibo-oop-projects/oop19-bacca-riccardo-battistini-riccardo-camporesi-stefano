@@ -13,25 +13,39 @@ public class RulesDatabase implements Subject {
     private final Set<Observer> observers;
     private ScenarioImpl scenario;
 
+
     public RulesDatabase() {
         this.observers = new HashSet<>();
     }
 
+    /**
+     * To update current scenario instance.
+     * @param scenario
+     */
     public final void modifyScenarioInstance(final ScenarioImpl scenario) {
         this.scenario = scenario;
         this.notifyObservers();
     }
 
+    /**
+     * {@inheritDoc}
+     */
     @Override
     public final void register(final Observer obj) {
         this.observers.add(Optional.of(obj).orElseThrow());
     }
 
+    /**
+     * {@inheritDoc}
+     */
     @Override
     public final void unregister(final Observer obj) {
         this.observers.remove(obj);
     }
 
+    /**
+     * {@inheritDoc}
+     */
     @Override
     public final void notifyObservers() {
         this.observers.forEach(x -> x.update(this.scenario));

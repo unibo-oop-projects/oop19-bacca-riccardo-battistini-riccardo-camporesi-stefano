@@ -10,7 +10,9 @@ import org.junit.jupiter.api.Test;
 
 import constraints.DirOfMovement;
 import constraints.TrafficLightConstraints;
-import controller.data.*;
+import controller.data.RoadData;
+import controller.data.ScenarioData;
+import controller.data.VehicleGroupData;
 import model.Scenario;
 import model.ScenarioImpl;
 import model.entities.trafficlight.TrafficLight;
@@ -67,7 +69,7 @@ class DriverBehaviourTest {
         */
         final int expectedTrafficLightGreen = 0;
         long actualGreenLights = 0;
-        for (int i = 0; i < TrafficLightConstraints.GREEN_DEFAULT_DURATION; i++) {
+        for (int i = 0; i < TrafficLightConstraints.DEFAULT_PHASE_DURATION; i++) {
             this.scen.getTrafficLights().forEach(x -> x.updatePhase());
         }
         actualGreenLights = this.scen.getTrafficLights().stream().filter(x -> x.getCurrentPhase().equals(TrafficLight.Phase.GREEN)).count();
@@ -88,7 +90,7 @@ class DriverBehaviourTest {
          */
         final int expectedTrafficLightRed = 0;
         long actualRedLights = 0;
-        for (int i = 0; i < TrafficLightConstraints.RED_DEFAULT_DURATION; i++) {
+        for (int i = 0; i < TrafficLightConstraints.DEFAULT_PHASE_DURATION; i++) {
             this.scen.getTrafficLights().forEach(x -> x.updatePhase());
         }
         actualRedLights = this.scen.getTrafficLights().stream().filter(x -> x.getCurrentPhase().equals(TrafficLight.Phase.RED)).count();
@@ -102,7 +104,7 @@ class DriverBehaviourTest {
         */
         final int expectedTrafficLightRed = 0;
         long actualRedLights = 0;
-        for (int i = 0; i < TrafficLightConstraints.RED_DEFAULT_DURATION; i++) {
+        for (int i = 0; i < TrafficLightConstraints.DEFAULT_PHASE_DURATION; i++) {
             this.scen.getTrafficLights().forEach(x -> x.updatePhase());
         }
         actualRedLights = this.scen.getTrafficLights().stream().filter(x -> x.getCurrentPhase().equals(TrafficLight.Phase.RED)).count();

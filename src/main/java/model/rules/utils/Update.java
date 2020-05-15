@@ -7,8 +7,7 @@ import model.ScenarioImpl;
 import model.entities.vehicle.Vehicle;
 
 /**
- * this class is used to update the vehicle list on the observable class
- * "database" every time needed.
+ * this class is used to update the vehicle list on scenarioIMpl class.
  */
 public class Update implements Consumer<Set<Vehicle>> {
 
@@ -19,10 +18,18 @@ public class Update implements Consumer<Set<Vehicle>> {
         this.scenario.setVehicles(vehicles);
     }
 
+    /**
+     * 
+     * @return current scenario instance.
+     */
     public final ScenarioImpl getScenario() {
         return this.scenario;
     }
 
+    /**
+     * To set current scenario instance.
+     * @param scenario
+     */
     public final void setScenario(final ScenarioImpl scenario) {
         this.scenario = scenario;
     }

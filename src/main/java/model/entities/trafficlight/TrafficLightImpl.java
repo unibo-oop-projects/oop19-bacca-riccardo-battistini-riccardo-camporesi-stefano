@@ -32,9 +32,9 @@ public final class TrafficLightImpl implements TrafficLight {
      * Static factory to initialize the phases of the trafficLight in the order in
      * which they should succeed according to the constraints of the model.
      *
-     * @param position
-     * @param sense
-     * @param startingPhase
+     * @param position of the traffichLight
+     * @param sense of the lane that it's responsible
+     * @param startingPhase phase of the start
      * @return a new {@link TrafficLight} which starting phase is Green.
      */
     public static TrafficLightImpl createTrafficLight(final Point position, final DirOfMovement sense,

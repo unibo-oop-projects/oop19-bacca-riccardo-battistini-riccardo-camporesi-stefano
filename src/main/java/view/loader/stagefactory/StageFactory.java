@@ -9,6 +9,11 @@ import javafx.stage.Stage;
 
 public class StageFactory {
 
+    /**
+     * {@inheritDoc}
+     * @return
+     * @throws IOException
+     */
     public final StageLoader wizardLoader() throws IOException {
         return new StageLoader() {
 
