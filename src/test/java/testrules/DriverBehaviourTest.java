@@ -77,11 +77,9 @@ class DriverBehaviourTest {
          */
         final int expectedTrafficLightGreen = 0;
         long actualGreenLights = 0;
-        // System.out.println(scen.getPhaseManager().getCurrentPhase());
         for (int i = 0; i < TrafficLightConstraints.DEFAULT_PHASE_DURATION; i++) {
             scen.getTrafficLights().forEach(x -> x.updatePhase());
         }
-        // System.out.println(scen.getPhaseManager().getCurrentPhase());
         actualGreenLights = scen.getTrafficLights().stream()
                 .filter(x -> x.getCurrentPhase().equals(TrafficLight.Phases.GREEN)).count();
         assertEquals(expectedTrafficLightGreen, actualGreenLights);
