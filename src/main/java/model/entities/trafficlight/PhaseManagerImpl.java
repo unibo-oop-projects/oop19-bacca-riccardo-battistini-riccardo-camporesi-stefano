@@ -2,12 +2,18 @@ package model.entities.trafficlight;
 
 import java.util.HashSet;
 import java.util.LinkedList;
+import java.util.List;
 import java.util.Objects;
 import java.util.Queue;
 import java.util.Set;
 
 import org.apache.commons.lang3.tuple.Pair;
 
+/**
+ * Concrete implementation of the PhaseManager.
+ *
+ * @param <T> the object that represents a phase
+ */
 public class PhaseManagerImpl<T> implements PhaseManager<T> {
 
     private final Queue<Pair<T, Integer>> phaseQueue;
@@ -15,8 +21,14 @@ public class PhaseManagerImpl<T> implements PhaseManager<T> {
     private int timer;
     private Pair<T, Integer> currentPhase;
 
-    public PhaseManagerImpl(final LinkedList<Pair<T, Integer>> list) {
-        this.phaseQueue = Objects.requireNonNull(list);
+    /**
+     * Creates a new phaseManager with the given list.
+     *
+     * @param list the list of phases to be managed
+     */
+    public PhaseManagerImpl(final List<Pair<T, Integer>> list) {
+        Objects.requireNonNull(list);
+        this.phaseQueue = new LinkedList<Pair<T, Integer>>(list);
         this.observers = new HashSet<>();
         this.initialize();
         this.timer = this.currentPhase.getValue();
@@ -28,7 +40,7 @@ public class PhaseManagerImpl<T> implements PhaseManager<T> {
     }
 
     /**
-     *
+     * {@inheritDoc}
      */
     @Override
     public void update() {
@@ -42,9 +54,7 @@ public class PhaseManagerImpl<T> implements PhaseManager<T> {
     }
 
     /**
-     * Adds a new observer to the list of observers of this class.
-     *
-     * @param obs
+     * {@inheritDoc}
      */
     @Override
     public void attach(final TrafficLightObserver obs) {
@@ -53,7 +63,7 @@ public class PhaseManagerImpl<T> implements PhaseManager<T> {
     }
 
     /**
-     * @param obs
+     * {@inheritDoc}
      */
     @Override
     public void detach(final TrafficLightObserver obs) {
@@ -62,7 +72,7 @@ public class PhaseManagerImpl<T> implements PhaseManager<T> {
     }
 
     /**
-     * this method notify observers to update.
+     * {@inheritDoc}
      */
     @Override
     public void notifyObservers() {
@@ -72,13 +82,15 @@ public class PhaseManagerImpl<T> implements PhaseManager<T> {
     /**
      * {@inheritDoc}
      */
+    @Override
     public T getCurrentPhase() {
-        return currentPhase.getKey(); 
+        return currentPhase.getKey();
     }
 
     /**
      * {@inheritDoc}
      */
+    @Override
     public int getCurrentPhaseDuration() {
         return timer;
     }

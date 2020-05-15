@@ -4,17 +4,17 @@ public interface TrafficLightSubject {
 
     /**
      * To register a new observer to the specified subject.
-     * 
-     * @param obj
+     *
+     * @param obs the observer to be added
      */
-    void attach(TrafficLightObserver obj);
+    void attach(TrafficLightObserver obs);
 
     /**
      * To unregister an observer from this subject.
-     * 
-     * @param obj
+     *
+     * @param obs the observer to be removed
      */
-    void detach(TrafficLightObserver obj);
+    void detach(TrafficLightObserver obs);
 
     /**
      * To notify observers that their state should be updated.

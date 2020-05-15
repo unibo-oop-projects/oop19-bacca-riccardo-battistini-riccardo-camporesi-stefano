@@ -10,7 +10,7 @@ import model.environment.Point;
 import view.utils.images.Tiles;
 
 /**
- * Utility class for handling colors.
+ * Interface that defines utility methods for drawing objects on a image.
  */
 public interface MappingUtils {
 
@@ -41,11 +41,11 @@ public interface MappingUtils {
 
     /**
      * This function converts a pair of coordinates expressed in terms of rows and
-     * columns in a point of the Cartesian plane.
+     * columns of a square grid in a point of the Cartesian plane.
      *
      * @param position      coordinates expresses as rows and columns
-     * @param gridDimension
-     * @return a
+     * @param gridDimension the dimension of the square grid
+     * @return The translated point
      */
     static BiFunction<Point, Integer, Point> mapToGrid(final Point position, final int gridDimension) {
         return (pos, dim) -> {
@@ -58,14 +58,14 @@ public interface MappingUtils {
 
     /**
      * This function converts a point that expresses position in a logical grid in a
-     * point that expresses a location in pixels.
+     * point that expresses a location in a grid of pixels.
      *
      * In other terms this function states where a point should be drawn on an
      * image.
      *
-     * @param position
-     * @param cellWidth
-     * @param cellHeight
+     * @param position   the point with coordinates expressed as integers
+     * @param cellWidth  the width of the cells of the grid
+     * @param cellHeight the height of the cells of the grid
      * @return The point with coordinates expressed in pixel
      */
     static Function<Point, Point> mapToPixel(final Point position, final int cellWidth, final int cellHeight) {

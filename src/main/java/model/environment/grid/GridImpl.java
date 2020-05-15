@@ -6,8 +6,9 @@ import java.util.stream.Stream;
 import model.environment.Point;
 
 /**
- *
- * @param <T>
+ * Concrete implementation of a grid.
+ * 
+ * @param <T> the type of elements of the grid
  */
 public final class GridImpl<T> implements Grid<T> {
 

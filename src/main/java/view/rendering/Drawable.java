@@ -5,7 +5,7 @@ import java.util.Set;
 import javafx.scene.image.PixelWriter;
 
 /**
- * This interface defines an object that can be draw on a {@link WritableImage}.
+ * This interface defines an object that can be draw on a WritableImage.
  *
  * @param <T> the type of object to draw on the image.
  */

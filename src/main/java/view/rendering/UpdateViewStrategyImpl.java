@@ -27,6 +27,9 @@ import model.environment.grid.Grid;
 import view.utils.images.ImageManager;
 import view.utils.images.Tiles;
 
+/**
+ * Concrete implementation of the logics used to update the view.
+ */
 public class UpdateViewStrategyImpl implements UpdateViewStrategy {
 
     private static final Logger LOGGER = LoggerFactory.getLogger(UpdateViewStrategyImpl.class);
@@ -52,11 +55,11 @@ public class UpdateViewStrategyImpl implements UpdateViewStrategy {
     private final Grid<Cell> grid;
 
     /**
-     * Canvas width and height can assume only fixed values based on the resolution
-     * chosen.
+     * Creates an object that encapsulates the strategy needed to create and update
+     * the visual representation of the simulation.
      *
-     * @param canvas
-     * @param grid
+     * @param canvas the canvas on which images should be drawn
+     * @param grid   the grid from which the background is created
      */
     public UpdateViewStrategyImpl(final Canvas canvas, final Grid<Cell> grid) {
         gc = canvas.getGraphicsContext2D();
@@ -79,7 +82,7 @@ public class UpdateViewStrategyImpl implements UpdateViewStrategy {
     }
 
     /**
-     * Creates a procedural generated image from a {@link Grid}.
+     * {@inheritDoc}
      */
     @Override
     public void createBackground(final Grid<Cell> cellGrid) {
@@ -104,10 +107,7 @@ public class UpdateViewStrategyImpl implements UpdateViewStrategy {
     }
 
     /**
-     * Draws the procedural generated image on the canvas, only if it has been
-     * previously created.
-     *
-     * @throws IllegalStateException if the image is not yet created.
+     * {@inheritDoc}
      */
     @Override
     public void renderBackground() {

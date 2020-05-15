@@ -59,17 +59,12 @@ public class MenuBarController {
     /**
      * @throws IOException if does not load.
      * to open about documents.
-     * 
+     *
      * @throws IOException
      */
     public void openAbout() throws IOException {
         final StageManager manager = new StageManager();
         manager.getScenefactory().aboutLoader().load();
-        /*
-         * if (Desktop.isDesktopSupported()) { try { File myFile = new
-         * File("ABOUT.pdf"); Desktop.getDesktop().open(myFile); } catch (IOException
-         * ex) { LOGGER.error("pdf opener isn't specified", new IOException()); } }
-         */
     }
 
 }

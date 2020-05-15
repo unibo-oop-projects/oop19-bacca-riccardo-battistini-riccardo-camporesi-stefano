@@ -35,7 +35,7 @@ public class SimTabController {
 
     private UpdateViewStrategy updateStrategy;
 
-    private int totalTime;
+    private double totalTime;
 
     /**
      * @return the viewParam
@@ -52,7 +52,8 @@ public class SimTabController {
     }
 
     /**
-     *
+     * Clears the canvas and the textFields that display information about the
+     * scenario.
      */
     public void resetView() {
         updateStrategy.clearCanvas();
@@ -62,19 +63,27 @@ public class SimTabController {
         phaseDuration.setText("0");
     }
 
-    public final void updateReport(final PhaseManager<Phases> phMan, final Set<Vehicle> vehicles, final double time) {
+    /**
+     * Updates the info displayed on the GUI by the textFields.
+     *
+     * @param phMan
+     * @param vehicles
+     * @param time
+     */
+    public void updateReport(final PhaseManager<Phases> phMan, final Set<Vehicle> vehicles, final double time) {
         Platform.runLater(() -> {
             totalTime += time;
-            elapsedTime.setText(String.valueOf(totalTime));
+            elapsedTime.setText(String.format("%.1f", totalTime));
             currentIdleVehicles.setText(updateStrategy.updateVehiclesWidget(vehicles));
             phaseDuration.setText(updateStrategy.updateTrafficLightWidget(phMan));
         });
     }
 
     /**
+     * Updates the current visualisation of the simulation.
      *
-     * @param vehicles
-     * @param trafficLights
+     * @param vehicles      the set of vehicles of the scenario
+     * @param trafficLights the set of traffic lights of the scenario
      */
     public void updateFrame(final Set<Vehicle> vehicles, final Set<TrafficLight> trafficLights) {
         Platform.runLater(() -> {

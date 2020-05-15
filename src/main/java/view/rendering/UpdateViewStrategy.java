@@ -10,27 +10,30 @@ import model.environment.cell.Cell;
 import model.environment.grid.Grid;
 
 /**
- * Interface that states how should be displayed entities in the simulation tab.
+ * Interface that states how should be displayed entities.
  */
 public interface UpdateViewStrategy {
 
     /**
      * Creates a background image based on the scenario parameters.
      *
-     * @param cellGrid
+     * @param cellGrid the grid from which the background should be created
      */
     void createBackground(Grid<Cell> cellGrid);
 
     /**
-     * Draws the background on the canvas.
+     * Draws the procedural generated image on the canvas, only if it has been
+     * previously created.
+     *
+     * @throws IllegalStateException if the image is not yet created.
      */
     void renderBackground();
 
     /**
      * Creates a set of frames with the updated position of each vehicle.
      *
-     * @param vehicles
-     * @param trafficLights
+     * @param vehicles      the set of vehicles of the scenario
+     * @param trafficLights the set of traffic lights of the scenario
      */
     void composeFrame(Set<Vehicle> vehicles, Set<TrafficLight> trafficLights);
 
@@ -38,7 +41,7 @@ public interface UpdateViewStrategy {
      * Updates a TextField with information related to the traffic lights of the
      * scenario.
      *
-     * @param phMan
+     * @param phMan the phaseManager of the scenario
      * @return A string that represent the remaining time before a new phase change
      *         lights
      */
@@ -47,7 +50,7 @@ public interface UpdateViewStrategy {
     /**
      * Updates a TextField with information related to the vehicles of the scenario.
      *
-     * @param vehicles
+     * @param vehicles the set of vehicles of the scenario
      * @return A string that represent the current number of idle vehicles
      */
     String updateVehiclesWidget(Set<Vehicle> vehicles);

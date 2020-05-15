@@ -14,10 +14,8 @@ import controller.data.VehicleGroupData;
 import view.utils.ControllerVariablesNames;
 
 /**
- *
- * riceve in input la mappa coi parametri da cui poi devo creare le classi
- * scenario data ecc..
- *
+ * This class receives parameters from the class ViewParameters and initialises
+ * the *Data classes.
  */
 public class ParametersHolder {
 
@@ -26,7 +24,7 @@ public class ParametersHolder {
 
     public ParametersHolder(final Map<ControllerVariablesNames, Double> parameters) {
         this.parameters = parameters;
-        this.scenario = new ScenarioData();
+        scenario = new ScenarioData();
     }
 
     /**
@@ -35,11 +33,11 @@ public class ParametersHolder {
     public void createScenario() {
         final Set<VehicleGroupData> vehicleGroup = new HashSet<>();
         Set<RoadData> roadsData = new HashSet<>();
-        TrafficLightData trafficLightData = new TrafficLightData(TrafficLightConstraints.DEFAULT_PHASE_DURATION); 
+        final TrafficLightData trafficLightData = new TrafficLightData(TrafficLightConstraints.DEFAULT_PHASE_DURATION);
 
-        int maxVel = parameters.get(ControllerVariablesNames.MAXVEL).intValue();
+        final int maxVel = parameters.get(ControllerVariablesNames.MAXVEL).intValue();
 
-        for (final Entry<ControllerVariablesNames, Double> entry : this.parameters.entrySet()) {
+        for (final Entry<ControllerVariablesNames, Double> entry : parameters.entrySet()) {
 
             switch (entry.getKey()) {
 
@@ -60,7 +58,7 @@ public class ParametersHolder {
                 break;
 
             case NLANES:
-                roadsData = this.createRoadData(entry.getValue().intValue());
+                roadsData = createRoadData(entry.getValue().intValue());
                 break;
 
             case GREENLIGHT:
@@ -73,13 +71,13 @@ public class ParametersHolder {
             }
         }
 
-        this.scenario.setVehicles(vehicleGroup);
-        this.scenario.setRoads(roadsData);
-        this.scenario.setTrafficLight(trafficLightData);
+        scenario.setVehicles(vehicleGroup);
+        scenario.setRoads(roadsData);
+        scenario.setTrafficLight(trafficLightData);
     }
 
     /**
-     * 
+     *
      * @param nlanes number of lanes
      * @return create all roadsData
      */
@@ -94,7 +92,7 @@ public class ParametersHolder {
      * @return the scenario
      */
     public ScenarioData getScenarioData() {
-        return this.scenario;
+        return scenario;
     }
 
     /**
