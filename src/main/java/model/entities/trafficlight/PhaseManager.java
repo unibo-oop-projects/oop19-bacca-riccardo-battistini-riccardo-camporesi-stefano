@@ -9,4 +9,14 @@ public interface PhaseManager<T> extends TrafficLightSubject {
      */
     void update();
 
+    /**
+     * @return The current phase
+     */
+    T getCurrentPhase();
+
+    /**
+     * @return The time remaining until the next phase change
+     */
+    int getCurrentPhaseDuration();
+
 }

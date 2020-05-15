@@ -68,4 +68,18 @@ public class PhaseManagerImpl<T> implements PhaseManager<T> {
     public void notifyObservers() {
         this.observers.forEach(x -> x.updatePhase());
     }
+
+    /**
+     * {@inheritDoc}
+     */
+    public T getCurrentPhase() {
+        return currentPhase.getKey(); 
+    }
+
+    /**
+     * {@inheritDoc}
+     */
+    public int getCurrentPhaseDuration() {
+        return timer;
+    }
 }
