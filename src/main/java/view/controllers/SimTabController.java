@@ -41,7 +41,7 @@ public class SimTabController {
      * @return the viewParam
      */
     public ViewParameters getViewParam() {
-        return this.viewParam;
+        return viewParam;
     }
 
     /**
@@ -52,7 +52,7 @@ public class SimTabController {
     }
 
     /**
-     * 
+     *
      */
     public void resetView() {
         updateStrategy.clearCanvas();
@@ -63,11 +63,11 @@ public class SimTabController {
     }
 
     public final void updateReport(final PhaseManager<Phases> phMan, final Set<Vehicle> vehicles, final double time) {
-        this.totalTime += time;
         Platform.runLater(() -> {
+            totalTime += time;
             elapsedTime.setText(String.valueOf(totalTime));
-            currentIdleVehicles.setText(this.updateStrategy.updateVehiclesWidget(vehicles));
-            phaseDuration.setText(this.updateStrategy.updateTrafficLightWidget(phMan));
+            currentIdleVehicles.setText(updateStrategy.updateVehiclesWidget(vehicles));
+            phaseDuration.setText(updateStrategy.updateTrafficLightWidget(phMan));
         });
     }
 
@@ -78,8 +78,8 @@ public class SimTabController {
      */
     public void updateFrame(final Set<Vehicle> vehicles, final Set<TrafficLight> trafficLights) {
         Platform.runLater(() -> {
-            this.updateStrategy.composeFrame(vehicles, trafficLights);
-            this.updateStrategy.renderCanvas();
+            updateStrategy.composeFrame(vehicles, trafficLights);
+            updateStrategy.renderCanvas();
         });
     }
 
@@ -89,9 +89,9 @@ public class SimTabController {
      */
     public void renderBackground(final Grid<Cell> grid) {
         Platform.runLater(() -> {
-            this.updateStrategy = new UpdateViewStrategyImpl(this.canvas, grid);
-            this.updateStrategy.createBackground(grid);
-            this.updateStrategy.renderBackground();
+            updateStrategy = new UpdateViewStrategyImpl(canvas, grid);
+            updateStrategy.createBackground(grid);
+            updateStrategy.renderBackground();
         });
     }
 
