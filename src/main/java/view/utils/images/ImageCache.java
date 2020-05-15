@@ -18,8 +18,8 @@ public class ImageCache {
      * yet cached caches it.
      *
      * @param tile   The tile to be loaded
-     * @param width
-     * @param height
+     * @param width  width of the requested tile
+     * @param height height of the requested tile
      * @return An {@link Image} corresponding to the type of tile requested
      */
     public Image getTileImage(final Tiles tile, final int width, final int height) {

@@ -26,12 +26,10 @@ import view.utils.ViewParameters;
  * The communication among these classes is possible thanks to the
  * {@link ControllerMediator}.
  *
- * This class has a reference to the view, by which it is observed and to which
- * sends updates whenever a parameter in the GUI is changed.
  */
 public class UIController {
 
-    private ViewParameters viewParam = new ViewParameters();
+    private final ViewParameters viewParam = new ViewParameters();
 
     @FXML
     private ControlPanelController controlController;
@@ -44,7 +42,13 @@ public class UIController {
 
     private View view;
 
-    public final void initUIController(final ViewImpl viewImpl) {
+    /**
+     * Initialises this class allowing communication between sub-controllers.
+     * 
+     * @param viewImpl the reference to the view used to communicate with the
+     *                 application
+     */
+    public void initUIController(final ViewImpl viewImpl) {
         controlController.setViewParam(viewParam);
         simTabController.setViewParam(viewParam);
         ControllerMediator.getInstance().registerMenuBarController(menuController);
@@ -56,50 +60,71 @@ public class UIController {
 
     /**
      * Tells the main scene that the simulation can begin and allows the user to set
-     * parameters. This method is called by
+     * parameters.
      */
-    public final void createScenarioInstance() {
-        this.view.loadScenario();
-        this.controlController.getControls().setDisable(false);
-    }
-
-    public final void startSimulation() {
-        this.view.startSimulation();
-    }
-
-    public final void pauseSimulation() {
-        this.view.pauseSimulation();
-    }
-
-    public final void loadBackground(final Grid<Cell> grid) {
-        this.simTabController.renderBackground(grid);
+    public void createScenarioInstance() {
+        view.loadScenario();
+        controlController.getControls().setDisable(false);
     }
 
     /**
-     * @return values instance
+     * Tells the View to start the simulation.
      */
-    public final Map<ControllerVariablesNames, Double> getUpdate() {
-        return this.viewParam.getValues();
+    public void startSimulation() {
+        view.startSimulation();
+    }
+
+    /**
+     * Tells the View to pause the simulation.
+     */
+    public void pauseSimulation() {
+        view.pauseSimulation();
+    }
+
+    /**
+     * Tells a sub-controller to create the background.
+     *
+     * @param grid the grid from which the background should be created
+     */
+    public void loadBackground(final Grid<Cell> grid) {
+        simTabController.renderBackground(grid);
+    }
+
+    /**
+     * @return an instance of the current parameters of the scenario
+     */
+    public Map<ControllerVariablesNames, Double> getUpdate() {
+        return viewParam.getValues();
     }
 
     /**
      * Tells the SimTab to render the current status of the simulation, called by
      * View.
-     * 
-     * @param vehicles
-     * @param trafficLights
+     *
+     * @param vehicles      the set of vehicles of the scenario
+     * @param trafficLights the set of traffic lights of the scenario
      */
-    public final void render(final Set<Vehicle> vehicles, final Set<TrafficLight> trafficLights) {
-        this.simTabController.updateFrame(vehicles, trafficLights);
+    public void render(final Set<Vehicle> vehicles, final Set<TrafficLight> trafficLights) {
+        simTabController.updateFrame(vehicles, trafficLights);
     }
 
-    public final void stopSimulation() {
-        this.view.pauseSimulation();
-        this.simTabController.resetView();
+    /**
+     * Tells the View to pause the simulation and reset info gathered.
+     */
+    public void stopSimulation() {
+        view.pauseSimulation();
+        simTabController.resetView();
     }
 
-    public final void updateReport(final Set<Vehicle> vehicles, final PhaseManager<Phases> phMan, final double time) {
-        this.simTabController.updateReport(phMan, vehicles, time);
+    /**
+     * Tells a sub-controller to update the current info of the scenario displayed.
+     *
+     * @param vehicles the set of vehicles of the scenario
+     * @param phMan    the phaseManager of the scenario
+     * @param time     the time passed since the last update
+     */
+    public void updateReport(final Set<Vehicle> vehicles, final PhaseManager<Phases> phMan, final double time) {
+        simTabController.updateReport(phMan, vehicles, time);
     }
 
 }

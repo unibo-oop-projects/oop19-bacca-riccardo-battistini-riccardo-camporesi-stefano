@@ -18,16 +18,16 @@ import javafx.scene.paint.Color;
 public interface TileCreator {
 
     /**
-     *
+     * States how much thick are the borders of the tile.
      */
     int BORDER_THICKNESS = 3;
 
     /**
      * Return an {@link Image} from the given tile type.
-     * 
-     * @param tile
-     * @param width
-     * @param height
+     *
+     * @param tile   the type of tile that should be created
+     * @param width  width of the tile to be created
+     * @param height height of the tile to be created
      * @return The image created
      */
     static Image getTileImage(final Tiles tile, final int width, final int height) {
@@ -49,14 +49,18 @@ public interface TileCreator {
     }
 
     /**
-     * This method improves the visual appearance of the vehicles.
-     * 
+     * This method improves the visual appearance of a tile.
+     *
      * @return a set containing the number representing the borders that should be
      *         drawn in a way that make the vehicle seem smaller.
-     * @param width
-     * @param height
+     * @param width  width of the tile to polish
+     * @param height height of the tile to polish
      */
     private static Set<Integer> polishBorders(final int width, final int height) {
+        if (width != height) {
+            throw new UnsupportedOperationException("This method can be used only on square tiles");
+        }
+
         final Set<Integer> excludes = new HashSet<>();
 
         for (int i = 0; i < BORDER_THICKNESS; i++) {

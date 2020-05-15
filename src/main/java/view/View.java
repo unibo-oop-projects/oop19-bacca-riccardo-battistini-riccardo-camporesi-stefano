@@ -14,16 +14,16 @@ import view.loader.stagefactory.StageFactory;
 import view.utils.ControllerVariablesNames;
 
 /**
- * Interface describing the View of the application. It observes the
- * {@link UIController}. Tells the {@link Controller} about changes in the
- * parameters and is told by the controller to render the simulation.
+ * Interface describing the View of the application. Tells the
+ * {@link Controller} about changes in the parameters and is told by the
+ * controller to render the simulation.
  */
 public interface View {
 
     /**
      * Loads the main scene.
-     * 
-     * @param controller The controller of the application
+     *
+     * @param controller the controller of the application
      */
     void launch(Controller controller);
 
@@ -35,16 +35,16 @@ public interface View {
 
     /**
      * Tells the view to create the background.
-     * 
-     * @param cellGrid
+     *
+     * @param cellGrid the grid from which the background should be created
      */
     void loadBackground(Grid<Cell> cellGrid);
 
     /**
      * Tells the view to draw the current state of the game.
-     * 
-     * @param vehicles
-     * @param trafficLights
+     *
+     * @param vehicles      the set of vehicles of the scenario
+     * @param trafficLights the set of traffic lights of the scenario
      */
     void render(Set<Vehicle> vehicles, Set<TrafficLight> trafficLights);
 
@@ -55,15 +55,29 @@ public interface View {
 
     /**
      * Loads new stages on request.
-     * 
+     *
      * @return The sceneFactory
      */
     StageFactory getStageFactory();
 
+    /**
+     * Tells the controller to start the simulation.
+     */
     void startSimulation();
 
+    /**
+     * Tells the controller to pause the simulation.
+     */
     void pauseSimulation();
 
+    /**
+     * Tells the controller of the view to update information related to the
+     * scenario.
+     *
+     * @param vehicles the set of vehicles of the scenario
+     * @param phMan    the phaseManager used to handle traffic light syncronization
+     * @param time     the time passed since the last update by the simulation loop
+     */
     void updateReport(Set<Vehicle> vehicles, PhaseManager<Phases> phMan, double time);
 
 }

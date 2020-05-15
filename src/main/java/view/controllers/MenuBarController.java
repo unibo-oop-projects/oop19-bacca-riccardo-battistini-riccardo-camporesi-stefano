@@ -51,7 +51,7 @@ public class MenuBarController {
     public void openManual() {
         if (Desktop.isDesktopSupported()) {
             try {
-                final File myFile = new File("user_manual.pdf");
+                final File myFile = new File(ClassLoader.getSystemResource("/user_manual.pdf").getPath());
                 Desktop.getDesktop().open(myFile);
             } catch (final IOException ex) {
                 LOGGER.error("pdf opener isn't specified", new IOException());
@@ -61,17 +61,12 @@ public class MenuBarController {
 
     /**
      * to open about documents.
-     * 
+     *
      * @throws IOException
      */
     public void openAbout() throws IOException {
         final StageManager manager = new StageManager();
         manager.getScenefactory().aboutLoader().load();
-        /*
-         * if (Desktop.isDesktopSupported()) { try { File myFile = new
-         * File("ABOUT.pdf"); Desktop.getDesktop().open(myFile); } catch (IOException
-         * ex) { LOGGER.error("pdf opener isn't specified", new IOException()); } }
-         */
     }
 
 }

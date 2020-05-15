@@ -8,13 +8,10 @@ import java.util.Set;
 
 import org.jgrapht.graph.DefaultWeightedEdge;
 import org.jgrapht.graph.SimpleDirectedWeightedGraph;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
 import controller.data.ScenarioData;
 import model.rules.StandardDriverBehaviour;
 import model.rules.sight.DriverSight;
 import model.rules.utils.RulesDatabase;
-import view.ViewImpl;
 import model.entities.road.Road;
 import model.entities.trafficlight.PhaseManager;
 import model.entities.trafficlight.TrafficLight;
@@ -27,8 +24,6 @@ import static constraints.GridConstraints.GRID_HEIGHT;
 import static constraints.GridConstraints.GRID_WIDTH;
 
 public class ScenarioImpl implements Scenario {
-
-    private static final Logger LOGGER = LoggerFactory.getLogger(ViewImpl.class);
 
     private VehicleQueue vehicleQueue;
     private RulesDatabase database;

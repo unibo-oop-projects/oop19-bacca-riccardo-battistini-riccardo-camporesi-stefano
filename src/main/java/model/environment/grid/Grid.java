@@ -5,8 +5,9 @@ import java.util.stream.Stream;
 import model.environment.Point;
 
 /**
+ * Interface defining a grid.
  *
- * @param <T>
+ * @param <T> the type of elements of the grid
  */
 public interface Grid<T> {
 
@@ -31,26 +32,26 @@ public interface Grid<T> {
     Stream<T> getValueStream();
 
     /**
-     * 
+     *
      * @param pos
      * @return the value associated with this position
      */
     T getElement(Point pos);
 
     /**
-     * 
+     *
      * @param genericMap
      */
     void setGenericMap(Map<Point, T> genericMap);
 
     /**
-     * 
+     *
      * @return the map
      */
     Map<Point, T> getGenericMap();
 
     /**
-     * 
+     *
      * @param pos
      * @param value
      */

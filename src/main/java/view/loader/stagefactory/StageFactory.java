@@ -28,7 +28,6 @@ public class StageFactory {
      * @throws IOException
      */
     public final StageLoader aboutLoader() throws IOException {
-
         return () -> {
             final Parent root = FXMLLoader.load(ClassLoader.getSystemResource("layouts/aboutDialog.fxml"));
             final Stage aboutStage = new Stage();

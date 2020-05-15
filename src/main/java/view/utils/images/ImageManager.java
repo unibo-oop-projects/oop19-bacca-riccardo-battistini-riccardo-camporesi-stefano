@@ -31,8 +31,8 @@ public class ImageManager {
      * Return an {@link Image} from the given tile type.
      *
      * @param tile   the tile to be loaded
-     * @param width
-     * @param height
+     * @param width  width of the requested tile
+     * @param height height of the requested tile
      * @return an {@link Image} corresponding to the type of tile requested
      */
     public Image getTileImage(final Tiles tile, final int width, final int height) {
@@ -40,12 +40,12 @@ public class ImageManager {
     }
 
     /**
-     * Returns a {@link pixelReader} from the image loaded from the given type.
+     * Returns a {@link PixelReader} from the image loaded from the given type.
      *
      * @param tile   the tile to be loaded
-     * @param width
-     * @param height
-     * @return a {@link pixelReader} from the image loaded from the given type
+     * @param width  width of the requested tile
+     * @param height height of the requested tile
+     * @return a PixelReader from the image loaded from the given type
      */
     public PixelReader getTileReader(final Tiles tile, final int width, final int height) {
         return getTileImage(tile, width, height).getPixelReader();
