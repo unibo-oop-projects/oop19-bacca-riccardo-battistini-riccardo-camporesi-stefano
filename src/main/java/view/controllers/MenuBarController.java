@@ -1,8 +1,11 @@
 package view.controllers;
 
 import java.awt.Desktop;
-import java.io.File;
 import java.io.IOException;
+import java.io.InputStream;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.nio.file.StandardCopyOption;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -46,16 +49,11 @@ public class MenuBarController {
 
     /**
      * to open the application manual.
+     * @throws IOException 
      */
-    public void openManual() {
-        if (Desktop.isDesktopSupported()) {
-            try {
-                final File myFile = new File("user_manual.pdf");
-                Desktop.getDesktop().open(myFile);
-            } catch (final IOException ex) {
-                LOGGER.error("pdf opener isn't specified", new IOException());
-            }
-        }
+    public void openManual() throws IOException {
+        final StageManager manager = new StageManager();
+        manager.getScenefactory().manualLoader().load();
     }
 
     /**

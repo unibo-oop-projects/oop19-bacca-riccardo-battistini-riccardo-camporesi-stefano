@@ -40,4 +40,20 @@ public class StageFactory {
         };
     }
 
+    /**
+     * @return an object used to load an about dialog.
+     * @throws IOException
+     */
+    public final StageLoader manualLoader() throws IOException {
+
+        return () -> {
+            final Parent root = FXMLLoader.load(ClassLoader.getSystemResource("layouts/user_manual.fxml"));
+            final Stage aboutStage = new Stage();
+            aboutStage.setTitle("User Manual");
+            aboutStage.setScene(new Scene(root, aboutStage.getHeight(), aboutStage.getWidth()));
+            aboutStage.setResizable(false);
+            aboutStage.show();
+        };
+    }
+
 }
