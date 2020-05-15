@@ -1,4 +1,3 @@
-
 package view.controllers;
 
 import java.awt.Desktop;
@@ -24,15 +23,15 @@ public class MenuBarController {
     private static final Logger LOGGER = LoggerFactory.getLogger(UpdateViewStrategyImpl.class);
 
     /**
-     * @throws IOException
-     * @sets the configuration file selected by the user
+     * @throws IOException if controlPanelController does not load wizard.
+     * sets the configuration file selected by the user
      */
     public void openFile() throws IOException {
         ControllerMediator.getInstance().controlPanelControllerOperateOn();
     }
 
     /**
-     * @exit the simulation
+     * exit the simulation.
      */
     @FXML
     public void quit() {
@@ -59,6 +58,7 @@ public class MenuBarController {
     }
 
     /**
+     * @throws IOException if does not load.
      * to open about documents.
      */
     public void openAbout() {

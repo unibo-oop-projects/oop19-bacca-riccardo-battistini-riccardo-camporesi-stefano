@@ -10,7 +10,7 @@ import model.observer.Observer;
 public abstract class AbstractDriverBehaviour implements DriverBehaviour, Observer {
 
     /**
-     * @param distFromTrafficLight
+     * @param distFromTrafficLight the map returned from driver sight
      * @return false if there is one value of the specified map with empty optional.
      */
     public final boolean isPresent(final Map<Phases, Optional<Integer>> distFromTrafficLight) {
@@ -24,7 +24,7 @@ public abstract class AbstractDriverBehaviour implements DriverBehaviour, Observ
 
     /**
      *
-     * @param distFromTrafficLight
+     * @param distFromTrafficLight the map returned from driver sight
      * @return the only value of the specified map.
      */
     public final Optional<Integer> getTrafficLightDistance(final Map<Phases, Optional<Integer>> distFromTrafficLight) {
@@ -33,7 +33,7 @@ public abstract class AbstractDriverBehaviour implements DriverBehaviour, Observ
 
     /**
      *
-     * @param distFromTrafficLight
+     * @param distFromTrafficLight the map returned from driver sight
      * @return the only key associated with the only value on this map.
      */
     public final Phases getTrafficLightStatus(final Map<Phases, Optional<Integer>> distFromTrafficLight) {

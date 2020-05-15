@@ -20,7 +20,7 @@ public class RulesDatabase implements Subject {
 
     /**
      * To update current scenario instance.
-     * @param scenario
+     * @param scenario the scenario instance to be passed to observers
      */
     public final void modifyScenarioInstance(final ScenarioImpl scenario) {
         this.scenario = scenario;

@@ -10,6 +10,7 @@ public interface StageLoader {
 
     /**
      * Sets and load the stage.
+     * @throws IOException if fail to load the stage
      */
     void load() throws IOException;
 }

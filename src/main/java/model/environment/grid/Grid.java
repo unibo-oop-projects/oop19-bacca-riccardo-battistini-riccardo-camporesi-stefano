@@ -32,14 +32,14 @@ public interface Grid<T> {
 
     /**
      * 
-     * @param pos
+     * @param pos the pos of where the element is
      * @return the value associated with this position
      */
     T getElement(Point pos);
 
     /**
      * 
-     * @param genericMap
+     * @param genericMap the new map ready to be set
      */
     void setGenericMap(Map<Point, T> genericMap);
 
@@ -51,8 +51,8 @@ public interface Grid<T> {
 
     /**
      * 
-     * @param pos
-     * @param value
+     * @param pos the key of the map
+     * @param value the value of the map to be set
      */
     void setElement(Point pos, T value);
 

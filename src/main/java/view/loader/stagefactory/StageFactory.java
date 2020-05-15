@@ -11,8 +11,8 @@ public class StageFactory {
 
     /**
      * {@inheritDoc}
-     * @return
-     * @throws IOException
+     * @return new stage
+     * @throws IOException if loader can't load new windows
      */
     public final StageLoader wizardLoader() throws IOException {
         return new StageLoader() {

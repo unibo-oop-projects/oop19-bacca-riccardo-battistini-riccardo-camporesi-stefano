@@ -41,7 +41,7 @@ public class StandardDriverBehaviour extends AbstractDriverBehaviour implements 
     }
 
     /**
-     * @param object
+     * @param object the object updated from the observer
      */
     @Override
     public final void update(final Object object) {

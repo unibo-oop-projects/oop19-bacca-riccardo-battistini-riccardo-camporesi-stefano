@@ -63,7 +63,7 @@ public class ControllerMediator implements IMediateControllers {
      * this method is called from wizard controller,and tells controlPanel to
      * confirm some parameters.
      *
-     * @param controller
+     * @param controller the wizard controller instance
      */
     public final void controlPanelControllerConfirmedWizardParameters(final ChoiceController controller) {
         this.controlPanelController.confirmWizardParameters(controller);

@@ -35,8 +35,8 @@ public final class ChoiceController implements Initializable {
     }
 
     /**
-     * @param location
-     * @param resources
+     * @param location the fxml location
+     * @param resources the resources
      */
     @Override
     public void initialize(final URL location, final ResourceBundle resources) {
