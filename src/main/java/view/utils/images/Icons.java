@@ -9,17 +9,17 @@ public enum Icons {
     /**
      * 64x64 pixels icon.
      */
-    ICON_64("/icons/icon_64.png");
+    ICON_64("/icons/icon_64.png"),
 
     /**
      * 32x32 pixels icon.
      */
-    /*ICON_32("icons/icon_32.png"),*/
+    ICON_32("/icons/icon_32.png"),
 
     /**
      * 16x16 pixels icon.
      */
-    /*ICON_16("icons/icon_16.png");*/
+    ICON_16("/icons/icon_16.png");
 
     private final String path;
 
@@ -29,10 +29,10 @@ public enum Icons {
 
     /**
      * Returns the path for the icon stored on the disk.
-     * 
+     *
      * @return the path.
      */
     public String getPath() {
-        return IMAGE_PATH + this.path;
+        return IMAGE_PATH + path;
     }
 }
