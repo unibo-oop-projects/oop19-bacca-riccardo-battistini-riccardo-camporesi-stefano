@@ -18,8 +18,8 @@ public final class GridImpl<T> implements Grid<T> {
 
     /**
      *
-     * @param rows
-     * @param columns
+     * @param rows the number of rows
+     * @param columns the number of columns
      */
     public GridImpl(final int rows, final int columns) {
         this.rows = rows;
@@ -60,7 +60,7 @@ public final class GridImpl<T> implements Grid<T> {
 
     /**
      * @return the element in the genericMap at the specified position
-     * @param pos
+     * @param pos the key of the associated value to be returned
      */
     @Override
     public T getElement(final Point pos) {

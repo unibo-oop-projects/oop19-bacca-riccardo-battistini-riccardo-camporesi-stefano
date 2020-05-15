@@ -33,8 +33,8 @@ public final class TurningLeft {
     }
 
     /**
-     * @param sense
-     * @param destination
+     * @param sense the sense of the passed vehicle
+     * @param destination the destination of the vehicle
      * @return true if the vehicle, at the intersection will have to turn left
      */
     public boolean turnLeft(final DirOfMovement sense, final Point destination) {
@@ -69,9 +69,9 @@ public final class TurningLeft {
     }
 
     /**
-     * @param vehicle
-     * @param set
-     * @param crossRoad
+     * @param vehicle the vehicle selected
+     * @param set the set of vehicles
+     * @param crossRoad the position of the intersection into the simulation
      * @return true if the vehicle can turn left because it is at the intersection,
      *         false either
      */

@@ -1,9 +1,11 @@
-
 package view.controllers;
 
 import java.awt.Desktop;
-import java.io.File;
 import java.io.IOException;
+import java.io.InputStream;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.nio.file.StandardCopyOption;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -25,15 +27,15 @@ public class MenuBarController {
     private static final Logger LOGGER = LoggerFactory.getLogger(UpdateViewStrategyImpl.class);
 
     /**
-     * @throws IOException
-     * @sets the configuration file selected by the user
+     * @throws IOException if controlPanelController does not load wizard.
+     * sets the configuration file selected by the user
      */
     public void openFile() throws IOException {
         ControllerMediator.getInstance().controlPanelControllerOperateOn();
     }
 
     /**
-     * @exit the simulation
+     * exit the simulation.
      */
     @FXML
     public void quit() {
@@ -47,19 +49,15 @@ public class MenuBarController {
 
     /**
      * to open the application manual.
+     * @throws IOException 
      */
-    public void openManual() {
-        if (Desktop.isDesktopSupported()) {
-            try {
-                final File myFile = new File(ClassLoader.getSystemResource("/user_manual.pdf").getPath());
-                Desktop.getDesktop().open(myFile);
-            } catch (final IOException ex) {
-                LOGGER.error("pdf opener isn't specified", new IOException());
-            }
-        }
+    public void openManual() throws IOException {
+        final StageManager manager = new StageManager();
+        manager.getScenefactory().manualLoader().load();
     }
 
     /**
+     * @throws IOException if does not load.
      * to open about documents.
      *
      * @throws IOException

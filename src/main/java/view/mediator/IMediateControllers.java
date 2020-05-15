@@ -12,19 +12,19 @@ public interface IMediateControllers {
 
     /**
      *
-     * @param controller
+     * @param controller new menu bar controller
      */
     void registerMenuBarController(MenuBarController controller);
 
     /**
      *
-     * @param controller
+     * @param controller new control panel controller
      */
     void registerControlPanelController(ControlPanelController controller);
 
     /**
     *
-    * @param controller
+    * @param controller new UIcontroller
     */
    void registerUIController(UIController controller);
 
@@ -35,18 +35,19 @@ public interface IMediateControllers {
 
     /**
      * To do something on control panel controller.
+     * @throws IOException if controlPanelController does not load correctly wizard
      */
     void controlPanelControllerOperateOn() throws IOException;
 
     /**
      * Used by UIController to set ViewParam instance on ControlPanelController.
-     * @param viewParam
+     * @param viewParam the parameters to be set
      */
     void controlPanelSetViewParam(ViewParameters viewParam);
 
     /**
      * Used by Wizard controller to confirm and send parameters to Control Panel Controller.
-     * @param controller
+     * @param controller the wizard controller instance
      */
     void controlPanelControllerConfirmedWizardParameters(ChoiceController controller);
 

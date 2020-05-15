@@ -28,7 +28,7 @@ public class Update implements Consumer<Set<Vehicle>> {
 
     /**
      * To set current scenario instance.
-     * @param scenario
+     * @param scenario the scenario instance to be set
      */
     public final void setScenario(final ScenarioImpl scenario) {
         this.scenario = scenario;

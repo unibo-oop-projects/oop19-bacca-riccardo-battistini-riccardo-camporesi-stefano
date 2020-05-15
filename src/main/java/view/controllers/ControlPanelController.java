@@ -73,7 +73,7 @@ public class ControlPanelController {
     }
 
     /**
-     * @sets the values of all the different sliders
+     * sets the values of all the different sliders.
      */
     @FXML
     public void setFromNorth() {
@@ -118,7 +118,7 @@ public class ControlPanelController {
     }
 
     /**
-     * @resets all the parameters about the simulation
+     * resets all the parameters about the simulation.
      */
     public void resetParameters() {
         this.values.entrySet().stream().filter(x -> x.getKey().equals(ControllerVariablesNames.MAXVEL))
@@ -137,14 +137,14 @@ public class ControlPanelController {
     }
 
     /**
-     * @resets wizard parameters
+     * resets wizard parameters.
      */
     private void resetWizard() {
         this.values.compute(ControllerVariablesNames.NLANES, (key, val) -> val = (double) 0);
     }
 
     /**
-     * @resets completely the simulation
+     * resets completely the simulation.
      */
     public void resetAll() {
         simulationInitialized = false;

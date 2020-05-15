@@ -19,10 +19,10 @@ public class DriverSight {
     /**
      * To calculate vehicle's distance from the vehicle in front.
      * To calculate if the vehicle at the intersection will have to turn left, and see if he can turn left.
-     * @param vehicle
-     * @param set
-     * @param crossRoad
-     * @param turn
+     * @param vehicle the selected vehicle
+     * @param set the vehicle's set
+     * @param crossRoad the position of the cross road into the simulation
+     * @param turn turn left instance
      * @return vehicle's distance from the vehicle in front
      */
     public final Optional<Integer> getObstacle(final Vehicle vehicle, final Set<Vehicle> set, final Point crossRoad, final TurningLeft turn) {
@@ -106,8 +106,8 @@ public class DriverSight {
 
     /**
      * 
-     * @param vehicle
-     * @param trafficLights
+     * @param vehicle the selected vehicle
+     * @param trafficLights all the traffic lights of the simulation
      * @return map composed by traffic light phase and distance, based on what the vehicle can see.
      */
     public final Map<Phases, Optional<Integer>> getTrafficLightObstacle(final Vehicle vehicle, final Set<TrafficLight> trafficLights) {
