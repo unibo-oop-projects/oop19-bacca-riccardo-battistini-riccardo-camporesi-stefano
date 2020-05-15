@@ -24,9 +24,12 @@ public class UpdateTrafficLightTest {
     private PhaseManager<Phases> phMan;
     private List<TrafficLight> trafficLights;
 
-    private final TrafficLight tr1 = TrafficLightImpl.createTrafficLight(Point.of(1, 2), DirOfMovement.EAST_WEST, Phases.GREEN);
-    private final TrafficLight tr2 = TrafficLightImpl.createTrafficLight(Point.of(1, 2), DirOfMovement.EAST_WEST, Phases.RED);
-    private final TrafficLight tr3 = TrafficLightImpl.createTrafficLight(Point.of(1, 2), DirOfMovement.EAST_WEST, Phases.GREEN);
+    private final TrafficLight tr1 = TrafficLightImpl.createTrafficLight(Point.of(1, 2), DirOfMovement.EAST_WEST,
+            Phases.GREEN);
+    private final TrafficLight tr2 = TrafficLightImpl.createTrafficLight(Point.of(1, 2), DirOfMovement.EAST_WEST,
+            Phases.RED);
+    private final TrafficLight tr3 = TrafficLightImpl.createTrafficLight(Point.of(1, 2), DirOfMovement.EAST_WEST,
+            Phases.GREEN);
 
     @BeforeEach
     public final void initialize() {
@@ -53,10 +56,12 @@ public class UpdateTrafficLightTest {
 
     @Test
     public void testSinglePhaseChange() {
-        /*System.out.println(phMan.getPhaseQueue());
-        System.out.println(phMan.getCurrentPhase());
-        System.out.println(tr1.getPhases());
-        System.out.println(tr1.getCurrentPhase());*/
+        /*
+         * System.out.println(phMan.getPhaseQueue());
+         * System.out.println(phMan.getCurrentPhase());
+         * System.out.println(tr1.getPhases());
+         * System.out.println(tr1.getCurrentPhase());
+         */
 
         for (int i = 0; i < 3; i++) {
             phMan.update();
