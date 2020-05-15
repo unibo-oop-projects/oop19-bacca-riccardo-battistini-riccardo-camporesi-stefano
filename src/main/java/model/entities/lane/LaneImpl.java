@@ -11,9 +11,9 @@ import constraints.CellConstraints;
 import model.environment.grid.Grid;
 
 /**
- * this class employs a fluent interface, it means every method
- *returns an instance of the class itself that you are trying to modify.
- * 
+ * this class employs a fluent interface, it means every method returns an
+ * instance of the class itself that you are trying to modify.
+ *
  */
 public class LaneImpl implements Lane {
 
@@ -27,20 +27,20 @@ public class LaneImpl implements Lane {
 
     /**
      *
-     * @param start Point of the lane
-     * @param end Point of the lane
-     * @param grid of the scenario
+     * @param start       Point of the lane
+     * @param end         Point of the lane
+     * @param grid        of the scenario
      * @param lanesNumber number of the lane on the road
-     * 
+     *
      */
     public LaneImpl(final Point start, final Point end, final Grid<Cell> grid, final int lanesNumber) {
         this.start = start;
         this.end = end;
         this.lanesNumber = lanesNumber;
         this.grid = grid;
-        this.lane = new SimpleDirectedWeightedGraph<>(DefaultWeightedEdge.class);
-        this.findSense();
-        this.createLane();
+        lane = new SimpleDirectedWeightedGraph<>(DefaultWeightedEdge.class);
+        findSense();
+        createLane();
     }
 
     /**
@@ -49,11 +49,11 @@ public class LaneImpl implements Lane {
      */
     private void findSense() {
 
-        if (this.start.getX() == this.end.getX()) {
-            this.sense = this.start.getY() < this.end.getY() ? DirOfMovement.SOUTH_NORTH : DirOfMovement.NORTH_SOUTH;
+        if (start.getX() == end.getX()) {
+            sense = start.getY() < end.getY() ? DirOfMovement.SOUTH_NORTH : DirOfMovement.NORTH_SOUTH;
         }
-        if (this.start.getY() == this.end.getY()) {
-            this.sense = this.start.getX() < this.end.getX() ? DirOfMovement.WEST_EAST : DirOfMovement.EAST_WEST;
+        if (start.getY() == end.getY()) {
+            sense = start.getX() < end.getX() ? DirOfMovement.WEST_EAST : DirOfMovement.EAST_WEST;
         }
 
     }
@@ -63,8 +63,8 @@ public class LaneImpl implements Lane {
      */
     private Lane setStartEnd() {
 
-        this.grid.getElement(this.start).setType(CellConstraints.START);
-        this.grid.getElement(this.end).setType(CellConstraints.END);
+        grid.getElement(start).setType(CellConstraints.START);
+        grid.getElement(end).setType(CellConstraints.END);
         return this;
     }
 
@@ -73,27 +73,37 @@ public class LaneImpl implements Lane {
      */
     private Lane setCrossroad() {
 
-        if (this.sense.equals(DirOfMovement.EAST_WEST) || this.sense.equals(DirOfMovement.WEST_EAST)) {
+        if (sense.equals(DirOfMovement.EAST_WEST) || sense.equals(DirOfMovement.WEST_EAST)) {
             switch (lanesNumber) {
 
-            case 1: this.grid.getElement(Point.of((int) Math.ceil((double) GridConstraints.GRID_HEIGHT / (2)), this.start.getY())).setType(CellConstraints.CROSSROAD);
-            break;
+            case 1:
+                grid.getElement(Point.of((int) Math.ceil((double) GridConstraints.GRID_HEIGHT / (2)), start.getY()))
+                        .setType(CellConstraints.CROSSROAD);
+                break;
 
-            case 2: this.grid.getElement(Point.of((int) Math.ceil((double) GridConstraints.GRID_HEIGHT / (2)), this.start.getY())).setType(CellConstraints.CROSSROAD);
-                    this.grid.getElement(Point.of((int) Math.ceil((double) GridConstraints.GRID_HEIGHT / (2)) + 1, this.start.getY())).setType(CellConstraints.CROSSROAD);
-                    break;
-            default : 
-                    break;
+            case 2:
+                grid.getElement(Point.of((int) Math.ceil((double) GridConstraints.GRID_HEIGHT / (2)), start.getY()))
+                        .setType(CellConstraints.CROSSROAD);
+                grid.getElement(Point.of((int) Math.ceil((double) GridConstraints.GRID_HEIGHT / (2)) + 1, start.getY()))
+                        .setType(CellConstraints.CROSSROAD);
+                break;
+            default:
+                break;
             }
         } else {
             switch (lanesNumber) {
-            case 1: this.grid.getElement(Point.of(this.start.getX(), (int) Math.ceil((double) GridConstraints.GRID_WIDTH / (2)))).setType(CellConstraints.CROSSROAD);
-                    break;
-            case 2: this.grid.getElement(Point.of(this.start.getX(), (int) Math.ceil((double) GridConstraints.GRID_WIDTH / (2)))).setType(CellConstraints.CROSSROAD);
-                    this.grid.getElement(Point.of(this.start.getX(), (int) Math.ceil((double) GridConstraints.GRID_WIDTH / (2)) + 1)).setType(CellConstraints.CROSSROAD);
-                    break;
+            case 1:
+                grid.getElement(Point.of(start.getX(), (int) Math.ceil((double) GridConstraints.GRID_WIDTH / (2))))
+                        .setType(CellConstraints.CROSSROAD);
+                break;
+            case 2:
+                grid.getElement(Point.of(start.getX(), (int) Math.ceil((double) GridConstraints.GRID_WIDTH / (2))))
+                        .setType(CellConstraints.CROSSROAD);
+                grid.getElement(Point.of(start.getX(), (int) Math.ceil((double) GridConstraints.GRID_WIDTH / (2)) + 1))
+                        .setType(CellConstraints.CROSSROAD);
+                break;
             default:
-                    break;
+                break;
             }
         }
         return this;
@@ -107,12 +117,12 @@ public class LaneImpl implements Lane {
         int x;
         int y;
 
-        if (this.sense.equals(DirOfMovement.EAST_WEST) || this.sense.equals(DirOfMovement.WEST_EAST)) {
-            x = this.start.getX();
-            y = this.end.getX();
+        if (sense.equals(DirOfMovement.EAST_WEST) || sense.equals(DirOfMovement.WEST_EAST)) {
+            x = start.getX();
+            y = end.getX();
         } else {
-            x = this.start.getY();
-            y = this.end.getY();
+            x = start.getY();
+            y = end.getY();
         }
         return Point.of(x, y);
     }
@@ -121,23 +131,23 @@ public class LaneImpl implements Lane {
      * create vertices of the graph.
      */
     private void createVertices() {
-        final Point p = this.setParameters();
+        final Point p = setParameters();
 
         for (int i = p.getX(); i <= p.getY(); i++) {
-            if (this.sense.equals(DirOfMovement.WEST_EAST)) {
-                this.lane.addVertex(this.grid.getElement(Point.of(i, this.end.getY())));
+            if (sense.equals(DirOfMovement.WEST_EAST)) {
+                lane.addVertex(grid.getElement(Point.of(i, end.getY())));
             }
-            if (this.sense.equals(DirOfMovement.SOUTH_NORTH)) {
-                this.lane.addVertex(this.grid.getElement(Point.of(this.end.getX(), i)));
+            if (sense.equals(DirOfMovement.SOUTH_NORTH)) {
+                lane.addVertex(grid.getElement(Point.of(end.getX(), i)));
             }
         }
 
         for (int i = p.getX(); i >= p.getY(); i--) {
-            if (this.sense.equals(DirOfMovement.EAST_WEST)) {
-                this.lane.addVertex(this.grid.getElement(Point.of(i, this.end.getY())));
+            if (sense.equals(DirOfMovement.EAST_WEST)) {
+                lane.addVertex(grid.getElement(Point.of(i, end.getY())));
             }
-            if (this.sense.equals(DirOfMovement.NORTH_SOUTH)) {
-                this.lane.addVertex(this.grid.getElement(Point.of(this.end.getX(), i)));
+            if (sense.equals(DirOfMovement.NORTH_SOUTH)) {
+                lane.addVertex(grid.getElement(Point.of(end.getX(), i)));
             }
         }
     }
@@ -146,37 +156,33 @@ public class LaneImpl implements Lane {
      * create edges of the graph.
      */
     private void createEdges() {
-        final Point p = this.setParameters();
+        final Point p = setParameters();
 
         for (int i = p.getX(); i < p.getY(); i++) {
-            if (this.sense.equals(DirOfMovement.WEST_EAST)) {
+            if (sense.equals(DirOfMovement.WEST_EAST)) {
 
                 final DefaultWeightedEdge d = new DefaultWeightedEdge();
-                this.lane.addEdge(this.grid.getElement(Point.of(i, this.end.getY())),
-                        this.grid.getElement(Point.of(i + 1, this.end.getY())), d);
-                this.lane.setEdgeWeight(d, WEIGHT);
+                lane.addEdge(grid.getElement(Point.of(i, end.getY())), grid.getElement(Point.of(i + 1, end.getY())), d);
+                lane.setEdgeWeight(d, WEIGHT);
             }
-            if (this.sense.equals(DirOfMovement.SOUTH_NORTH)) {
+            if (sense.equals(DirOfMovement.SOUTH_NORTH)) {
 
                 final DefaultWeightedEdge d = new DefaultWeightedEdge();
-                this.lane.addEdge(this.grid.getElement(Point.of(this.end.getX(), i)),
-                        this.grid.getElement(Point.of(this.end.getX(), i + 1)), d);
-                this.lane.setEdgeWeight(d, WEIGHT);
+                lane.addEdge(grid.getElement(Point.of(end.getX(), i)), grid.getElement(Point.of(end.getX(), i + 1)), d);
+                lane.setEdgeWeight(d, WEIGHT);
             }
         }
 
         for (int i = p.getX(); i > p.getY(); i--) {
-            if (this.sense.equals(DirOfMovement.EAST_WEST)) {
+            if (sense.equals(DirOfMovement.EAST_WEST)) {
                 final DefaultWeightedEdge d = new DefaultWeightedEdge();
-                this.lane.addEdge(this.grid.getElement(Point.of(i, this.end.getY())),
-                        this.grid.getElement(Point.of(i - 1, this.end.getY())), d);
-                this.lane.setEdgeWeight(d, WEIGHT);
+                lane.addEdge(grid.getElement(Point.of(i, end.getY())), grid.getElement(Point.of(i - 1, end.getY())), d);
+                lane.setEdgeWeight(d, WEIGHT);
             }
-            if (this.sense.equals(DirOfMovement.NORTH_SOUTH)) {
+            if (sense.equals(DirOfMovement.NORTH_SOUTH)) {
                 final DefaultWeightedEdge d = new DefaultWeightedEdge();
-                this.lane.addEdge(this.grid.getElement(Point.of(this.end.getX(), i)),
-                        this.grid.getElement(Point.of(this.end.getX(), i - 1)), d);
-                this.lane.setEdgeWeight(d, WEIGHT);
+                lane.addEdge(grid.getElement(Point.of(end.getX(), i)), grid.getElement(Point.of(end.getX(), i - 1)), d);
+                lane.setEdgeWeight(d, WEIGHT);
             }
         }
     }
@@ -185,11 +191,10 @@ public class LaneImpl implements Lane {
      * create the lane.
      */
     private void createLane() {
-        this.setCrossroad();
-        this.setStartEnd();
-        System.out.println(grid.getGenericMap());
-        this.createVertices();
-        this.createEdges();
+        setCrossroad();
+        setStartEnd();
+        createVertices();
+        createEdges();
     }
 
     /**
@@ -197,7 +202,7 @@ public class LaneImpl implements Lane {
      */
     @Override
     public DirOfMovement getSense() {
-        return this.sense;
+        return sense;
     }
 
     /**
@@ -205,7 +210,7 @@ public class LaneImpl implements Lane {
      */
     @Override
     public SimpleDirectedWeightedGraph<Cell, DefaultWeightedEdge> getLane() {
-        return this.lane;
+        return lane;
     }
 
     /**
@@ -213,7 +218,7 @@ public class LaneImpl implements Lane {
      */
     @Override
     public Point getStart() {
-        return this.start;
+        return start;
     }
 
     /**
@@ -221,8 +226,7 @@ public class LaneImpl implements Lane {
      */
     @Override
     public Point getEnd() {
-        return this.end;
+        return end;
     }
-
 
 }

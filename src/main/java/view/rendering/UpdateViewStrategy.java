@@ -16,7 +16,7 @@ public interface UpdateViewStrategy {
 
     /**
      * Creates a background image based on the scenario parameters.
-     * 
+     *
      * @param cellGrid
      */
     void createBackground(Grid<Cell> cellGrid);
@@ -28,16 +28,16 @@ public interface UpdateViewStrategy {
 
     /**
      * Creates a set of frames with the updated position of each vehicle.
-     * 
+     *
      * @param vehicles
-     * @param trafficLights 
+     * @param trafficLights
      */
     void composeFrame(Set<Vehicle> vehicles, Set<TrafficLight> trafficLights);
 
     /**
-     * Updates a list of TextField with information related to the TrafficLights of
-     * the scenario.
-     * 
+     * Updates a TextField with information related to the traffic lights of the
+     * scenario.
+     *
      * @param phMan
      * @return A string that represent the remaining time before a new phase change
      *         lights
@@ -45,9 +45,8 @@ public interface UpdateViewStrategy {
     String updateTrafficLightWidget(PhaseManager<Phases> phMan);
 
     /**
-     * Updates a list of TextField with information related to the Vehicles of the
-     * scenario.
-     * 
+     * Updates a TextField with information related to the vehicles of the scenario.
+     *
      * @param vehicles
      * @return A string that represent the current number of idle vehicles
      */

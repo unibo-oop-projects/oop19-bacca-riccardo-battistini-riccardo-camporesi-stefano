@@ -72,12 +72,10 @@ public class StandardDriverBehaviour extends AbstractDriverBehaviour implements 
             final Map<Phases, Optional<Integer>> distFromTrafficLight = sight.getTrafficLightObstacle(v, trafficLights);
             if (distFromObstacle.isPresent() && !isPresent(distFromTrafficLight)
                     || distFromObstacle.isPresent() && isPresent(distFromTrafficLight)) {
-                // System.out.println("1");
                 v.setVelocity((distFromObstacle.get() <= v.getVelocity()) ? distFromObstacle.get()
                         : Math.min(v.getVelocity() + CONST_ACCELERATION, v.getMaxVel()));
 
             } else if (distFromObstacle.isEmpty() && isPresent(distFromTrafficLight)) {
-                System.out.println("2");
                 if (getTrafficLightStatus(distFromTrafficLight).equals(Phases.RED)
                         || getTrafficLightStatus(distFromTrafficLight).equals(Phases.YELLOW)) {
                     v.setVelocity(getTrafficLightDistance(distFromTrafficLight).get() <= v.getVelocity()
@@ -87,7 +85,6 @@ public class StandardDriverBehaviour extends AbstractDriverBehaviour implements 
                     v.setVelocity(Math.min(v.getVelocity() + CONST_ACCELERATION, v.getMaxVel()));
                 }
             } else { // there aren't obstacles in front of the vehicle
-                // System.out.println("3");
                 v.setVelocity(Math.min(v.getVelocity() + CONST_ACCELERATION, v.getMaxVel()));
             }
             if (v.getVelocity() == 0) {
@@ -95,7 +92,6 @@ public class StandardDriverBehaviour extends AbstractDriverBehaviour implements 
             } else {
                 v.setStatus(Status.RUNNING);
             }
-            System.out.println("velocità: " + v.getVelocity());
         }
         setUpdater.accept(getVehicles());
     }

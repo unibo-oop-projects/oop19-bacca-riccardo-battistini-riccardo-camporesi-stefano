@@ -46,38 +46,37 @@ public class ScenarioImpl implements Scenario {
     private PhaseManager<Phases> phMan;
 
     public ScenarioImpl() {
-        this.carPaths = new HashMap<>();
-        this.roads = new HashSet<>();
-        this.vehicles = new HashSet<>();
-        this.mergedLane = new SimpleDirectedWeightedGraph<>(DefaultWeightedEdge.class);
-        this.carPaths = new HashMap<>();
-        this.factory = new EntityFactoryImpl();
-        this.trafficLights = new HashSet<>();
+        carPaths = new HashMap<>();
+        roads = new HashSet<>();
+        vehicles = new HashSet<>();
+        mergedLane = new SimpleDirectedWeightedGraph<>(DefaultWeightedEdge.class);
+        carPaths = new HashMap<>();
+        factory = new EntityFactoryImpl();
+        trafficLights = new HashSet<>();
     }
 
     @Override
     public final void createEntities() {
-        this.factory.check();
-        this.grid = this.factory.createGrid(GRID_WIDTH, GRID_HEIGHT);
-        this.roads = this.factory.createRoads(this.infoScenario.getRoads(), this.grid);
-        this.mergedLane = this.factory.createGraph(this.roads);
-        this.vehicles = this.factory.createVehicles(this.infoScenario.getVehicles(), this.roads);
-        this.vehicles
-            .forEach(vehicle -> this.factory.setVehiclesPath(vehicle, this.carPaths, this.mergedLane, this.grid));
-        this.setTrafficLights(this.factory.createTrafficLights(this.infoScenario.getRoads(), this.grid));
-        this.phMan = this.factory.createPhaseManager(this.trafficLights, infoScenario.getTrafficLight());
-        this.database.modifyScenarioInstance(this);
-        this.vehicleQueue.attachToLane();
+        factory.check();
+        grid = factory.createGrid(GRID_WIDTH, GRID_HEIGHT);
+        roads = factory.createRoads(infoScenario.getRoads(), grid);
+        mergedLane = factory.createGraph(roads);
+        vehicles = factory.createVehicles(infoScenario.getVehicles(), roads);
+        vehicles.forEach(vehicle -> factory.setVehiclesPath(vehicle, carPaths, mergedLane, grid));
+        setTrafficLights(factory.createTrafficLights(infoScenario.getRoads(), grid));
+        phMan = factory.createPhaseManager(trafficLights, infoScenario.getTrafficLight());
+        database.modifyScenarioInstance(this);
+        vehicleQueue.attachToLane();
     }
 
     @Override
     public final void createRulesDatabase() {
-        this.database = new RulesDatabase();
-        this.vehicleQueue = new VehicleQueueImpl();
-        this.sight = new DriverSight();
-        this.behaviour = new StandardDriverBehaviour(this.sight); // qui va passato anche un set di trafficlight
-        this.database.register(this.behaviour);
-        this.database.register(this.vehicleQueue);
+        database = new RulesDatabase();
+        vehicleQueue = new VehicleQueueImpl();
+        sight = new DriverSight();
+        behaviour = new StandardDriverBehaviour(sight); // qui va passato anche un set di trafficlight
+        database.register(behaviour);
+        database.register(vehicleQueue);
     }
 
     /**
@@ -93,7 +92,7 @@ public class ScenarioImpl implements Scenario {
      */
     @Override
     public RulesDatabase getDatabase() {
-        return this.database;
+        return database;
     }
 
     /**
@@ -101,7 +100,7 @@ public class ScenarioImpl implements Scenario {
      */
     @Override
     public StandardDriverBehaviour getBehaviour() {
-        return this.behaviour;
+        return behaviour;
     }
 
     /**
@@ -109,7 +108,7 @@ public class ScenarioImpl implements Scenario {
      */
     @Override
     public Set<Vehicle> getVehicles() {
-        return this.vehicles;
+        return vehicles;
     }
 
     /**
@@ -118,7 +117,7 @@ public class ScenarioImpl implements Scenario {
     @Override
     public void setVehicles(final Set<Vehicle> vehicles) {
         this.vehicles = vehicles;
-        this.database.modifyScenarioInstance(this);
+        database.modifyScenarioInstance(this);
     }
 
     /**
@@ -126,7 +125,7 @@ public class ScenarioImpl implements Scenario {
      */
     @Override
     public Map<Set<Vehicle>, LinkedList<Point>> getCarPaths() {
-        return this.carPaths;
+        return carPaths;
     }
 
     /**
@@ -134,7 +133,7 @@ public class ScenarioImpl implements Scenario {
      */
     @Override
     public Set<TrafficLight> getTrafficLights() {
-        return this.trafficLights;
+        return trafficLights;
     }
 
     /**
@@ -150,16 +149,16 @@ public class ScenarioImpl implements Scenario {
      */
     @Override
     public void update() {
-        vehicleQueue.update();
         vehicleQueue.flush();
-        this.phMan.update();
-        this.database.modifyScenarioInstance(this);
-        this.behaviour.roadSight();
+        vehicleQueue.update();
+        phMan.update();
+        database.modifyScenarioInstance(this);
+        behaviour.roadSight();
     }
 
     @Override
     public final Point getCrossRoad() {
-        return this.factory.findCrossRoad(this.grid);
+        return factory.findCrossRoad(grid);
     }
 
     /**
@@ -168,7 +167,7 @@ public class ScenarioImpl implements Scenario {
     @Override
     public ScenarioStatus getStatus() {
 
-        return this.status;
+        return status;
     }
 
     /**
@@ -184,7 +183,7 @@ public class ScenarioImpl implements Scenario {
      */
     @Override
     public void initializeScenario() {
-        this.setStatus(ScenarioStatus.SETUP);
+        setStatus(ScenarioStatus.SETUP);
     }
 
     /**
@@ -192,14 +191,14 @@ public class ScenarioImpl implements Scenario {
      */
     @Override
     public Grid<Cell> getGrid() {
-        return this.grid;
+        return grid;
     }
 
     /**
      * @return the factory
      */
     public EntityFactory getFactory() {
-        return this.factory;
+        return factory;
     }
 
     /**

@@ -62,7 +62,7 @@ class DriverSightTests {
 
         vehicles.addAll(List.of(
                 new VehicleBuilder().setVelocity(MIN_VELOCITY + 1).setAreaOfControl(AREA_OF_CONTROL)
-                        .setSense(DirOfMovement.WEST_EAST).setDeparture(0, GRIDMIDHEIGTH)
+                        .setSense(DirOfMovement.WEST_EAST).setDeparture(1, GRIDMIDHEIGTH)
                         .setDestination(GRIDMAXLENGHT, GRIDMIDHEIGTH).build(),
 
                 new VehicleBuilder().setVelocity(MIN_VELOCITY + 1).setAreaOfControl(AREA_OF_CONTROL)
@@ -89,8 +89,9 @@ class DriverSightTests {
      */
     @Test
     public void testDriverSightVehiclesDistance() {
-        final int expected = 2;
-        final Optional<Integer> opt = sight.getObstacle(vehicles.stream().findFirst().get(), vehicles,
+        final int expected = 1;
+        final Optional<Integer> opt = sight.getObstacle(
+                vehicles.stream().filter(x -> x.getDeparture().getX() == 1).findFirst().get(), vehicles,
                 Point.of(INTERSECTION, INTERSECTION), turn);
         assertEquals(expected, opt.get());
     }

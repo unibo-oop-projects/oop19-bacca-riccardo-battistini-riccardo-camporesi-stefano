@@ -12,10 +12,12 @@ import constraints.DirOfMovement;
 import constraints.TrafficLightConstraints;
 import controller.data.RoadData;
 import controller.data.ScenarioData;
+import controller.data.TrafficLightData;
 import controller.data.VehicleGroupData;
 import model.Scenario;
 import model.ScenarioImpl;
 import model.entities.trafficlight.TrafficLight;
+import static constraints.TrafficLightConstraints.DEFAULT_PHASE_DURATION;
 
 /**
  * contains test about entities behavior. more specifically about: moving
@@ -29,6 +31,7 @@ class DriverBehaviourTest {
     private static final int MAXVEL = 7;
     private Set<RoadData> roads;
     private Set<VehicleGroupData> vehicles;
+    private TrafficLightData trafficLights;
 
     /**
      * Initialize tests.
@@ -37,6 +40,9 @@ class DriverBehaviourTest {
     public final void initialize() {
         scen = new ScenarioImpl();
         data = new ScenarioData();
+
+        trafficLights = new TrafficLightData(DEFAULT_PHASE_DURATION);
+        trafficLights.setPhasesList();
 
         roads = new HashSet<RoadData>();
         final RoadData road = new RoadData("nord_sud", 2, DirOfMovement.NORTH_SOUTH);
@@ -50,6 +56,7 @@ class DriverBehaviourTest {
         vehicles.add(vehicle);
         vehicles.add(vehicle2);
 
+        data.setTrafficLight(trafficLights);
         data.setRoads(roads);
         data.setVehicles(vehicles);
 
@@ -70,9 +77,11 @@ class DriverBehaviourTest {
          */
         final int expectedTrafficLightGreen = 0;
         long actualGreenLights = 0;
+        // System.out.println(scen.getPhaseManager().getCurrentPhase());
         for (int i = 0; i < TrafficLightConstraints.DEFAULT_PHASE_DURATION; i++) {
             scen.getTrafficLights().forEach(x -> x.updatePhase());
         }
+        // System.out.println(scen.getPhaseManager().getCurrentPhase());
         actualGreenLights = scen.getTrafficLights().stream()
                 .filter(x -> x.getCurrentPhase().equals(TrafficLight.Phases.GREEN)).count();
         assertEquals(expectedTrafficLightGreen, actualGreenLights);
@@ -91,7 +100,7 @@ class DriverBehaviourTest {
         /**
          * tests that traffic light will change color (status) when time is spent.
          */
-        final int expectedTrafficLightRed = 0;
+        final int expectedTrafficLightRed = 2;
         long actualRedLights = 0;
         for (int i = 0; i < TrafficLightConstraints.DEFAULT_PHASE_DURATION; i++) {
             scen.getTrafficLights().forEach(x -> x.updatePhase());
@@ -121,7 +130,7 @@ class DriverBehaviourTest {
         for (int i = 0; i < 100; i++) {
             scen.getBehaviour().roadSight();
         }
-        final int actualCarsExpected = 0;
+        final int actualCarsExpected = 2;
         final Long actualCarsWithVel = scen.getVehicles().stream().filter(x -> x.getVelocity() == 0).count();
         assertEquals(actualCarsExpected, actualCarsWithVel);
 
