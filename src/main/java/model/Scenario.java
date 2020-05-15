@@ -5,7 +5,9 @@ import java.util.Map;
 import java.util.Set;
 
 import controller.data.ScenarioData;
+import model.entities.trafficlight.PhaseManager;
 import model.entities.trafficlight.TrafficLight;
+import model.entities.trafficlight.TrafficLight.Phases;
 import model.entities.vehicle.Vehicle;
 import model.environment.Point;
 import model.environment.cell.Cell;
@@ -23,7 +25,7 @@ public interface Scenario {
 
     RulesDatabase getDatabase();
 
-    void update(double deltaTime);
+    void update();
 
     StandardDriverBehaviour getBehaviour();
 
@@ -46,4 +48,6 @@ public interface Scenario {
     void initializeScenario();
 
     Grid<Cell> getGrid();
+
+    PhaseManager<Phases> getPhaseManager();
 }

@@ -22,8 +22,12 @@
                     </StackPane>
                     <AnchorPane prefHeight="739.0" prefWidth="220.0">
                        <children>
-                          <Label alignment="CENTER" contentDisplay="CENTER" layoutX="65.0" layoutY="31.0" text="Elapsed Ticks" />
-                          <TextField editable="false" layoutX="24.0" layoutY="62.0" promptText="0" />
+                          <Label alignment="CENTER" contentDisplay="CENTER" layoutX="65.0" layoutY="31.0" text="Elapsed ticks" />
+                          <TextField fx:id = "elapsedTime" editable="false" layoutX="24.0" layoutY="62.0" promptText="0" />
+                        <Label alignment="CENTER" contentDisplay="CENTER" layoutX="65.0" layoutY="151.0" text="Idle vehicles" />
+                        <TextField fx:id = "currentIdleVehicles" editable="false" layoutX="24.0" layoutY="182.0" promptText="0" />
+                        <Label alignment="CENTER" contentDisplay="CENTER" layoutX="38.0" layoutY="271.0" text="Time until next phase" />
+                        <TextField fx:id = "phaseDuration" editable="false" layoutX="24.0" layoutY="302.0" promptText="0" />
                        </children>
                     </AnchorPane>
                  </children>

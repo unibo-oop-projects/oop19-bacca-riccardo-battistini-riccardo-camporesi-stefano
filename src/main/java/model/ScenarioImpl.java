@@ -18,6 +18,7 @@ import view.ViewImpl;
 import model.entities.road.Road;
 import model.entities.trafficlight.PhaseManager;
 import model.entities.trafficlight.TrafficLight;
+import model.entities.trafficlight.TrafficLight.Phases;
 import model.entities.vehicle.Vehicle;
 import model.environment.Point;
 import model.environment.cell.Cell;
@@ -42,7 +43,7 @@ public class ScenarioImpl implements Scenario {
     private DriverSight sight;
     private StandardDriverBehaviour behaviour;
     private ScenarioStatus status;
-    private PhaseManager<TrafficLight.Phase> phMan;
+    private PhaseManager<Phases> phMan;
 
     public ScenarioImpl() {
         this.carPaths = new HashMap<>();
@@ -148,8 +149,7 @@ public class ScenarioImpl implements Scenario {
      *
      */
     @Override
-    public void update(final double deltaTime) {
-        LOGGER.error("{} time passed since the last update", deltaTime);
+    public void update() {
         vehicleQueue.update();
         vehicleQueue.flush();
         this.phMan.update();
@@ -207,6 +207,14 @@ public class ScenarioImpl implements Scenario {
      */
     public Set<Road> getRoads() {
         return roads;
+    }
+
+    /**
+     * @return the phase manager
+     */
+    @Override
+    public PhaseManager<Phases> getPhaseManager() {
+        return phMan;
     }
 
 }

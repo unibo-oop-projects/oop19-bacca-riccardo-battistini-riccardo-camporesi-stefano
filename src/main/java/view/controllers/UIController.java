@@ -4,7 +4,9 @@ import java.util.Map;
 import java.util.Set;
 
 import javafx.fxml.FXML;
+import model.entities.trafficlight.PhaseManager;
 import model.entities.trafficlight.TrafficLight;
+import model.entities.trafficlight.TrafficLight.Phases;
 import model.entities.vehicle.Vehicle;
 import model.environment.cell.Cell;
 import model.environment.grid.Grid;
@@ -94,6 +96,10 @@ public class UIController {
     public final void stopSimulation() {
         this.view.pauseSimulation();
         this.simTabController.resetView();
+    }
+
+    public final void updateReport(final Set<Vehicle> vehicles, final PhaseManager<Phases> phMan, final double time) {
+        this.simTabController.updateReport(phMan, vehicles, time);
     }
 
 }

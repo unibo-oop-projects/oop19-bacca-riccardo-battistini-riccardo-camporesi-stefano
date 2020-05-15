@@ -1,9 +1,10 @@
 package view.rendering;
 
-import java.util.List;
 import java.util.Set;
 
+import model.entities.trafficlight.PhaseManager;
 import model.entities.trafficlight.TrafficLight;
+import model.entities.trafficlight.TrafficLight.Phases;
 import model.entities.vehicle.Vehicle;
 import model.environment.cell.Cell;
 import model.environment.grid.Grid;
@@ -37,25 +38,29 @@ public interface UpdateViewStrategy {
      * Updates a list of TextField with information related to the TrafficLights of
      * the scenario.
      * 
-     * @param trafficLights
-     * @return A list of strings that represent the current status of the traffic
+     * @param phMan
+     * @return A string that represent the remaining time before a new phase change
      *         lights
      */
-    List<String> updateTrafficLightWidget(Set<TrafficLight> trafficLights);
+    String updateTrafficLightWidget(PhaseManager<Phases> phMan);
 
     /**
      * Updates a list of TextField with information related to the Vehicles of the
      * scenario.
      * 
      * @param vehicles
-     * @return A list of strings that represent the current status of the vehicles
+     * @return A string that represent the current number of idle vehicles
      */
-    List<String> updateVehiclesWidget(Set<Vehicle> vehicles);
+    String updateVehiclesWidget(Set<Vehicle> vehicles);
 
     /**
      * Updates the canvas with the next frame.
      */
     void renderCanvas();
 
+    /**
+     * Clears the canvas.
+     */
     void clearCanvas();
+
 }

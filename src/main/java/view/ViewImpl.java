@@ -4,14 +4,15 @@ import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.stage.Stage;
+import model.entities.trafficlight.PhaseManager;
 import model.entities.trafficlight.TrafficLight;
+import model.entities.trafficlight.TrafficLight.Phases;
 import model.entities.vehicle.Vehicle;
 import model.environment.cell.Cell;
 import model.environment.grid.Grid;
 import view.controllers.UIController;
 import view.loader.stagefactory.StageFactory;
 import view.utils.ControllerVariablesNames;
-import view.utils.dialog.DialogFactory;
 import view.utils.images.ImageManager;
 
 import java.io.IOException;
@@ -35,7 +36,6 @@ public class ViewImpl implements View {
     private Controller controller;
     private final Stage stage;
     private final StageFactory sceneFactory;
-    private final DialogFactory dialogFactory;
     private final ImageManager imageManager;
     private UIController mainController;
     private FXMLLoader loader;
@@ -44,7 +44,6 @@ public class ViewImpl implements View {
 
         this.stage = stageToLoad;
         this.sceneFactory = new StageFactory();
-        this.dialogFactory = new DialogFactory();
         this.imageManager = ImageManager.getImageLoaderInstance();
 
     }
@@ -74,8 +73,7 @@ public class ViewImpl implements View {
             scene.setUserData(this.loader);
             this.stage.setScene(scene);
         } catch (IOException e) {
-            // TODO Auto-generated catch block
-            e.printStackTrace();
+            LOGGER.info("Fxml file loading failed", e);
         }
         this.stage.setResizable(false);
         this.stage.setTitle(TITLE);
@@ -113,14 +111,6 @@ public class ViewImpl implements View {
     }
 
     /**
-     * {@inheritDoc}
-     */
-    @Override
-    public DialogFactory getDialogFactory() {
-        return this.dialogFactory;
-    }
-
-    /**
      * This method is called by {@link UIController} when the user changes some
      * parameters.
      */
@@ -139,7 +129,7 @@ public class ViewImpl implements View {
     }
 
     /**
-     * 
+     * {@inheritDoc}
      */
     @Override
     public void startSimulation() {
@@ -147,11 +137,19 @@ public class ViewImpl implements View {
     }
 
     /**
-     * 
+     * {@inheritDoc}
      */
     @Override
     public void pauseSimulation() {
         this.controller.pauseSimulation();
+    }
+
+    /**
+     * {@inheritDoc}
+     */
+    @Override
+    public void updateReport(final Set<Vehicle> vehicles, final PhaseManager<Phases> phMan, final double time) {
+        this.mainController.updateReport(vehicles, phMan, time);
     }
 
 }

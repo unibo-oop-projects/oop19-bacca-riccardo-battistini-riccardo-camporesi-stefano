@@ -4,13 +4,14 @@ import java.util.Map;
 import java.util.Set;
 
 import controller.Controller;
+import model.entities.trafficlight.PhaseManager;
 import model.entities.trafficlight.TrafficLight;
+import model.entities.trafficlight.TrafficLight.Phases;
 import model.entities.vehicle.Vehicle;
 import model.environment.cell.Cell;
 import model.environment.grid.Grid;
 import view.loader.stagefactory.StageFactory;
 import view.utils.ControllerVariablesNames;
-import view.utils.dialog.DialogFactory;
 
 /**
  * Interface describing the View of the application. It observes the
@@ -59,15 +60,10 @@ public interface View {
      */
     StageFactory getStageFactory();
 
-    /**
-     * Loads new dialogs on request.
-     * 
-     * @return The dialogFactory
-     */
-    DialogFactory getDialogFactory();
-
     void startSimulation();
 
     void pauseSimulation();
+
+    void updateReport(Set<Vehicle> vehicles, PhaseManager<Phases> phMan, double time);
 
 }
