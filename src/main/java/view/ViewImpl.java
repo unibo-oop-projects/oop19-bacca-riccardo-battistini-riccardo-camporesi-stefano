@@ -41,11 +41,9 @@ public class ViewImpl implements View {
     private FXMLLoader loader;
 
     public ViewImpl(final Stage stageToLoad) {
-
         this.stage = stageToLoad;
         this.sceneFactory = new StageFactory();
         this.imageManager = ImageManager.getImageLoaderInstance();
-
     }
 
     /**
