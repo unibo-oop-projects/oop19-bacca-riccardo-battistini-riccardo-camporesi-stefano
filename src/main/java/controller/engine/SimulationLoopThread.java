@@ -4,19 +4,12 @@ import model.Scenario;
 import model.ScenarioStatus;
 import view.View;
 
-import static view.utils.ViewConstraints.MAX_UPDATE_BOUND;
 import static view.utils.ViewConstraints.MS_BETWEEN_FRAMES;
-
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
-
-import controller.ControllerImpl;
 
 import static view.utils.ViewConstraints.MSEC_TO_SEC;
 
 public final class SimulationLoopThread extends Thread implements SimulationLoop {
 
-    private static final Logger LOGGER = LoggerFactory.getLogger(SimulationLoopThread.class);
     private final View view;
     private final Scenario scenario;
     private volatile boolean paused;
@@ -44,8 +37,12 @@ public final class SimulationLoopThread extends Thread implements SimulationLoop
         return simLoop;
     }
 
-    private void updateSimulation(final double deltaTime) {
-        this.scenario.update(deltaTime);
+    private void updateSimulation() {
+        this.scenario.update();
+    }
+
+    private void updateReport(final double time) {
+        this.view.updateReport(scenario.getVehicles(), scenario.getPhaseManager(), time);
     }
 
     private void render() {
@@ -62,11 +59,6 @@ public final class SimulationLoopThread extends Thread implements SimulationLoop
         }
     }
 
-    private void initLoop() {
-        this.updateSimulation(0);
-        this.render();
-    }
-
     private synchronized void handlePauseState() {
         while (this.paused) {
             try {
@@ -78,7 +70,6 @@ public final class SimulationLoopThread extends Thread implements SimulationLoop
 
     @Override
     public void run() {
-        this.initLoop();
         long lastTime = System.currentTimeMillis();
         while (!this.stopped) {
             if (this.paused) {
@@ -86,10 +77,9 @@ public final class SimulationLoopThread extends Thread implements SimulationLoop
                 lastTime = System.currentTimeMillis() - MS_BETWEEN_FRAMES;
             }
             final long current = System.currentTimeMillis();
-            this.updateSimulation(Math.min((current - lastTime) * MSEC_TO_SEC, MAX_UPDATE_BOUND));
-            LOGGER.info("simulazione aggiornata");
+            this.updateSimulation();
             this.render();
-            LOGGER.info("video aggiornato");
+            this.updateReport((current - lastTime) * MSEC_TO_SEC);
             this.waitForNextFrame(current);
             lastTime = current;
         }
@@ -97,7 +87,6 @@ public final class SimulationLoopThread extends Thread implements SimulationLoop
 
     @Override
     public synchronized void pauseLoop() {
-        LOGGER.info("simulazione messa in pausa");
         this.paused = true;
         scenario.setStatus(ScenarioStatus.STOPPED);
     }

@@ -29,7 +29,7 @@ import model.entities.road.TwoWayRoad;
 import model.entities.trafficlight.PhaseManager;
 import model.entities.trafficlight.PhaseManagerImpl;
 import model.entities.trafficlight.TrafficLight;
-import model.entities.trafficlight.TrafficLight.Phase;
+import model.entities.trafficlight.TrafficLight.Phases;
 import model.entities.trafficlight.TrafficLightImpl;
 import model.entities.vehicle.Vehicle;
 import constraints.VehicleConstraints.Status;
@@ -312,8 +312,8 @@ public class EntityFactoryImpl implements EntityFactory {
         }
     }
 
-    public final PhaseManager<Phase> createPhaseManager(final Set<TrafficLight> trafficLights, final TrafficLightData trafficLightData) {
-        PhaseManager<Phase> phMan = new PhaseManagerImpl<Phase>(trafficLightData.getPhasesList());
+    public final PhaseManager<Phases> createPhaseManager(final Set<TrafficLight> trafficLights, final TrafficLightData trafficLightData) {
+        PhaseManager<Phases> phMan = new PhaseManagerImpl<Phases>(trafficLightData.getPhasesList());
         trafficLights.forEach(t -> phMan.attach(t));
         return phMan;
     }
@@ -323,22 +323,22 @@ public class EntityFactoryImpl implements EntityFactory {
         switch (r.getSense()) {
         case NORTH_SOUTH:
             final TrafficLight trafficLightNorth = TrafficLightImpl.createTrafficLight(crossRoad.translateY(1), r.getSense(),
-                    Phase.GREEN);
+                    Phases.GREEN);
             trafficLights.add(trafficLightNorth);
             break;
         case SOUTH_NORTH:
             final TrafficLight trafficLightSouth = TrafficLightImpl.createTrafficLight(crossRoad.translateY(-1), r.getSense(),
-                    Phase.GREEN);
+                    Phases.GREEN);
             trafficLights.add(trafficLightSouth);
             break;
         case WEST_EAST:
             final TrafficLight trafficLightWest = TrafficLightImpl.createTrafficLight(crossRoad.translateX(-1), r.getSense(),
-                    Phase.RED);
+                    Phases.RED);
             trafficLights.add(trafficLightWest);
             break;
         case EAST_WEST:
             final TrafficLight trafficLightEast = TrafficLightImpl.createTrafficLight(crossRoad.translateX(1), r.getSense(),
-                    Phase.RED);
+                    Phases.RED);
             trafficLights.add(trafficLightEast);
             break;
         default:
@@ -353,41 +353,41 @@ public class EntityFactoryImpl implements EntityFactory {
         switch (r.getSense()) {
         case NORTH_SOUTH:
             final TrafficLight trafficLightNorth = TrafficLightImpl.createTrafficLight(crossRoad.translateY(1), r.getSense(),
-                    Phase.GREEN);
+                    Phases.GREEN);
             trafficLights.add(trafficLightNorth);
 
             final TrafficLight trafficLightSouth = TrafficLightImpl.createTrafficLight(crossRoad.translateY(-1),
-                    DirOfMovement.SOUTH_NORTH, Phase.GREEN);
+                    DirOfMovement.SOUTH_NORTH, Phases.GREEN);
             trafficLights.add(trafficLightSouth);
             break;
 
         case SOUTH_NORTH:
             final TrafficLight trafficLightSouth2 = TrafficLightImpl.createTrafficLight(crossRoad.translateY(-1),
-                    r.getSense(), Phase.GREEN);
+                    r.getSense(), Phases.GREEN);
             trafficLights.add(trafficLightSouth2);
 
             final TrafficLight trafficLightNorth2 = TrafficLightImpl.createTrafficLight(crossRoad.translateY(1),
-                    DirOfMovement.NORTH_SOUTH, Phase.GREEN);
+                    DirOfMovement.NORTH_SOUTH, Phases.GREEN);
             trafficLights.add(trafficLightNorth2);
             break;
 
         case WEST_EAST:
             final TrafficLight trafficLightWest = TrafficLightImpl.createTrafficLight(crossRoad.translateX(-1), r.getSense(),
-                    Phase.RED);
+                    Phases.RED);
             trafficLights.add(trafficLightWest);
 
             final TrafficLight trafficLightEast = TrafficLightImpl.createTrafficLight(crossRoad.translateX(1),
-                    DirOfMovement.EAST_WEST, Phase.RED);
+                    DirOfMovement.EAST_WEST, Phases.RED);
             trafficLights.add(trafficLightEast);
             break;
 
         case EAST_WEST:
             final TrafficLight trafficLightEast2 = TrafficLightImpl.createTrafficLight(crossRoad.translateX(1), r.getSense(),
-                    Phase.RED);
+                    Phases.RED);
             trafficLights.add(trafficLightEast2);
 
             final TrafficLight trafficLightWest2 = TrafficLightImpl.createTrafficLight(crossRoad.translateX(-1),
-                    DirOfMovement.WEST_EAST, Phase.RED);
+                    DirOfMovement.WEST_EAST, Phases.RED);
             trafficLights.add(trafficLightWest2);
             break;
 

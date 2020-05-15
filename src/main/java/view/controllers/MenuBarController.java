@@ -48,12 +48,12 @@ public class MenuBarController {
      */
     public void openManual() {
         if (Desktop.isDesktopSupported()) {
-            try {
-                File myFile = new File("MANUAL.pdf");
-                Desktop.getDesktop().open(myFile);
-            } catch (IOException ex) {
-                LOGGER.error("pdf opener isn't spècified", new IOException());
-            }
+                try {
+                    File myFile = new File("user_manual.pdf");
+                    Desktop.getDesktop().open(myFile);
+                } catch (IOException ex) {
+                    LOGGER.error("pdf opener isn't specified", new IOException());
+                }
         }
     }
 
@@ -66,7 +66,7 @@ public class MenuBarController {
                 File myFile = new File("ABOUT.pdf");
                 Desktop.getDesktop().open(myFile);
             } catch (IOException ex) {
-                LOGGER.error("pdf opener isn't spècified", new IOException());
+                LOGGER.error("pdf opener isn't specified", new IOException());
             }
         }
     }

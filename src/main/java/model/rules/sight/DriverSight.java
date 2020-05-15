@@ -9,7 +9,7 @@ import java.util.stream.Collectors;
 import model.entities.trafficlight.TrafficLight;
 import model.entities.vehicle.Vehicle;
 import model.environment.Point;
-import model.entities.trafficlight.TrafficLight.Phase;
+import model.entities.trafficlight.TrafficLight.Phases;
 
 public class DriverSight {
 
@@ -58,20 +58,20 @@ public class DriverSight {
         return Optional.of(pos1 - pos2 - 1);
     }
 
-    public final Map<Phase, Optional<Integer>> getTrafficLightObstacle(final Vehicle vehicle, final Set<TrafficLight> trafficLights) {
+    public final Map<Phases, Optional<Integer>> getTrafficLightObstacle(final Vehicle vehicle, final Set<TrafficLight> trafficLights) {
         final TrafficLight light = trafficLights.stream().filter(x -> x.getSense().equals(vehicle.getSense())).findFirst().get();
         switch (vehicle.getSense()) {
         case EAST_WEST:
             return ((light.getPosition().getX() < vehicle.getPosition().getX())
                     && (light.getPosition().getX() > vehicle.getPosition().getX() - vehicle.getAreaOfControl()))
-                            ? new HashMap<Phase, Optional<Integer>>() {
+                            ? new HashMap<Phases, Optional<Integer>>() {
                                 private static final long serialVersionUID = 1L;
                                 {
                                     this.put(light.getCurrentPhase(), DriverSight.this
                                             .getDistFromObstacle(vehicle.getPosition().getX(), light.getPosition().getX()));
                                 }
                             }
-                            : new HashMap<Phase, Optional<Integer>>() {
+                            : new HashMap<Phases, Optional<Integer>>() {
                                 private static final long serialVersionUID = 1L;
                                 {
                                     this.put(light.getCurrentPhase(), Optional.empty());
@@ -80,14 +80,14 @@ public class DriverSight {
         case WEST_EAST:
             return ((light.getPosition().getX() > vehicle.getPosition().getX())
                     && (light.getPosition().getX() < vehicle.getPosition().getX() + vehicle.getAreaOfControl()))
-                            ? new HashMap<Phase, Optional<Integer>>() {
+                            ? new HashMap<Phases, Optional<Integer>>() {
                                 private static final long serialVersionUID = 1L;
                                 {
                                     this.put(light.getCurrentPhase(), DriverSight.this
                                             .getDistFromObstacle(light.getPosition().getX(), vehicle.getPosition().getX()));
                                 }
                             }
-                            : new HashMap<Phase, Optional<Integer>>() {
+                            : new HashMap<Phases, Optional<Integer>>() {
                                 private static final long serialVersionUID = 1L;
                                 {
                                     this.put(light.getCurrentPhase(), Optional.empty());
@@ -96,14 +96,14 @@ public class DriverSight {
         case NORTH_SOUTH:
             return ((light.getPosition().getY() < vehicle.getPosition().getY())
                     && (light.getPosition().getY() > vehicle.getPosition().getY() - vehicle.getAreaOfControl()))
-                            ? new HashMap<Phase, Optional<Integer>>() {
+                            ? new HashMap<Phases, Optional<Integer>>() {
                                 private static final long serialVersionUID = 1L;
                                 {
                                     this.put(light.getCurrentPhase(), DriverSight.this
                                             .getDistFromObstacle(vehicle.getPosition().getY(), light.getPosition().getY()));
                                 }
                             }
-                            : new HashMap<Phase, Optional<Integer>>() {
+                            : new HashMap<Phases, Optional<Integer>>() {
                                 private static final long serialVersionUID = 1L;
                                 {
                                     this.put(light.getCurrentPhase(), Optional.empty());
@@ -112,14 +112,14 @@ public class DriverSight {
         case SOUTH_NORTH:
             return ((light.getPosition().getY() > vehicle.getPosition().getY())
                     && (light.getPosition().getY() < vehicle.getPosition().getY() + vehicle.getAreaOfControl()))
-                            ? new HashMap<Phase, Optional<Integer>>() {
+                            ? new HashMap<Phases, Optional<Integer>>() {
                                 private static final long serialVersionUID = 1L;
                                 {
                                     this.put(light.getCurrentPhase(), DriverSight.this
                                             .getDistFromObstacle(light.getPosition().getY(), vehicle.getPosition().getY()));
                                 }
                             }
-                            : new HashMap<Phase, Optional<Integer>>() {
+                            : new HashMap<Phases, Optional<Integer>>() {
                                 private static final long serialVersionUID = 1L;
                                 {
                                     this.put(light.getCurrentPhase(), Optional.empty());

@@ -11,16 +11,16 @@ import model.environment.Point;
  */
 public final class TrafficLightImpl implements TrafficLight {
 
-    private final Queue<Phase> phases;
+    private final Queue<Phases> phases;
     private Point position;
     private DirOfMovement sense;
-    private Phase currentPhase;
+    private Phases currentPhase;
 
-    public Queue<Phase> getPhases() {
+    public Queue<Phases> getPhases() {
         return this.phases;
     }
 
-    private TrafficLightImpl(final Point position, final DirOfMovement sense, final Phase startingPhase) {
+    private TrafficLightImpl(final Point position, final DirOfMovement sense, final Phases startingPhase) {
         this.phases = new LinkedList<>();
         this.position = position;
         this.sense = sense;
@@ -38,7 +38,7 @@ public final class TrafficLightImpl implements TrafficLight {
      * @return a new {@link TrafficLight} which starting phase is Green.
      */
     public static TrafficLightImpl createTrafficLight(final Point position, final DirOfMovement sense,
-            final Phase startingPhase) {
+            final Phases startingPhase) {
         return new TrafficLightImpl(position, sense, startingPhase);
     }
 
@@ -46,16 +46,16 @@ public final class TrafficLightImpl implements TrafficLight {
      * {@inheritDoc}
      */
     @Override
-    public Phase getCurrentPhase() {
+    public Phases getCurrentPhase() {
         return this.currentPhase;
     }
 
-    private void initializeQueue(final Phase startingPhase) {
-        final Phase other = startingPhase.equals(Phase.RED) ? Phase.GREEN : Phase.RED;
+    private void initializeQueue(final Phases startingPhase) {
+        final Phases other = startingPhase.equals(Phases.RED) ? Phases.GREEN : Phases.RED;
         this.phases.add(startingPhase);
-        this.phases.add(Phase.YELLOW);
+        this.phases.add(Phases.YELLOW);
         this.phases.add(other);
-        this.phases.add(Phase.YELLOW);
+        this.phases.add(Phases.YELLOW);
     }
 
     private void updateQueue() {

@@ -5,7 +5,7 @@ import java.util.LinkedList;
 import org.apache.commons.lang3.tuple.Pair;
 
 import constraints.TrafficLightConstraints;
-import model.entities.trafficlight.TrafficLight.Phase;
+import model.entities.trafficlight.TrafficLight.Phases;
 
 /**
  * This class holds all the parameters needed to create a system composed
@@ -13,7 +13,7 @@ import model.entities.trafficlight.TrafficLight.Phase;
  */
 public class TrafficLightData {
 
-    private LinkedList<Pair<Phase, Integer>> list = new LinkedList<>();
+    private LinkedList<Pair<Phases, Integer>> list = new LinkedList<>();
     private int standardPhaseDuration;
 
     public TrafficLightData(final int standardPhaseDuration) {
@@ -28,10 +28,10 @@ public class TrafficLightData {
      */
     public void setPhasesList() {
         list.clear();
-        list.add(Pair.of(Phase.GREEN, standardPhaseDuration));
-        list.add(Pair.of(Phase.YELLOW, TrafficLightConstraints.YELLOW_DEFAULT_DURATION));
-        list.add(Pair.of(Phase.RED, standardPhaseDuration));
-        list.add(Pair.of(Phase.YELLOW, TrafficLightConstraints.YELLOW_DEFAULT_DURATION));
+        list.add(Pair.of(Phases.GREEN, standardPhaseDuration));
+        list.add(Pair.of(Phases.YELLOW, TrafficLightConstraints.YELLOW_DEFAULT_DURATION));
+        list.add(Pair.of(Phases.RED, standardPhaseDuration));
+        list.add(Pair.of(Phases.YELLOW, TrafficLightConstraints.YELLOW_DEFAULT_DURATION));
     }
 
     /**
@@ -40,7 +40,7 @@ public class TrafficLightData {
      * @return The list of phases to be used to synchronise traffic lights.
      * @throws IllegalStateException if the list is empty.
      */
-    public LinkedList<Pair<Phase, Integer>> getPhasesList() {
+    public LinkedList<Pair<Phases, Integer>> getPhasesList() {
        if (list.isEmpty()) {
            throw new IllegalStateException("A list of phases should be set first!");
        }

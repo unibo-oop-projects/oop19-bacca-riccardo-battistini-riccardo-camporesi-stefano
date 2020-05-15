@@ -12,7 +12,7 @@ import static constraints.VehicleConstraints.CONST_ACCELERATION;
 import static constraints.VehicleConstraints.Status;
 import model.ScenarioImpl;
 import model.entities.trafficlight.TrafficLight;
-import model.entities.trafficlight.TrafficLight.Phase;
+import model.entities.trafficlight.TrafficLight.Phases;
 import model.entities.vehicle.Vehicle;
 import model.environment.Point;
 import model.observer.Observer;
@@ -63,31 +63,31 @@ public class StandardDriverBehaviour extends AbstractDriverBehaviour implements 
      */
     private void setVelocity() {
         for (final Vehicle v : this.vehicles) {
-            System.out.println(v.getPosition());
-            System.out.println("velocità prima: " + v.getVelocity());
+            //System.out.println(v.getPosition());
+            //System.out.println("velocità prima: " + v.getVelocity());
             final Optional<Integer> distFromObstacle = this.sight.getObstacle(v, this.getVehicles(), this.scenario.getCrossRoad(), this.turn);
-            final Map<Phase, Optional<Integer>> distFromTrafficLight = this.sight.getTrafficLightObstacle(v, this.trafficLights);
-            System.out.println(distFromTrafficLight);
+            final Map<Phases, Optional<Integer>> distFromTrafficLight = this.sight.getTrafficLightObstacle(v, this.trafficLights);
+            //System.out.println(distFromTrafficLight);
             if (distFromObstacle.isPresent() && !this.isPresent(distFromTrafficLight)
                     || distFromObstacle.isPresent() && this.isPresent(distFromTrafficLight)) {
-                System.out.println("1");
+                //System.out.println("1");
                 v.setVelocity((distFromObstacle.get() <= v.getVelocity()) ? distFromObstacle.get()
                         : Math.min(v.getVelocity() + CONST_ACCELERATION, v.getMaxVel()));
 
             } else if (distFromObstacle.isEmpty() && this.isPresent(distFromTrafficLight)) {
-                System.out.println("2");
-                if (this.getTrafficLightStatus(distFromTrafficLight).equals(Phase.RED)
-                        || this.getTrafficLightStatus(distFromTrafficLight).equals(Phase.YELLOW)) {
-                    System.out.println("ciaooooo");
+                //System.out.println("2");
+                if (this.getTrafficLightStatus(distFromTrafficLight).equals(Phases.RED)
+                        || this.getTrafficLightStatus(distFromTrafficLight).equals(Phases.YELLOW)) {
+                    //System.out.println("ciaooooo");
                     v.setVelocity(this.getTrafficLightDistance(distFromTrafficLight).get() <= v.getVelocity()
                             ? this.getTrafficLightDistance(distFromTrafficLight).get()
                             : Math.min(v.getVelocity() + CONST_ACCELERATION, v.getMaxVel()));
                 } else { //if trafficLight phase is green
-                    System.out.println("caccabubu");
+                    //System.out.println("caccabubu");
                     v.setVelocity(Math.min(v.getVelocity() + CONST_ACCELERATION, v.getMaxVel()));
                 }
             } else {    //there aren't obstacles in front of the vehicle
-                System.out.println("3");
+                //System.out.println("3");
                 v.setVelocity(Math.min(v.getVelocity() + CONST_ACCELERATION, v.getMaxVel()));
             }
             if (v.getVelocity() == 0) {
@@ -95,7 +95,7 @@ public class StandardDriverBehaviour extends AbstractDriverBehaviour implements 
             } else {
                 v.setStatus(Status.RUNNING);
             }
-            System.out.println("velocità dopo: " + v.getVelocity());
+            //System.out.println("velocità dopo: " + v.getVelocity());
         }
         this.setUpdater.accept(this.getVehicles());
     }
@@ -112,7 +112,7 @@ public class StandardDriverBehaviour extends AbstractDriverBehaviour implements 
 
     private void move() {
         for (final Vehicle v : this.vehicles) {
-            System.out.println("movimento PRIMA " + v.getPosition());
+            //System.out.println("movimento PRIMA " + v.getPosition());
             for (final Entry<Set<Vehicle>, LinkedList<Point>> entry : this.carPaths.entrySet()) {
                 if (entry.getKey().contains(v)) {
                     for (int i = 0; i < entry.getValue().indexOf(entry.getValue().getLast()); i++) {
@@ -121,7 +121,7 @@ public class StandardDriverBehaviour extends AbstractDriverBehaviour implements 
                             if (v.getPosition().equals(entry.getValue().getLast())) {
                                 v.setStatus(Status.EXITING);
                             }
-                            System.out.println("DOPO: " + v.getPosition());
+                            //System.out.println("DOPO: " + v.getPosition());
                             break;
                         }
                     }

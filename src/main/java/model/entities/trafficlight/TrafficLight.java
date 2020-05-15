@@ -8,14 +8,14 @@ public interface TrafficLight extends TrafficLightObserver {
     /**
      * 
      */
-    enum Phase {
+    enum Phases {
         GREEN, RED, YELLOW
     }
 
     /**
      * @return the status of the traffic light
      */
-    Phase getCurrentPhase();
+    Phases getCurrentPhase();
 
     /**
      * 

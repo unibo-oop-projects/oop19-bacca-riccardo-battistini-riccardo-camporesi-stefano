@@ -14,31 +14,31 @@ import constraints.DirOfMovement;
 import model.entities.trafficlight.PhaseManager;
 import model.entities.trafficlight.PhaseManagerImpl;
 import model.entities.trafficlight.TrafficLight;
-import model.entities.trafficlight.TrafficLight.Phase;
+import model.entities.trafficlight.TrafficLight.Phases;
 import model.entities.trafficlight.TrafficLightImpl;
 import model.environment.Point;
 
 public class UpdateTrafficLightTest {
 
-    private LinkedList<Pair<Phase, Integer>> list;
-    private PhaseManager<Phase> phMan;
+    private LinkedList<Pair<Phases, Integer>> list;
+    private PhaseManager<Phases> phMan;
     private List<TrafficLight> trafficLights;
 
-    private final TrafficLight tr1 = TrafficLightImpl.createTrafficLight(Point.of(1, 2), DirOfMovement.EAST_WEST, Phase.GREEN);
-    private final TrafficLight tr2 = TrafficLightImpl.createTrafficLight(Point.of(1, 2), DirOfMovement.EAST_WEST, Phase.RED);
-    private final TrafficLight tr3 = TrafficLightImpl.createTrafficLight(Point.of(1, 2), DirOfMovement.EAST_WEST, Phase.GREEN);
+    private final TrafficLight tr1 = TrafficLightImpl.createTrafficLight(Point.of(1, 2), DirOfMovement.EAST_WEST, Phases.GREEN);
+    private final TrafficLight tr2 = TrafficLightImpl.createTrafficLight(Point.of(1, 2), DirOfMovement.EAST_WEST, Phases.RED);
+    private final TrafficLight tr3 = TrafficLightImpl.createTrafficLight(Point.of(1, 2), DirOfMovement.EAST_WEST, Phases.GREEN);
 
     @BeforeEach
     public final void initialize() {
 
         list = new LinkedList<>();
 
-        list.add(Pair.of(Phase.GREEN, 3));
-        list.add(Pair.of(Phase.YELLOW, 1));
-        list.add(Pair.of(Phase.RED, 2));
-        list.add(Pair.of(Phase.YELLOW, 1));
+        list.add(Pair.of(Phases.GREEN, 3));
+        list.add(Pair.of(Phases.YELLOW, 1));
+        list.add(Pair.of(Phases.RED, 2));
+        list.add(Pair.of(Phases.YELLOW, 1));
 
-        phMan = new PhaseManagerImpl<Phase>(list);
+        phMan = new PhaseManagerImpl<Phases>(list);
 
         trafficLights = new ArrayList<>();
 
@@ -61,22 +61,22 @@ public class UpdateTrafficLightTest {
         for (int i = 0; i < 3; i++) {
             phMan.update();
         }
-        assertEquals(Phase.YELLOW, tr1.getCurrentPhase());
+        assertEquals(Phases.YELLOW, tr1.getCurrentPhase());
 
         for (int i = 0; i < 1; i++) {
             phMan.update();
         }
-        assertEquals(Phase.RED, tr1.getCurrentPhase());
+        assertEquals(Phases.RED, tr1.getCurrentPhase());
 
         for (int i = 0; i < 10; i++) {
             phMan.update();
         }
-        assertEquals(Phase.GREEN, tr1.getCurrentPhase());
+        assertEquals(Phases.GREEN, tr1.getCurrentPhase());
 
         for (int i = 0; i < 4; i++) {
             phMan.update();
         }
-        assertEquals(Phase.RED, tr1.getCurrentPhase());
+        assertEquals(Phases.RED, tr1.getCurrentPhase());
 
     }
 
@@ -85,20 +85,20 @@ public class UpdateTrafficLightTest {
         for (int i = 0; i < 3; i++) {
             phMan.update();
         }
-        assertEquals(Phase.YELLOW, tr1.getCurrentPhase());
-        assertEquals(Phase.YELLOW, tr2.getCurrentPhase());
+        assertEquals(Phases.YELLOW, tr1.getCurrentPhase());
+        assertEquals(Phases.YELLOW, tr2.getCurrentPhase());
 
         for (int i = 0; i < 1; i++) {
             phMan.update();
         }
-        assertEquals(Phase.RED, tr1.getCurrentPhase());
-        assertEquals(Phase.GREEN, tr2.getCurrentPhase());
+        assertEquals(Phases.RED, tr1.getCurrentPhase());
+        assertEquals(Phases.GREEN, tr2.getCurrentPhase());
 
         for (int i = 0; i < 10; i++) {
             phMan.update();
         }
-        assertEquals(Phase.GREEN, tr1.getCurrentPhase());
-        assertEquals(Phase.RED, tr2.getCurrentPhase());
+        assertEquals(Phases.GREEN, tr1.getCurrentPhase());
+        assertEquals(Phases.RED, tr2.getCurrentPhase());
 
     }
 }

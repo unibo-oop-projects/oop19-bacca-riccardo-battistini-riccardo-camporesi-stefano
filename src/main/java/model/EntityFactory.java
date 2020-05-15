@@ -13,7 +13,7 @@ import controller.data.VehicleGroupData;
 import model.entities.road.Road;
 import model.entities.trafficlight.PhaseManager;
 import model.entities.trafficlight.TrafficLight;
-import model.entities.trafficlight.TrafficLight.Phase;
+import model.entities.trafficlight.TrafficLight.Phases;
 import model.entities.vehicle.Vehicle;
 import model.environment.Point;
 import model.environment.cell.Cell;
@@ -83,7 +83,7 @@ public interface EntityFactory {
       * @param trafficLightData
       * @return The phase manager that will synchronise traffic lights in the scenario
       */
-    PhaseManager<Phase> createPhaseManager(Set<TrafficLight> trafficLights, TrafficLightData trafficLightData);
+    PhaseManager<Phases> createPhaseManager(Set<TrafficLight> trafficLights, TrafficLightData trafficLightData);
 
     /**
      * 
