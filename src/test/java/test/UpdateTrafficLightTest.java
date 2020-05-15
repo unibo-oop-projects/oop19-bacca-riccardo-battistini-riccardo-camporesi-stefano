@@ -41,7 +41,7 @@ public class UpdateTrafficLightTest {
         list.add(Pair.of(Phases.RED, 2));
         list.add(Pair.of(Phases.YELLOW, 1));
 
-        phMan = new PhaseManagerImpl<Phases>(list);
+        phMan = new PhaseManagerImpl<>(list);
 
         trafficLights = new ArrayList<>();
 
@@ -56,12 +56,6 @@ public class UpdateTrafficLightTest {
 
     @Test
     public void testSinglePhaseChange() {
-        /*
-         * System.out.println(phMan.getPhaseQueue());
-         * System.out.println(phMan.getCurrentPhase());
-         * System.out.println(tr1.getPhases());
-         * System.out.println(tr1.getCurrentPhase());
-         */
 
         for (int i = 0; i < 3; i++) {
             phMan.update();
